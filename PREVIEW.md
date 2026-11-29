@@ -1,9 +1,22 @@
-# gift.ceo — group gifts (preview branch)
+# gift.ceo — group gifts
 
-Branch `preview/group-gifts`. **Nothing here is live.** `main` — the CEO
-register, its 10,000 CHF seats, its Stripe Payment Link, its webhook and its
-database — is untouched: no migration was applied, no function deployed, no
-price changed, no customer moved.
+**Live since 29 November 2026**, with real payments. The home page is now the
+group-gift product; the CEO register moved to `register.html`, and its
+10,000 CHF seats, Payment Link, records and rights are unchanged (the two
+active seats were checked before and after).
+
+What went live, and where:
+
+| | |
+|---|---|
+| Database | migration `0013_group_gifts` on Supabase `gcfurwexhxqxuveojoih` — new `gg_*` tables only, RLS on, no public grants |
+| API | edge function `gg-api` (JWT off; every route checks its own token) at `https://api.gift.ceo/functions/v1/gg-api` |
+| Payments | two Stripe Payment Links on the rotabo.app account (live, Managed Payments, tax code `txcd_10103001`, prices tax-inclusive, invoice on): The Reveal 29 CHF `https://buy.stripe.com/6oUcMY6sS9R31ee3G40co0x`, Company Pack 199 CHF `https://buy.stripe.com/aFa6oAaJ8e7j4qq2C00co0y` |
+| Confirmation | the existing `stripe-webhook` (same endpoint, same signing secret) gained a branch for sessions carrying `metadata.gg_kind`; it calls `gg_apply_payment`, which checks the CHF amount (also through Adaptive Pricing) and grants once per event and per checkout |
+
+No Stripe secret key exists anywhere in this product: the links are public by
+design and the webhook was already signed. To stop selling, deactivate the two
+Payment Links in Stripe; the pages then show Stripe's inactive message.
 
 The idea: a team's "Gift CEO" asks everyone one question about a colleague who
 is retiring, and hands over one album. The demo story is Markus, 25 years a
@@ -66,9 +79,14 @@ in the database can open anything. Photos are served only to a valid token,
 send no Referer, and share one generic social card: no name, message or photo
 can appear in a link preview.
 
-## Before this could go to production
+## Still open
 
-See the hand-over notes; in short: Stripe keys and a webhook endpoint for
-`gg-api`, applying migration `0013`, deploying the function, a human review of
-the translations, a decision on photo storage at scale, and the Terms/Privacy
-pages for the new product.
+- The translations are machine translations (each locale says so in
+  `meta.review`); none has been reviewed by a native speaker.
+- Photos are stored in Postgres (`gg_photos.bytes`, at most ~2 MB each after
+  in-browser resizing). Fine at launch scale; move to Storage if albums grow.
+- Paying the same Payment Link twice for one gift is charged twice by Stripe
+  but granted once; the second payment is recorded in `gg_payments` with note
+  `second_session_same_reference` so it can be refunded.
+- The new pages send no page-view beacon to `track` and load no Google
+  Analytics, so the operator dashboard does not count them yet.

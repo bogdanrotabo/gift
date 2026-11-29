@@ -184,7 +184,7 @@ export function mountChrome({ nav = "full" } = {}) {
   const foot = $("footer[data-footer]");
   if (foot) {
     foot.className = "foot";
-    foot.innerHTML = `<p class="swiss"><img src="/flags/ch.png" alt="" width="16" height="16" decoding="async"><span data-i18n="hero.badge"></span></p><div class="wrap"><span>gift.ceo · <span data-i18n="foot.preview"></span></span>
+    foot.innerHTML = `<p class="swiss"><img src="/flags/ch.png" alt="" width="16" height="16" decoding="async"><span data-i18n="hero.badge"></span></p><div class="wrap"><span>gift.ceo · <a href="mailto:gift.ceo.support@gmail.com">gift.ceo.support@gmail.com</a></span>
       <span><a href="/register.html" data-i18n="nav.register"></a> · <a href="/privacy.html" data-i18n="foot.privacy"></a> · <a href="/terms.html" data-i18n="foot.terms"></a></span></div>`;
   }
   applyTranslations();

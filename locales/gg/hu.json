@@ -13,7 +13,6 @@
     "skip": "Ugrás a tartalomra"
   },
   "foot": {
-    "preview": "Előnézet. A közös ajándékok még nem kaphatók.",
     "privacy": "Adatvédelem",
     "terms": "Feltételek"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Árak",
-    "note": "Javasolt árak, kizárólag tesztelésre ebben az előnézetben. A gift.ceo az oldalért és az albumért kér díjat. A tényleges ajándékra szánt pénzt a csapat gyűjti és kezeli.",
+    "note": "A gift.ceo az oldalért és az albumért kér díjat. A tényleges ajándékra szánt pénzt a csapat gyűjti és kezeli.",
     "free": "Ajándékoldal",
     "free_p": "Ingyenes",
     "free_d": "Privát oldal, az összes emlék és fénykép, valamint egy hivatkozás az ünnepeltnek.",

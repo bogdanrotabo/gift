@@ -13,7 +13,6 @@
     "skip": "Lompat ke konten"
   },
   "foot": {
-    "preview": "Pratinjau. Hadiah kelompok belum dijual.",
     "privacy": "Privasi",
     "terms": "Ketentuan"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Harga",
-    "note": "Harga usulan, hanya untuk uji coba di pratinjau ini. gift.ceo mengenakan biaya untuk halaman dan album. Uang untuk hadiah fisiknya dikumpulkan dan dikelola oleh tim Anda sendiri.",
+    "note": "gift.ceo mengenakan biaya untuk halaman dan album. Uang untuk hadiah fisiknya dikumpulkan dan dikelola oleh tim Anda sendiri.",
     "free": "Halaman hadiah",
     "free_p": "Gratis",
     "free_d": "Halaman pribadi, semua kenangan dan foto, serta tautan untuk orang yang Anda rayakan.",

@@ -13,7 +13,6 @@
     "skip": "Preskoči na vsebino"
   },
   "foot": {
-    "preview": "Predogled. Skupinska darila še niso naprodaj.",
     "privacy": "Zasebnost",
     "terms": "Pogoji"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Cenik",
-    "note": "Predlagane cene, samo za preizkus v tem predogledu. gift.ceo zaračuna stran in album. Denar za samo darilo zbira in upravlja vaša ekipa.",
+    "note": "gift.ceo zaračuna stran in album. Denar za samo darilo zbira in upravlja vaša ekipa.",
     "free": "Stran darila",
     "free_p": "Brezplačno",
     "free_d": "Zasebna stran, vsi spomini in fotografije ter povezava za slavljenca.",

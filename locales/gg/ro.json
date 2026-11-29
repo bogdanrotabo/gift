@@ -13,7 +13,6 @@
     "skip": "Sari la conținut"
   },
   "foot": {
-    "preview": "Previzualizare. Cadourile de grup nu sunt încă în vânzare.",
     "privacy": "Confidențialitate",
     "terms": "Termeni"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Prețuri",
-    "note": "Prețuri propuse, doar pentru testare în această previzualizare. gift.ceo încasează pentru pagină și album. Banii pentru cadoul fizic îi strânge și îi gestionează echipa voastră.",
+    "note": "gift.ceo încasează pentru pagină și album. Banii pentru cadoul fizic îi strânge și îi gestionează echipa voastră.",
     "free": "Pagina cadoului",
     "free_p": "Gratuit",
     "free_d": "O pagină privată, toate amintirile și fotografiile și un link pentru persoana sărbătorită.",

@@ -13,7 +13,6 @@
     "skip": "Chuyển đến nội dung"
   },
   "foot": {
-    "preview": "Bản xem trước. Quà tặng nhóm chưa được mở bán.",
     "privacy": "Quyền riêng tư",
     "terms": "Điều khoản"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Giá",
-    "note": "Giá đề xuất, chỉ để thử nghiệm trong bản xem trước này. gift.ceo thu phí cho trang và album. Tiền mua món quà thật do nhóm của bạn tự quyên góp và quản lý.",
+    "note": "gift.ceo thu phí cho trang và album. Tiền mua món quà thật do nhóm của bạn tự quyên góp và quản lý.",
     "free": "Trang quà tặng",
     "free_p": "Miễn phí",
     "free_d": "Một trang riêng tư, mọi kỷ niệm và hình ảnh, cùng một đường liên kết cho người được tôn vinh.",

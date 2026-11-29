@@ -103,6 +103,39 @@ Deno.serve(async (req) => {
     if (event.type === "checkout.session.completed" ||
         event.type === "checkout.session.async_payment_succeeded") {
       const s = event.data?.object ?? {};
+
+      // Group gifts. Their two Payment Links carry metadata.gg_kind, which
+      // Stripe copies onto the session, and the client_reference_id of a
+      // gg_checkouts row. gg_apply_payment checks the amount against that row
+      // and grants at most once per event and per session. This branch never
+      // touches a company or a seat, and a seat payment never reaches it.
+      if (s.metadata?.gg_kind) {
+        if (s.payment_status !== "paid") {
+          return new Response(JSON.stringify({ received: true, gg: "not_paid_yet" }), { headers: { "Content-Type": "application/json" } });
+        }
+        const ref = String(s.client_reference_id ?? "");
+        if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(ref)) {
+          console.warn(`stripe-webhook: gift payment ${s.id} has no usable client_reference_id; not granting`);
+          return new Response(JSON.stringify({ received: true, gg: "no_reference" }), { headers: { "Content-Type": "application/json" } });
+        }
+        // With Adaptive Pricing the customer may pay in their own currency;
+        // the price we set (CHF) is then in currency_conversion.
+        const conv = s.currency_conversion;
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/gg_apply_payment`, {
+          method: "POST",
+          headers: { "apikey": SERVICE_KEY, "Authorization": `Bearer ${SERVICE_KEY}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            p_event: event.id, p_reference: ref, p_session: s.id,
+            p_amount: Number(conv ? conv.amount_total : s.amount_total),
+            p_currency: String(conv ? conv.source_currency : s.currency ?? ""),
+          }),
+        });
+        if (!res.ok) throw new Error(`gg db ${res.status}: ${await res.text()}`);
+        const gg = await res.json();
+        if (!gg.granted) console.warn(`stripe-webhook: gift payment ${s.id} not granted: ${JSON.stringify(gg)}`);
+        return new Response(JSON.stringify({ received: true, gg }), { headers: { "Content-Type": "application/json" } });
+      }
+
       const companyId = s.metadata?.company_id ?? s.client_reference_id ?? null;
 
       // Paid, and paid for a seat: the full seat price, in the seat's

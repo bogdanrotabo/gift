@@ -13,7 +13,6 @@
     "skip": "Vai al contenuto"
   },
   "foot": {
-    "preview": "Anteprima. I regali di gruppo non sono ancora in vendita.",
     "privacy": "Privacy",
     "terms": "Condizioni"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Prezzi",
-    "note": "Prezzi proposti, solo per prova in questa anteprima. gift.ceo si fa pagare per la pagina e l’album. Il denaro per il regalo vero e proprio lo raccoglie e lo gestisce la vostra squadra.",
+    "note": "gift.ceo si fa pagare per la pagina e l’album. Il denaro per il regalo vero e proprio lo raccoglie e lo gestisce la vostra squadra.",
     "free": "Pagina regalo",
     "free_p": "Gratis",
     "free_d": "Una pagina privata, tutti i ricordi e le foto, e un link per la persona festeggiata.",

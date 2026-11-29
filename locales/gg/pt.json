@@ -13,7 +13,6 @@
     "skip": "Saltar para o conteúdo"
   },
   "foot": {
-    "preview": "Pré-visualização. Os presentes de grupo ainda não estão à venda.",
     "privacy": "Privacidade",
     "terms": "Termos"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Preços",
-    "note": "Preços propostos, apenas para teste nesta pré-visualização. O gift.ceo cobra pela página e pelo álbum. O dinheiro para o presente físico é reunido e gerido pela vossa equipa.",
+    "note": "O gift.ceo cobra pela página e pelo álbum. O dinheiro para o presente físico é reunido e gerido pela vossa equipa.",
     "free": "Página do presente",
     "free_p": "Grátis",
     "free_d": "Uma página privada, todas as memórias e fotografias, e uma ligação para a pessoa homenageada.",

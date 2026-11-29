@@ -13,7 +13,6 @@
     "skip": "Gå til indholdet"
   },
   "foot": {
-    "preview": "Forhåndsvisning. Gruppegaver er endnu ikke til salg.",
     "privacy": "Privatliv",
     "terms": "Vilkår"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Priser",
-    "note": "Foreslåede priser, kun til test i denne forhåndsvisning. gift.ceo tager betaling for siden og albummet. Pengene til selve gaven indsamler og styrer jeres team selv.",
+    "note": "gift.ceo tager betaling for siden og albummet. Pengene til selve gaven indsamler og styrer jeres team selv.",
     "free": "Gaveside",
     "free_p": "Gratis",
     "free_d": "En privat side, alle minder og fotos og et link til den, I fejrer.",

@@ -13,7 +13,6 @@
     "skip": "Naar de inhoud"
   },
   "foot": {
-    "preview": "Voorvertoning. Groepscadeaus zijn nog niet te koop.",
     "privacy": "Privacy",
     "terms": "Voorwaarden"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Prijzen",
-    "note": "Voorgestelde prijzen, alleen om te testen in deze voorvertoning. gift.ceo rekent voor de pagina en het album. Het geld voor het eigenlijke cadeau zamelt jullie team zelf in.",
+    "note": "gift.ceo rekent voor de pagina en het album. Het geld voor het eigenlijke cadeau zamelt jullie team zelf in.",
     "free": "Cadeaupagina",
     "free_p": "Gratis",
     "free_d": "Een besloten pagina, alle herinneringen en foto’s, en een link voor de persoon die jullie vieren.",

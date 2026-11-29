@@ -13,7 +13,6 @@
     "skip": "Ir al contenido"
   },
   "foot": {
-    "preview": "Vista previa. Los regalos de grupo aún no están a la venta.",
     "privacy": "Privacidad",
     "terms": "Condiciones"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Precios",
-    "note": "Precios propuestos, solo para pruebas en esta vista previa. gift.ceo cobra por la página y el álbum. El dinero del regalo físico lo reúne y lo gestiona vuestro equipo.",
+    "note": "gift.ceo cobra por la página y el álbum. El dinero del regalo físico lo reúne y lo gestiona vuestro equipo.",
     "free": "Página del regalo",
     "free_p": "Gratis",
     "free_d": "Una página privada, todos los recuerdos y fotos, y un enlace para la persona homenajeada.",

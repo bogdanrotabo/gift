@@ -13,7 +13,6 @@
     "skip": "Skip to content"
   },
   "foot": {
-    "preview": "Preview. Group gifts are not on sale yet.",
     "privacy": "Privacy",
     "terms": "Terms"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Pricing",
-    "note": "Proposed prices, for testing in this preview only. gift.ceo charges for the page and the album. Your team collects and manages the money for the physical gift itself.",
+    "note": "gift.ceo charges for the page and the album. Your team collects and manages the money for the physical gift itself.",
     "free": "Gift Page",
     "free_p": "Free",
     "free_d": "A private page, every memory and photo, and a link for the person you are celebrating.",

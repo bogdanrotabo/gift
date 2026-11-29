@@ -13,7 +13,6 @@
     "skip": "Přejít na obsah"
   },
   "foot": {
-    "preview": "Náhled. Skupinové dárky zatím nejsou v prodeji.",
     "privacy": "Soukromí",
     "terms": "Podmínky"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Ceník",
-    "note": "Navrhované ceny, pouze pro testování v tomto náhledu. gift.ceo účtuje stránku a album. Peníze na samotný dárek vybírá a spravuje váš tým.",
+    "note": "gift.ceo účtuje stránku a album. Peníze na samotný dárek vybírá a spravuje váš tým.",
     "free": "Stránka dárku",
     "free_p": "Zdarma",
     "free_d": "Soukromá stránka, všechny vzpomínky a fotky a odkaz pro oslavence.",

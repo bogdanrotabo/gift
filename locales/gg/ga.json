@@ -13,7 +13,6 @@
     "skip": "Léim go dtí an t-ábhar"
   },
   "foot": {
-    "preview": "Réamhamharc. Níl bronntanais ghrúpa ar díol go fóill.",
     "privacy": "Príobháideachas",
     "terms": "Téarmaí"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Praghsanna",
-    "note": "Praghsanna molta, le haghaidh tástála sa réamhamharc seo amháin. Gearrann gift.ceo táille ar an leathanach agus ar an albam. Is í bhur bhfoireann féin a bhailíonn agus a bhainistíonn an t-airgead don bhronntanas féin.",
+    "note": "Gearrann gift.ceo táille ar an leathanach agus ar an albam. Is í bhur bhfoireann féin a bhailíonn agus a bhainistíonn an t-airgead don bhronntanas féin.",
     "free": "Leathanach bronntanais",
     "free_p": "Saor in aisce",
     "free_d": "Leathanach príobháideach, gach cuimhne agus grianghraf, agus nasc don duine atá á cheiliúradh agaibh.",

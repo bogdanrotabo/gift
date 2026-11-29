@@ -149,6 +149,7 @@ for (const code of ["ro", "de"]) {
     await Promise.all([org.page.waitForURL(/__stripe\/pay/), org.page.click("#pay")]);
     await Promise.all([org.page.waitForURL(/organize\.html/), org.page.click("#sim-pay")]);
     await org.page.waitForSelector("#premium:not([hidden])", { timeout: 30000 });
+    await org.page.waitForFunction(() => document.querySelector("#flash").classList.contains("ok"), null, { timeout: 30000 });
     assert.equal(strip(await org.page.textContent("#flash")), d.org.paid);
     await org.page.waitForSelector("#qrcard svg");
 

@@ -1,5 +1,13 @@
 # gift.ceo
 
+**Group gifts (since 29 November 2026).** The home page is now a group-gift
+product: a team asks one question and hands a colleague an album. It lives in
+`index.html`, `create.html`, `organize.html`, `contribute.html`, `reveal.html`,
+`album.html`, `demo.html`, `pack.html` and `assets/gg*.js`, with the `gg-api`
+function and migration `0013`. What is live, how it is paid, and how to
+rebuild and test it are in [PREVIEW.md](PREVIEW.md). The CEO register
+described below is unchanged and now opens at `register.html`.
+
 A public list of gifts given personally by chief executives, under their own
 name and their company's name. One seat per company, 10,000 CHF once, forever.
 

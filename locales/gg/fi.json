@@ -13,7 +13,6 @@
     "skip": "Siirry sisältöön"
   },
   "foot": {
-    "preview": "Esikatselu. Ryhmälahjat eivät ole vielä myynnissä.",
     "privacy": "Tietosuoja",
     "terms": "Ehdot"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Hinnat",
-    "note": "Ehdotetut hinnat, vain testausta varten tässä esikatselussa. gift.ceo veloittaa sivusta ja albumista. Itse lahjan rahat tiiminne kerää ja hoitaa itse.",
+    "note": "gift.ceo veloittaa sivusta ja albumista. Itse lahjan rahat tiiminne kerää ja hoitaa itse.",
     "free": "Lahjasivu",
     "free_p": "Maksuton",
     "free_d": "Yksityinen sivu, kaikki muistot ja kuvat sekä linkki juhlittavalle.",

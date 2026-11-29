@@ -13,7 +13,6 @@
     "skip": "Preskoči na sadržaj"
   },
   "foot": {
-    "preview": "Pretpregled. Grupni darovi još nisu u prodaji.",
     "privacy": "Privatnost",
     "terms": "Uvjeti"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Cijene",
-    "note": "Predložene cijene, samo za testiranje u ovom pretpregledu. gift.ceo naplaćuje stranicu i album. Novac za sam dar prikuplja i vodi vaš tim.",
+    "note": "gift.ceo naplaćuje stranicu i album. Novac za sam dar prikuplja i vodi vaš tim.",
     "free": "Stranica dara",
     "free_p": "Besplatno",
     "free_d": "Privatna stranica, sva sjećanja i fotografije te poveznica za slavljenika.",

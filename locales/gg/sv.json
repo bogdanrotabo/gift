@@ -13,7 +13,6 @@
     "skip": "Hoppa till innehållet"
   },
   "foot": {
-    "preview": "Förhandsvisning. Gruppgåvor säljs inte ännu.",
     "privacy": "Integritet",
     "terms": "Villkor"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Priser",
-    "note": "Föreslagna priser, endast för test i den här förhandsvisningen. gift.ceo tar betalt för sidan och albumet. Pengarna till själva gåvan samlar ert team in och sköter själva.",
+    "note": "gift.ceo tar betalt för sidan och albumet. Pengarna till själva gåvan samlar ert team in och sköter själva.",
     "free": "Gåvosida",
     "free_p": "Gratis",
     "free_d": "En privat sida, alla minnen och foton samt en länk till den ni firar.",

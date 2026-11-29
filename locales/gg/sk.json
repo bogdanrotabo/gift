@@ -13,7 +13,6 @@
     "skip": "Prejsť na obsah"
   },
   "foot": {
-    "preview": "Náhľad. Skupinové dary zatiaľ nie sú v predaji.",
     "privacy": "Súkromie",
     "terms": "Podmienky"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Cenník",
-    "note": "Navrhované ceny, len na testovanie v tomto náhľade. gift.ceo účtuje stránku a album. Peniaze na samotný dar vyberá a spravuje váš tím.",
+    "note": "gift.ceo účtuje stránku a album. Peniaze na samotný dar vyberá a spravuje váš tím.",
     "free": "Stránka daru",
     "free_p": "Zadarmo",
     "free_d": "Súkromná stránka, všetky spomienky a fotky a odkaz pre oslávenca.",

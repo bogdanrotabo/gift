@@ -55,4 +55,180 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://gift.ceo/demo.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gift.ceo/demo.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gift.ceo/demo.html?lang=bg"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gift.ceo/demo.html?lang=bn"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://gift.ceo/demo.html?lang=cs"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://gift.ceo/demo.html?lang=da"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gift.ceo/demo.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://gift.ceo/demo.html?lang=el"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gift.ceo/demo.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gift.ceo/demo.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gift.ceo/demo.html?lang=et"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://gift.ceo/demo.html?lang=fi"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gift.ceo/demo.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://gift.ceo/demo.html?lang=ga"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://gift.ceo/demo.html?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://gift.ceo/demo.html?lang=hr"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gift.ceo/demo.html?lang=hu"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://gift.ceo/demo.html?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gift.ceo/demo.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gift.ceo/demo.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gift.ceo/demo.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://gift.ceo/demo.html?lang=lt"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://gift.ceo/demo.html?lang=lv"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://gift.ceo/demo.html?lang=ms"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://gift.ceo/demo.html?lang=mt"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://gift.ceo/demo.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gift.ceo/demo.html?lang=pl"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gift.ceo/demo.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gift.ceo/demo.html?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gift.ceo/demo.html?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://gift.ceo/demo.html?lang=sk"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://gift.ceo/demo.html?lang=sl"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://gift.ceo/demo.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://gift.ceo/demo.html?lang=sw"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://gift.ceo/demo.html?lang=th"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://gift.ceo/demo.html?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://gift.ceo/demo.html?lang=ur"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://gift.ceo/demo.html?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://gift.ceo/demo.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gift.ceo/demo.html"/>
+  </url>
+  <url>
+    <loc>https://gift.ceo/create.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gift.ceo/create.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gift.ceo/create.html?lang=bg"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gift.ceo/create.html?lang=bn"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://gift.ceo/create.html?lang=cs"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://gift.ceo/create.html?lang=da"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gift.ceo/create.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://gift.ceo/create.html?lang=el"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gift.ceo/create.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gift.ceo/create.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gift.ceo/create.html?lang=et"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://gift.ceo/create.html?lang=fi"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gift.ceo/create.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://gift.ceo/create.html?lang=ga"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://gift.ceo/create.html?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://gift.ceo/create.html?lang=hr"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gift.ceo/create.html?lang=hu"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://gift.ceo/create.html?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gift.ceo/create.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gift.ceo/create.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gift.ceo/create.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://gift.ceo/create.html?lang=lt"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://gift.ceo/create.html?lang=lv"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://gift.ceo/create.html?lang=ms"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://gift.ceo/create.html?lang=mt"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://gift.ceo/create.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gift.ceo/create.html?lang=pl"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gift.ceo/create.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gift.ceo/create.html?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gift.ceo/create.html?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://gift.ceo/create.html?lang=sk"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://gift.ceo/create.html?lang=sl"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://gift.ceo/create.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://gift.ceo/create.html?lang=sw"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://gift.ceo/create.html?lang=th"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://gift.ceo/create.html?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://gift.ceo/create.html?lang=ur"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://gift.ceo/create.html?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://gift.ceo/create.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gift.ceo/create.html"/>
+  </url>
+  <url>
+    <loc>https://gift.ceo/pack.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gift.ceo/pack.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gift.ceo/pack.html?lang=bg"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gift.ceo/pack.html?lang=bn"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://gift.ceo/pack.html?lang=cs"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://gift.ceo/pack.html?lang=da"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gift.ceo/pack.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://gift.ceo/pack.html?lang=el"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gift.ceo/pack.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gift.ceo/pack.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gift.ceo/pack.html?lang=et"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://gift.ceo/pack.html?lang=fi"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gift.ceo/pack.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://gift.ceo/pack.html?lang=ga"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://gift.ceo/pack.html?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://gift.ceo/pack.html?lang=hr"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gift.ceo/pack.html?lang=hu"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://gift.ceo/pack.html?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gift.ceo/pack.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gift.ceo/pack.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gift.ceo/pack.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://gift.ceo/pack.html?lang=lt"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://gift.ceo/pack.html?lang=lv"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://gift.ceo/pack.html?lang=ms"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://gift.ceo/pack.html?lang=mt"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://gift.ceo/pack.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gift.ceo/pack.html?lang=pl"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gift.ceo/pack.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gift.ceo/pack.html?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gift.ceo/pack.html?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://gift.ceo/pack.html?lang=sk"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://gift.ceo/pack.html?lang=sl"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://gift.ceo/pack.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://gift.ceo/pack.html?lang=sw"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://gift.ceo/pack.html?lang=th"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://gift.ceo/pack.html?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://gift.ceo/pack.html?lang=ur"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://gift.ceo/pack.html?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://gift.ceo/pack.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gift.ceo/pack.html"/>
+  </url>
+  <url>
+    <loc>https://gift.ceo/register.html</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://gift.ceo/register.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gift.ceo/register.html?lang=bg"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://gift.ceo/register.html?lang=bn"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://gift.ceo/register.html?lang=cs"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://gift.ceo/register.html?lang=da"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gift.ceo/register.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://gift.ceo/register.html?lang=el"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gift.ceo/register.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gift.ceo/register.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gift.ceo/register.html?lang=et"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://gift.ceo/register.html?lang=fi"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gift.ceo/register.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="ga" href="https://gift.ceo/register.html?lang=ga"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://gift.ceo/register.html?lang=hi"/>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://gift.ceo/register.html?lang=hr"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gift.ceo/register.html?lang=hu"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://gift.ceo/register.html?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gift.ceo/register.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gift.ceo/register.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gift.ceo/register.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://gift.ceo/register.html?lang=lt"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://gift.ceo/register.html?lang=lv"/>
+    <xhtml:link rel="alternate" hreflang="ms" href="https://gift.ceo/register.html?lang=ms"/>
+    <xhtml:link rel="alternate" hreflang="mt" href="https://gift.ceo/register.html?lang=mt"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://gift.ceo/register.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://gift.ceo/register.html?lang=pl"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://gift.ceo/register.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://gift.ceo/register.html?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://gift.ceo/register.html?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://gift.ceo/register.html?lang=sk"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://gift.ceo/register.html?lang=sl"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://gift.ceo/register.html?lang=sv"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://gift.ceo/register.html?lang=sw"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://gift.ceo/register.html?lang=th"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://gift.ceo/register.html?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://gift.ceo/register.html?lang=ur"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://gift.ceo/register.html?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://gift.ceo/register.html?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gift.ceo/register.html"/>
+  </url>
 </urlset>

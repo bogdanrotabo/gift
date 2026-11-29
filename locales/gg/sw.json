@@ -13,7 +13,6 @@
     "skip": "Ruka hadi maudhui"
   },
   "foot": {
-    "preview": "Onyesho la awali. Zawadi za kikundi bado haziuzwi.",
     "privacy": "Faragha",
     "terms": "Masharti"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Bei",
-    "note": "Bei zinazopendekezwa, kwa majaribio katika onyesho hili la awali tu. gift.ceo hutoza kwa ukurasa na albamu. Pesa za zawadi yenyewe hukusanywa na kusimamiwa na timu yenu.",
+    "note": "gift.ceo hutoza kwa ukurasa na albamu. Pesa za zawadi yenyewe hukusanywa na kusimamiwa na timu yenu.",
     "free": "Ukurasa wa zawadi",
     "free_p": "Bila malipo",
     "free_d": "Ukurasa wa faragha, kumbukumbu na picha zote, na kiungo kwa mtu mnayemsherehekea.",

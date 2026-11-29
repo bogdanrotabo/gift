@@ -13,7 +13,6 @@
     "skip": "Aller au contenu"
   },
   "foot": {
-    "preview": "Aperçu. Les cadeaux de groupe ne sont pas encore en vente.",
     "privacy": "Confidentialité",
     "terms": "Conditions"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Tarifs",
-    "note": "Prix proposés, pour test dans cet aperçu uniquement. gift.ceo facture la page et l’album. Votre équipe collecte et gère elle-même l’argent du cadeau physique.",
+    "note": "gift.ceo facture la page et l’album. Votre équipe collecte et gère elle-même l’argent du cadeau physique.",
     "free": "Page cadeau",
     "free_p": "Gratuit",
     "free_d": "Une page privée, tous les souvenirs et photos, et un lien pour la personne que vous fêtez.",

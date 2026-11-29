@@ -77,8 +77,28 @@ export async function verifyStripe(secret, body, header, now = Date.now(), toler
   return (parts.v1 || []).some(sig => safeEqual(sig, want));
 }
 
-// The real provider. Used only when a key is configured; refuses a live key
-// unless the deployment explicitly allows it, so the preview cannot charge.
+const toHex = bytes => { let s = ""; for (const b of bytes) s += b.toString(16).padStart(2, "0"); return s; };
+
+// Production provider: Stripe Payment Links. A link URL is public by design, so
+// no secret key exists anywhere in this function. Each purchase is told apart
+// by client_reference_id (the gg_checkouts row id), which Stripe echoes back
+// on the signed checkout.session.completed event. The amount is fixed on the
+// link and checked again on the way in.
+export function paymentLinkProvider(links, { mode = "live" } = {}) {
+  if (!links || !links.reveal || !links.pack) return null;
+  return {
+    mode,
+    async createSession({ kind, locale, reference }) {
+      const u = new URL(links[kind]);
+      u.searchParams.set("client_reference_id", reference);
+      u.searchParams.set("locale", locale);
+      return { id: null, url: u.toString() };
+    }
+  };
+}
+
+// The Checkout Sessions provider, for a deployment that holds a secret key.
+// Refuses a live key unless the deployment explicitly allows it.
 export function stripeProvider(secretKey, { allowLive = false } = {}) {
   if (!secretKey) return null;
   if (!secretKey.startsWith("sk_test_") && !allowLive) {
@@ -192,7 +212,12 @@ export function createApi({ db, stripe, webhookSecret, siteOrigin, allowOrigins 
     if (!stripe) return fail(req, 503, "payments_not_configured");
     const price = PRICES[kind];
     const { locale, fallback } = checkoutLocale(lang);
-    const reference = kind === "reveal" ? gift.id : pack.id;
+    // The checkout row comes first: its id is the client_reference_id Stripe
+    // echoes back on the webhook, which is how a payment finds its gift. With
+    // Payment Links there is no session id until the customer has paid.
+    const reference = (await q(
+      `insert into gg_checkouts (kind, gift_id, pack_id, amount, currency) values ($1,$2,$3,$4,$5) returning id`,
+      [kind, gift ? gift.id : null, pack ? pack.id : null, price.amount, price.currency]))[0].id;
     // Only our own pages may be a return target, and the token itself is never
     // put in a URL we hand to the provider: the client restores it from the
     // fragment it kept.
@@ -200,8 +225,7 @@ export function createApi({ db, stripe, webhookSecret, siteOrigin, allowOrigins 
     const ok = new URL(back); ok.searchParams.set("paid", "1");
     const no = new URL(back); no.searchParams.set("paid", "0");
     const s = await stripe.createSession({ kind, ...price, locale, successUrl: ok.toString(), cancelUrl: no.toString(), reference });
-    await q(`insert into gg_checkouts (session_id, kind, gift_id, pack_id, amount, currency) values ($1,$2,$3,$4,$5,$6)`,
-      [s.id, kind, gift ? gift.id : null, pack ? pack.id : null, price.amount, price.currency]);
+    if (s.id) await q(`update gg_checkouts set session_id = $2 where id = $1`, [reference, s.id]);
     return json(req, 200, { url: s.url, locale, locale_fallback: fallback, mode: stripe.mode });
   }
 
@@ -299,7 +323,7 @@ export function createApi({ db, stripe, webhookSecret, siteOrigin, allowOrigins 
         const b = await body(req);
         const ph = b && decodePhoto(b.photo);
         if (!ph) return fail(req, 422, "photo_invalid");
-        const rows = await q(`insert into gg_photos (gift_id, mime, bytes) values ($1,$2,$3) returning id`, [g.id, ph.mime, ph.bytes]);
+        const rows = await q(`insert into gg_photos (gift_id, mime, bytes) values ($1,$2,decode($3, 'hex')) returning id`, [g.id, ph.mime, toHex(ph.bytes)]);
         if (g.reveal_photo) await q(`delete from gg_photos where id = $1 and gift_id = $2`, [g.reveal_photo, g.id]);
         await q(`update gg_gifts set reveal_photo = $2 where id = $1`, [g.id, rows[0].id]);
         return json(req, 201, { id: rows[0].id });
@@ -341,7 +365,7 @@ export function createApi({ db, stripe, webhookSecret, siteOrigin, allowOrigins 
         if (b.photo) {
           const ph = decodePhoto(b.photo);
           if (!ph) return fail(req, 422, "photo_invalid");
-          photoId = (await q(`insert into gg_photos (gift_id, mime, bytes) values ($1,$2,$3) returning id`, [g.id, ph.mime, ph.bytes]))[0].id;
+          photoId = (await q(`insert into gg_photos (gift_id, mime, bytes) values ($1,$2,decode($3, 'hex')) returning id`, [g.id, ph.mime, toHex(ph.bytes)]))[0].id;
         }
         const del = newToken("c");
         const rows = await q(
@@ -437,7 +461,12 @@ export function createApi({ db, stripe, webhookSecret, siteOrigin, allowOrigins 
           || (ev.type === "checkout.session.completed" && ev.data.object.payment_status === "paid");
         if (!paid) return json(req, 200, { received: true, ignored: ev.type });
         const s = ev.data.object;
-        const r = (await q(`select gg_apply_payment($1,$2,$3,$4) as r`, [ev.id, s.id, s.amount_total, s.currency]))[0].r;
+        const ref = isUuid(s.client_reference_id) ? s.client_reference_id : null;
+        if (!ref) return json(req, 200, { received: true, ok: false, reason: "unknown_session" });
+        // With Adaptive Pricing the price we set (CHF) is in currency_conversion.
+        const conv = s.currency_conversion;
+        const r = (await q(`select gg_apply_payment($1,$2::uuid,$3,$4,$5) as r`,
+          [ev.id, ref, s.id, conv ? conv.amount_total : s.amount_total, conv ? conv.source_currency : s.currency]))[0].r;
         // unknown_session is somebody else's payment on a shared Stripe
         // account (the CEO seats use the same one): acknowledge, do nothing.
         return json(req, 200, { received: true, ...r });

@@ -13,7 +13,6 @@
     "skip": "Liigu sisu juurde"
   },
   "foot": {
-    "preview": "Eelvaade. Ühiskingitused ei ole veel müügil.",
     "privacy": "Privaatsus",
     "terms": "Tingimused"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Hinnad",
-    "note": "Pakutavad hinnad, ainult testimiseks selles eelvaates. gift.ceo võtab tasu lehe ja albumi eest. Päris kingituse raha kogub ja haldab teie meeskond ise.",
+    "note": "gift.ceo võtab tasu lehe ja albumi eest. Päris kingituse raha kogub ja haldab teie meeskond ise.",
     "free": "Kingituse leht",
     "free_p": "Tasuta",
     "free_d": "Privaatne leht, kõik mälestused ja fotod ning link inimesele, keda tähistate.",

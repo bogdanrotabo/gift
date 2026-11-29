@@ -13,7 +13,6 @@
     "skip": "İçeriğe geç"
   },
   "foot": {
-    "preview": "Önizleme. Grup hediyeleri henüz satışta değil.",
     "privacy": "Gizlilik",
     "terms": "Koşullar"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Fiyatlar",
-    "note": "Önerilen fiyatlardır, yalnızca bu önizlemede deneme amaçlıdır. gift.ceo sayfa ve albüm için ücret alır. Asıl hediyenin parasını ekibiniz toplar ve yönetir.",
+    "note": "gift.ceo sayfa ve albüm için ücret alır. Asıl hediyenin parasını ekibiniz toplar ve yönetir.",
     "free": "Hediye sayfası",
     "free_p": "Ücretsiz",
     "free_d": "Özel bir sayfa, bütün anılar ve fotoğraflar ve kutladığınız kişi için bir bağlantı.",

@@ -13,7 +13,6 @@
     "skip": "Przejdź do treści"
   },
   "foot": {
-    "preview": "Wersja poglądowa. Prezenty grupowe nie są jeszcze w sprzedaży.",
     "privacy": "Prywatność",
     "terms": "Regulamin"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Cennik",
-    "note": "Ceny proponowane, wyłącznie do testów w tej wersji poglądowej. gift.ceo pobiera opłatę za stronę i album. Pieniądze na sam prezent zbiera i rozlicza Wasz zespół.",
+    "note": "gift.ceo pobiera opłatę za stronę i album. Pieniądze na sam prezent zbiera i rozlicza Wasz zespół.",
     "free": "Strona prezentu",
     "free_p": "Bezpłatnie",
     "free_d": "Prywatna strona, wszystkie wspomnienia i zdjęcia oraz link dla osoby, którą żegnacie.",

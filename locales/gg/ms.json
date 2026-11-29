@@ -13,7 +13,6 @@
     "skip": "Langkau ke kandungan"
   },
   "foot": {
-    "preview": "Pratonton. Hadiah berkumpulan belum dijual.",
     "privacy": "Privasi",
     "terms": "Terma"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Harga",
-    "note": "Harga cadangan, untuk ujian dalam pratonton ini sahaja. gift.ceo mengenakan bayaran untuk halaman dan album. Wang untuk hadiah sebenar dikumpul dan diurus oleh pasukan anda sendiri.",
+    "note": "gift.ceo mengenakan bayaran untuk halaman dan album. Wang untuk hadiah sebenar dikumpul dan diurus oleh pasukan anda sendiri.",
     "free": "Halaman hadiah",
     "free_p": "Percuma",
     "free_d": "Halaman peribadi, semua kenangan dan foto, serta pautan untuk orang yang anda raikan.",

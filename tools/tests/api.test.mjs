@@ -211,3 +211,31 @@ test("the preview never serves tooling or schema", async () => {
     assert.equal((await fetch(p.origin + u)).status, 404, u);
   }
 });
+
+test("Payment Links provider: reference and language ride on the public link, no secret involved", async () => {
+  const { paymentLinkProvider } = await import("../../supabase/functions/gg-api/core.js");
+  assert.equal(paymentLinkProvider({ reveal: "https://buy.stripe.com/x" }), null, "both links are required");
+  const pl = paymentLinkProvider({ reveal: "https://buy.stripe.com/rev", pack: "https://buy.stripe.com/pack" });
+  const s = await pl.createSession({ kind: "reveal", locale: "de", reference: "11111111-2222-3333-4444-555555555555" });
+  const u = new URL(s.url);
+  assert.equal(u.origin + u.pathname, "https://buy.stripe.com/rev");
+  assert.equal(u.searchParams.get("client_reference_id"), "11111111-2222-3333-4444-555555555555");
+  assert.equal(u.searchParams.get("locale"), "de");
+  assert.equal(s.id, null);
+  assert.equal(pl.mode, "live");
+});
+
+test("the same reference paid in a second session is recorded but never granted twice", async () => {
+  const buy = await call("POST", "/checkout", { body: { kind: "pack" } });
+  const sid = sessionOf(buy.json.url);
+  const ref = p.sessions.get(sid).reference;
+  assert.equal((await p.deliver(sid)).body.granted, true);
+  // Same reference, a different Stripe session: someone paid the link twice.
+  p.sessions.set("cs_test_sim_second", { ...p.sessions.get(sid), id: "cs_test_sim_second" });
+  const again = await p.deliver("cs_test_sim_second");
+  assert.deepEqual([again.body.granted, again.body.reason], [false, "duplicate"]);
+  const note = (await p.db.query("select note from gg_payments where session_id = 'cs_test_sim_second'")).rows[0].note;
+  assert.equal(note, "second_session_same_reference", "kept on record so it can be refunded");
+  const pack = (await p.db.query("select credits_total from gg_packs p join gg_checkouts c on c.pack_id = p.id where c.id = $1", [ref])).rows[0];
+  assert.equal(pack.credits_total, 10, "still ten credits, not twenty");
+});

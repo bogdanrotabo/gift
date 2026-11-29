@@ -13,7 +13,6 @@
     "skip": "Zum Inhalt springen"
   },
   "foot": {
-    "preview": "Vorschau. Gruppengeschenke sind noch nicht im Verkauf.",
     "privacy": "Datenschutz",
     "terms": "Bedingungen"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Preise",
-    "note": "Vorgeschlagene Preise, nur zum Testen in dieser Vorschau. gift.ceo verrechnet die Seite und das Album. Das Geld für das eigentliche Geschenk sammelt und verwaltet euer Team selbst.",
+    "note": "gift.ceo verrechnet die Seite und das Album. Das Geld für das eigentliche Geschenk sammelt und verwaltet euer Team selbst.",
     "free": "Geschenkseite",
     "free_p": "Kostenlos",
     "free_d": "Eine private Seite, alle Erinnerungen und Fotos und ein Link für die Person, die gefeiert wird.",

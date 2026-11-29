@@ -13,7 +13,6 @@
     "skip": "Pereiti prie turinio"
   },
   "foot": {
-    "preview": "Peržiūra. Grupinės dovanos dar neparduodamos.",
     "privacy": "Privatumas",
     "terms": "Sąlygos"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Kainos",
-    "note": "Siūlomos kainos, tik bandymui šioje peržiūroje. gift.ceo ima mokestį už puslapį ir albumą. Pinigus pačiai dovanai renka ir tvarko jūsų komanda.",
+    "note": "gift.ceo ima mokestį už puslapį ir albumą. Pinigus pačiai dovanai renka ir tvarko jūsų komanda.",
     "free": "Dovanos puslapis",
     "free_p": "Nemokamai",
     "free_d": "Privatus puslapis, visi prisiminimai ir nuotraukos bei nuoroda žmogui, kurį pagerbiate.",

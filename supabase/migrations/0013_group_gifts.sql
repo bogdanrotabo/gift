@@ -1,4 +1,4 @@
--- 0013 — group gifts (preview). NOT applied to production.
+-- 0013 — group gifts. Applied to production on 29 November 2026.
 --
 -- Everything here is new and prefixed gg_. Nothing in the CEO register
 -- (companies, ceos, gifts, profiles, founding_*) is read, altered or renamed,
@@ -81,8 +81,10 @@ create table if not exists gg_pack_uses (
 );
 
 create table if not exists gg_checkouts (
+  -- id is the client_reference_id handed to Stripe. session_id is only known
+  -- once a Payment Link has been paid, so it is filled by the webhook.
   id         uuid primary key default gen_random_uuid(),
-  session_id text not null unique,
+  session_id text unique,
   kind       text not null check (kind in ('reveal', 'pack')),
   gift_id    uuid references gg_gifts(id) on delete set null,
   pack_id    uuid references gg_packs(id) on delete set null,
@@ -120,7 +122,7 @@ alter table gg_payments      enable row level security;
 -- Called by the webhook, after the signature has been verified.
 -- Idempotent: the second call for the same event or the same session returns
 -- granted=false, reason=duplicate, and changes nothing.
-create or replace function gg_apply_payment(p_event text, p_session text, p_amount integer, p_currency text)
+create or replace function gg_apply_payment(p_event text, p_reference uuid, p_session text, p_amount integer, p_currency text)
 returns jsonb
 language plpgsql
 set search_path = public
@@ -131,9 +133,17 @@ declare
   did boolean := false;
   why text := null;
 begin
-  select * into c from gg_checkouts where session_id = p_session for update;
+  select * into c from gg_checkouts where id = p_reference for update;
   if not found then
     return jsonb_build_object('ok', false, 'reason', 'unknown_session');
+  end if;
+  -- One checkout, one session: a second, different session naming the same
+  -- reference (the same link paid twice) is never granted again.
+  if c.session_id is not null and c.session_id <> p_session then
+    insert into gg_payments (event_id, session_id, kind, gift_id, pack_id, amount, currency, granted, note)
+    values (p_event, p_session, c.kind, c.gift_id, c.pack_id, coalesce(p_amount, 0), lower(coalesce(p_currency, '')), false, 'second_session_same_reference')
+    on conflict do nothing;
+    return jsonb_build_object('ok', true, 'granted', false, 'reason', 'duplicate');
   end if;
   if p_amount is distinct from c.amount or lower(p_currency) is distinct from c.currency then
     return jsonb_build_object('ok', false, 'reason', 'amount_mismatch');
@@ -160,7 +170,7 @@ begin
   end if;
 
   update gg_payments set granted = did, note = why where event_id = p_event;
-  update gg_checkouts set status = 'paid', paid_at = now() where id = c.id;
+  update gg_checkouts set status = 'paid', paid_at = now(), session_id = p_session where id = c.id;
   return jsonb_build_object('ok', true, 'granted', did, 'reason', why, 'kind', c.kind);
 end;
 $$;
@@ -206,8 +216,13 @@ $$;
 do $$
 begin
   if exists (select 1 from pg_roles where rolname = 'anon') then
-    revoke all on function gg_apply_payment(text, text, integer, text) from public, anon, authenticated;
+    revoke all on function gg_apply_payment(text, uuid, text, integer, text) from public, anon, authenticated;
+    -- RLS with no policy already returns nothing; this removes the grants too,
+    -- so the tables are not even visible through the public API.
+    revoke all on gg_gifts, gg_photos, gg_contributions, gg_packs, gg_pack_uses, gg_checkouts, gg_payments from anon, authenticated;
     revoke all on function gg_consume_credit(text, uuid) from public, anon, authenticated;
+    -- stripe-webhook calls gg_apply_payment through PostgREST as service_role.
+    grant execute on function gg_apply_payment(text, uuid, text, integer, text) to service_role;
   end if;
 end;
 $$;

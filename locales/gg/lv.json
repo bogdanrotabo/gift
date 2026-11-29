@@ -13,7 +13,6 @@
     "skip": "Pāriet uz saturu"
   },
   "foot": {
-    "preview": "Priekšskatījums. Kopīgās dāvanas vēl netiek pārdotas.",
     "privacy": "Privātums",
     "terms": "Noteikumi"
   },
@@ -60,7 +59,7 @@
   },
   "price": {
     "title": "Cenas",
-    "note": "Piedāvātās cenas, tikai testēšanai šajā priekšskatījumā. gift.ceo iekasē maksu par lapu un albumu. Naudu pašai dāvanai vāc un pārvalda jūsu komanda.",
+    "note": "gift.ceo iekasē maksu par lapu un albumu. Naudu pašai dāvanai vāc un pārvalda jūsu komanda.",
     "free": "Dāvanas lapa",
     "free_p": "Bez maksas",
     "free_d": "Privāta lapa, visas atmiņas un fotogrāfijas, kā arī saite cilvēkam, kuru godināt.",
