@@ -1,0 +1,37 @@
+{
+  "note": "Source of truth for the photo set. tools/build-images.mjs reads this and writes media/img/* plus media/manifest.images.json. All twelve are original AI-generated images (no stock, no real people); Markus, Joel and the workshop are fictional.",
+  "provenance": {
+    "generator": "Figma AI image generation (model gpt-image-2.5-flare), text-to-image, no reference photos",
+    "generated": "2026-11-28",
+    "account": "the site owner's own Figma account",
+    "rights": "Generated for gift.ceo by its owner; no third-party photographs, logos, trademarks or likenesses of real people were used as input. Depicted persons are fictional.",
+    "figma_file": "kAdb86EvEKMuT5wFsbi39d",
+    "post": "Resized and re-encoded only (sharp). No retouching. No text or interface was generated inside any image; QR codes and lettering are added in HTML."
+  },
+  "images": [
+    { "id": "01", "slug": "cover-wide", "src": "01-cover-wide.png", "alt": "img.01", "destination": "Landing hero, desktop and tablet (760px and wider); Open Graph image; film 27-30 s", "focal": [0.66, 0.52], "crop": "native 16:9; left 45% kept empty for the HTML headline", "widths": [640, 960, 1280, 1536],
+      "prompt": "Closed forest-green linen album on a worn oak workbench, Swiss workshop, morning side light, vintage workshop photo with worn corners sticking out between the pages, left 45% empty for a headline." },
+    { "id": "02", "slug": "cover-mobile", "src": "02-cover-mobile.png", "alt": "img.02", "destination": "Landing hero, phones (under 760px); film 0-4 s (9:16)", "focal": [0.52, 0.30], "crop": "native 9:16; the hero crops to the top 4:5 so the photograph stays above the first scroll", "widths": [480, 720, 864], "extra": [{ "suffix": "hero", "ratio": [4, 5], "gravity": "north" }],
+      "prompt": "Half-open green album from above, a thumb holding the corner of the vintage photograph in the upper third, portrait composition." },
+    { "id": "03", "slug": "markus-portrait", "src": "03-markus-portrait.png", "alt": "img.03", "destination": "Sample album page 1; landing story section", "focal": [0.52, 0.22], "crop": "native 4:5; square crop keeps the face (top-centre)", "widths": [480, 800, 1024],
+      "prompt": "Markus, 62, silver-grey hair, trimmed grey beard, round steel glasses, faded navy work jacket, by the tall workshop window, diffuse light, relaxed." },
+    { "id": "04", "slug": "first-day-archive", "src": "04-first-day-archive.png", "alt": "img.04", "destination": "Sample album page 2; film 0-4 s (16:9)", "focal": [0.74, 0.32], "crop": "native 4:3 including the white print border", "widths": [480, 800, 1280],
+      "prompt": "Fictional 1990s archive snapshot: a younger Markus on his first day beside the green tool cabinet, flash, faded colour, white border." },
+    { "id": "05", "slug": "caliper-hands", "src": "05-caliper-hands.png", "alt": "img.05", "destination": "Joel's contribution photo in the sample album; film 9-15 s", "focal": [0.50, 0.42], "crop": "native 4:3; 1:1 crop centred on the caliper", "widths": [480, 800, 1280],
+      "prompt": "Macro: the master's weathered hands pass a vernier caliper to the apprentice's hands over the workbench." },
+    { "id": "06", "slug": "joel-break-table", "src": "06-joel-break-table.png", "alt": "img.06", "destination": "Landing 'how it works' step 2; film 9-15 s", "focal": [0.48, 0.36], "crop": "native 4:3", "widths": [480, 800, 1280],
+      "prompt": "Joel, 28, curly brown hair, navy overalls, at the break table, hesitating over his phone (screen not visible)." },
+    { "id": "07", "slug": "workshop-group", "src": "07-workshop-group.png", "alt": "img.07", "destination": "Sample album page 3; landing 'everyone adds a memory' band", "focal": [0.50, 0.42], "crop": "native 3:2", "widths": [640, 960, 1536],
+      "prompt": "Six colleagues around the workbench with Markus in the middle, spontaneous glances, worn overalls." },
+    { "id": "08", "slug": "envelope-card", "src": "08-envelope-card.png", "alt": "img.08", "destination": "Recipient invitation (print card); the live QR code is composited on the blank card in HTML; film 15-21 s", "focal": [0.52, 0.52], "crop": "native 4:3; the blank card spans x 45-76%, y 23-80% and the QR overlay is positioned from these numbers", "widths": [480, 800, 1280], "overlay": { "card": [0.452, 0.225, 0.762, 0.800] },
+      "prompt": "Open ivory envelope with a completely blank cream card, from above, on the workbench." },
+    { "id": "09", "slug": "markus-reading", "src": "09-markus-reading.png", "alt": "img.09", "destination": "Landing reveal section; film 15-21 s", "focal": [0.52, 0.30], "crop": "native 4:5", "widths": [480, 800, 1024],
+      "prompt": "Close portrait of Markus reading the album in silence, warm light reflected from the page." },
+    { "id": "10", "slug": "colleagues-watching", "src": "10-colleagues-watching.png", "alt": "img.10", "destination": "Landing reveal section (secondary); film 15-21 s cutaway", "focal": [0.50, 0.40], "crop": "native 3:2", "widths": [640, 960, 1536],
+      "prompt": "Joel and a colleague in profile, watching Markus's reaction." },
+    { "id": "11", "slug": "jetty-sunrise", "src": "11-jetty-sunrise.png", "alt": "img.11", "destination": "The reveal itself: last spread of the sample album; film 21-27 s", "focal": [0.36, 0.62], "crop": "native 16:9; the 9:16 reframing centres on the rods and mugs", "widths": [640, 960, 1280, 1536],
+      "prompt": "Two fishing rods on an alpine jetty at sunrise, two enamel mugs, almost still water." },
+    { "id": "12", "slug": "last-page", "src": "12-last-page.png", "alt": "img.12", "destination": "Sample album closing page; film 21-27 s", "focal": [0.62, 0.58], "crop": "native 4:3", "widths": [480, 800, 1280],
+      "prompt": "The album's last page beside a print of Markus and his son on the jetty." }
+  ]
+}

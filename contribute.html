@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-title="con.message">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gift.ceo</title>
+<!-- head:start -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:site_name" content="gift.ceo">
+<meta property="og:type" content="website">
+<meta property="og:title" content="gift.ceo — One gift. A story from everyone.">
+<meta property="og:description" content="Ask the whole team one question and gather every memory into one album.">
+<meta property="og:image" content="https://gift.ceo/media/img/cover-wide-1280.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/gg.css?v=1">
+<!-- head:end -->
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+<header data-chrome></header>
+
+<main id="main" class="wrap narrow" style="padding-top:20px">
+  <p class="msg" id="closed" role="alert" hidden data-i18n="con.closed"></p>
+
+  <div id="ask" hidden>
+    <p class="eyebrow" id="for"></p>
+    <h1 class="ask" id="q" dir="auto"></h1>
+    <p class="hint" id="meta"></p>
+    <hr class="rule">
+
+    <form id="f" novalidate>
+      <p class="msg err" id="err" role="alert" hidden></p>
+      <label class="field"><span data-i18n="con.message">Your memory</span>
+        <textarea id="message" maxlength="1500" required dir="auto"></textarea>
+        <small id="hint"></small>
+      </label>
+
+      <div class="photo-pick">
+        <img id="thumb" alt="" hidden>
+        <label class="btn btn-small" for="file" data-i18n="con.photo">Add a photo</label>
+        <input class="sr" type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic">
+        <button type="button" class="btn btn-quiet btn-small" id="nophoto" hidden data-i18n="con.photo_remove">Remove photo</button>
+      </div>
+
+      <label class="field"><span data-i18n="con.name">Your name</span>
+        <input type="text" id="author" maxlength="60" autocomplete="name" required dir="auto">
+      </label>
+
+      <button class="btn btn-primary" type="submit" id="go" data-i18n="con.send">Add my memory</button>
+    </form>
+  </div>
+
+  <div id="done" hidden>
+    <hr class="rule">
+    <h1 style="font-size:clamp(1.8rem,6vw,2.6rem)" data-i18n="con.done_t" tabindex="-1" id="done-h">Thank you. It is in the album.</h1>
+    <p id="done-d" style="margin-top:14px"></p>
+    <p class="msg ok" id="undone" role="status" hidden data-i18n="con.undone"></p>
+    <div class="rowbtns" style="margin-top:24px">
+      <button type="button" class="btn" id="another" data-i18n="con.another">Write another</button>
+      <button type="button" class="btn btn-danger" id="undo" data-i18n="con.undo">Delete my memory</button>
+    </div>
+  </div>
+</main>
+
+<footer data-footer></footer>
+
+<script type="module">
+import { boot, t, tn, lang, api, errText, hashToken, shrinkPhoto, fmtDate, setTitleVars, $ } from "/assets/gg.js";
+
+await boot({ nav: "min" });
+const token = hashToken("i");
+let gift, count = 0, photo = null, mineToken = null;
+
+const draw = () => {
+  if (!gift) return;
+  $("#for").textContent = t("con.for", { name: gift.recipient_name });
+  // The question is the organiser's own sentence: shown as written.
+  $("#q").textContent = gift.question;
+  const bits = [];
+  if (gift.organizer_name) bits.push(t("con.from", { organizer: gift.organizer_name }));
+  if (gift.event_date) bits.push(t("con.until", { date: fmtDate(gift.event_date) }));
+  if (count > 0) bits.push(tn("n_memories", count));
+  $("#meta").textContent = bits.join(" · ");
+  $("#hint").textContent = t("con.message_hint", { name: gift.recipient_name });
+  $("#done-d").textContent = t("con.done_d", { name: gift.recipient_name });
+};
+document.addEventListener("gg:lang", draw);
+
+try {
+  if (!token) throw new Error("no token");
+  const r = await api("/invite", { token });
+  gift = r.gift; count = r.count;
+  setTitleVars({ name: gift.recipient_name });
+  document.title = t("con.for", { name: gift.recipient_name }) + " · gift.ceo";
+  draw();
+  $("#ask").hidden = false;
+} catch (e) {
+  $("#closed").hidden = false;
+}
+
+$("#file").addEventListener("change", async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    photo = await shrinkPhoto(file);
+    $("#thumb").src = photo; $("#thumb").hidden = false; $("#nophoto").hidden = false;
+    $("#err").hidden = true;
+  } catch (ex) {
+    photo = null;
+    $("#err").textContent = t("err.photo_invalid"); $("#err").hidden = false;
+  }
+});
+$("#nophoto").addEventListener("click", () => { photo = null; $("#file").value = ""; $("#thumb").hidden = true; $("#nophoto").hidden = true; });
+
+$("#f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = $("#go"), err = $("#err");
+  err.hidden = true; btn.disabled = true; btn.textContent = t("con.sending");
+  try {
+    const r = await api("/invite/contributions", { method: "POST", token, body: {
+      author_name: $("#author").value, message: $("#message").value, lang, photo: photo ? photo.split(",")[1] : undefined
+    } });
+    mineToken = r.delete_token; count++;
+    $("#ask").hidden = true; $("#done").hidden = false; $("#undone").hidden = true; $("#undo").hidden = false;
+    $("#done-h").focus();
+  } catch (ex) {
+    err.textContent = errText(ex); err.hidden = false;
+    (ex.code === "author_required" ? $("#author") : $("#message")).focus();
+  } finally {
+    btn.disabled = false; btn.textContent = t("con.send");
+  }
+});
+$("#undo").addEventListener("click", async () => {
+  try { await api("/contribution", { method: "DELETE", token: mineToken }); count--; $("#undone").hidden = false; $("#undo").hidden = true; }
+  catch (ex) { /* already gone is the same outcome */ $("#undone").hidden = false; $("#undo").hidden = true; }
+});
+$("#another").addEventListener("click", () => {
+  $("#message").value = ""; photo = null; $("#file").value = ""; $("#thumb").hidden = true; $("#nophoto").hidden = true;
+  $("#done").hidden = true; $("#ask").hidden = false; draw(); $("#message").focus();
+});
+</script>
+</body>
+</html>

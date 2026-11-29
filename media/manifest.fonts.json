@@ -1,0 +1,368 @@
+{
+ "license": "SIL Open Font License 1.1",
+ "source": "@fontsource npm packages (Google Fonts builds)",
+ "self_hosted": true,
+ "system_fallback": "Chinese, Japanese and Korean use the reader's own system fonts (stacks in assets/gg.css); they are too large to self-host and are present on every device set to those languages.",
+ "files": [
+  {
+   "file": "assets/fonts/dm-sans-latin-400-normal.woff2",
+   "family": "DM Sans",
+   "subset": "latin",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 14200
+  },
+  {
+   "file": "assets/fonts/dm-sans-latin-500-normal.woff2",
+   "family": "DM Sans",
+   "subset": "latin",
+   "weight": 500,
+   "style": "normal",
+   "bytes": 14304
+  },
+  {
+   "file": "assets/fonts/dm-sans-latin-700-normal.woff2",
+   "family": "DM Sans",
+   "subset": "latin",
+   "weight": 700,
+   "style": "normal",
+   "bytes": 14348
+  },
+  {
+   "file": "assets/fonts/dm-sans-latin-ext-400-normal.woff2",
+   "family": "DM Sans",
+   "subset": "latin-ext",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 7364
+  },
+  {
+   "file": "assets/fonts/dm-sans-latin-ext-500-normal.woff2",
+   "family": "DM Sans",
+   "subset": "latin-ext",
+   "weight": 500,
+   "style": "normal",
+   "bytes": 7432
+  },
+  {
+   "file": "assets/fonts/dm-sans-latin-ext-700-normal.woff2",
+   "family": "DM Sans",
+   "subset": "latin-ext",
+   "weight": 700,
+   "style": "normal",
+   "bytes": 7452
+  },
+  {
+   "file": "assets/fonts/noto-nastaliq-urdu-arabic-400-normal.woff2",
+   "family": "Noto Nastaliq Urdu",
+   "subset": "arabic",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 159368
+  },
+  {
+   "file": "assets/fonts/noto-nastaliq-urdu-arabic-700-normal.woff2",
+   "family": "Noto Nastaliq Urdu",
+   "subset": "arabic",
+   "weight": 700,
+   "style": "normal",
+   "bytes": 157608
+  },
+  {
+   "file": "assets/fonts/noto-sans-arabic-arabic-400-normal.woff2",
+   "family": "Noto Sans Arabic",
+   "subset": "arabic",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 48840
+  },
+  {
+   "file": "assets/fonts/noto-sans-arabic-arabic-700-normal.woff2",
+   "family": "Noto Sans Arabic",
+   "subset": "arabic",
+   "weight": 700,
+   "style": "normal",
+   "bytes": 50228
+  },
+  {
+   "file": "assets/fonts/noto-sans-bengali-bengali-400-normal.woff2",
+   "family": "Noto Sans Bengali",
+   "subset": "bengali",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 44352
+  },
+  {
+   "file": "assets/fonts/noto-sans-bengali-bengali-700-normal.woff2",
+   "family": "Noto Sans Bengali",
+   "subset": "bengali",
+   "weight": 700,
+   "style": "normal",
+   "bytes": 47788
+  },
+  {
+   "file": "assets/fonts/noto-sans-cyrillic-400-normal.woff2",
+   "family": "Noto Sans",
+   "subset": "cyrillic",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 7096
+  },
+  {
+   "file": "assets/fonts/noto-sans-cyrillic-700-normal.woff2",
+   "family": "Noto Sans",
+   "subset": "cyrillic",
+   "weight": 700,
+   "style": "normal",
+   "bytes": 7288
+  },
+  {
+   "file": "assets/fonts/noto-sans-cyrillic-ext-400-normal.woff2",
+   "family": "Noto Sans",
+   "subset": "cyrillic-ext",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 22220
+  },
+  {
+   "file": "assets/fonts/noto-sans-cyrillic-ext-700-normal.woff2",
+   "family": "Noto Sans",
+   "subset": "cyrillic-ext",
+   "weight": 700,
+   "style": "normal",
+   "bytes": 22264
+  },
+  {
+   "file": "assets/fonts/noto-sans-devanagari-devanagari-400-normal.woff2",
+   "family": "Noto Sans Devanagari",
+   "subset": "devanagari",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 50416
+  },
+  {
+   "file": "assets/fonts/noto-sans-devanagari-devanagari-700-normal.woff2",
+   "family": "Noto Sans Devanagari",
+   "subset": "devanagari",
+   "weight": 700,
+   "style": "normal",
+   "bytes": 53984
+  },
+  {
+   "file": "assets/fonts/noto-sans-greek-400-normal.woff2",
+   "family": "Noto Sans",
+   "subset": "greek",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 7888
+  },
+  {
+   "file": "assets/fonts/noto-sans-greek-700-normal.woff2",
+   "family": "Noto Sans",
+   "subset": "greek",
+   "weight": 700,
+   "style": "normal",
+   "bytes": 8000
+  },
+  {
+   "file": "assets/fonts/noto-sans-latin-400-normal.woff2",
+   "family": "Noto Sans",
+   "subset": "latin",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 13120
+  },
+  {
+   "file": "assets/fonts/noto-sans-latin-700-normal.woff2",
+   "family": "Noto Sans",
+   "subset": "latin",
+   "weight": 700,
+   "style": "normal",
+   "bytes": 13464
+  },
+  {
+   "file": "assets/fonts/noto-sans-latin-ext-400-normal.woff2",
+   "family": "Noto Sans",
+   "subset": "latin-ext",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 55640
+  },
+  {
+   "file": "assets/fonts/noto-sans-latin-ext-700-normal.woff2",
+   "family": "Noto Sans",
+   "subset": "latin-ext",
+   "weight": 700,
+   "style": "normal",
+   "bytes": 59144
+  },
+  {
+   "file": "assets/fonts/noto-sans-thai-thai-400-normal.woff2",
+   "family": "Noto Sans Thai",
+   "subset": "thai",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 9112
+  },
+  {
+   "file": "assets/fonts/noto-sans-thai-thai-700-normal.woff2",
+   "family": "Noto Sans Thai",
+   "subset": "thai",
+   "weight": 700,
+   "style": "normal",
+   "bytes": 9128
+  },
+  {
+   "file": "assets/fonts/noto-sans-vietnamese-400-normal.woff2",
+   "family": "Noto Sans",
+   "subset": "vietnamese",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 5316
+  },
+  {
+   "file": "assets/fonts/noto-sans-vietnamese-700-normal.woff2",
+   "family": "Noto Sans",
+   "subset": "vietnamese",
+   "weight": 700,
+   "style": "normal",
+   "bytes": 5700
+  },
+  {
+   "file": "assets/fonts/source-serif-4-cyrillic-400-italic.woff2",
+   "family": "Source Serif 4",
+   "subset": "cyrillic",
+   "weight": 400,
+   "style": "italic",
+   "bytes": 13748
+  },
+  {
+   "file": "assets/fonts/source-serif-4-cyrillic-400-normal.woff2",
+   "family": "Source Serif 4",
+   "subset": "cyrillic",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 14172
+  },
+  {
+   "file": "assets/fonts/source-serif-4-cyrillic-600-normal.woff2",
+   "family": "Source Serif 4",
+   "subset": "cyrillic",
+   "weight": 600,
+   "style": "normal",
+   "bytes": 14776
+  },
+  {
+   "file": "assets/fonts/source-serif-4-cyrillic-ext-400-normal.woff2",
+   "family": "Source Serif 4",
+   "subset": "cyrillic-ext",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 7148
+  },
+  {
+   "file": "assets/fonts/source-serif-4-cyrillic-ext-600-normal.woff2",
+   "family": "Source Serif 4",
+   "subset": "cyrillic-ext",
+   "weight": 600,
+   "style": "normal",
+   "bytes": 7288
+  },
+  {
+   "file": "assets/fonts/source-serif-4-greek-400-italic.woff2",
+   "family": "Source Serif 4",
+   "subset": "greek",
+   "weight": 400,
+   "style": "italic",
+   "bytes": 8240
+  },
+  {
+   "file": "assets/fonts/source-serif-4-greek-400-normal.woff2",
+   "family": "Source Serif 4",
+   "subset": "greek",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 7924
+  },
+  {
+   "file": "assets/fonts/source-serif-4-greek-600-normal.woff2",
+   "family": "Source Serif 4",
+   "subset": "greek",
+   "weight": 600,
+   "style": "normal",
+   "bytes": 8132
+  },
+  {
+   "file": "assets/fonts/source-serif-4-latin-400-italic.woff2",
+   "family": "Source Serif 4",
+   "subset": "latin",
+   "weight": 400,
+   "style": "italic",
+   "bytes": 20092
+  },
+  {
+   "file": "assets/fonts/source-serif-4-latin-400-normal.woff2",
+   "family": "Source Serif 4",
+   "subset": "latin",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 20088
+  },
+  {
+   "file": "assets/fonts/source-serif-4-latin-600-normal.woff2",
+   "family": "Source Serif 4",
+   "subset": "latin",
+   "weight": 600,
+   "style": "normal",
+   "bytes": 21532
+  },
+  {
+   "file": "assets/fonts/source-serif-4-latin-ext-400-italic.woff2",
+   "family": "Source Serif 4",
+   "subset": "latin-ext",
+   "weight": 400,
+   "style": "italic",
+   "bytes": 18452
+  },
+  {
+   "file": "assets/fonts/source-serif-4-latin-ext-400-normal.woff2",
+   "family": "Source Serif 4",
+   "subset": "latin-ext",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 17844
+  },
+  {
+   "file": "assets/fonts/source-serif-4-latin-ext-600-normal.woff2",
+   "family": "Source Serif 4",
+   "subset": "latin-ext",
+   "weight": 600,
+   "style": "normal",
+   "bytes": 18332
+  },
+  {
+   "file": "assets/fonts/source-serif-4-vietnamese-400-italic.woff2",
+   "family": "Source Serif 4",
+   "subset": "vietnamese",
+   "weight": 400,
+   "style": "italic",
+   "bytes": 6356
+  },
+  {
+   "file": "assets/fonts/source-serif-4-vietnamese-400-normal.woff2",
+   "family": "Source Serif 4",
+   "subset": "vietnamese",
+   "weight": 400,
+   "style": "normal",
+   "bytes": 6296
+  },
+  {
+   "file": "assets/fonts/source-serif-4-vietnamese-600-normal.woff2",
+   "family": "Source Serif 4",
+   "subset": "vietnamese",
+   "weight": 600,
+   "style": "normal",
+   "bytes": 6372
+  }
+ ]
+}

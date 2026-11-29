@@ -1,0 +1,999 @@
+{
+ "generated": "2026-11-28T20:36:56.141Z",
+ "provenance": {
+  "generator": "Figma AI image generation (model gpt-image-2.5-flare), text-to-image, no reference photos",
+  "generated": "2026-11-28",
+  "account": "the site owner's own Figma account",
+  "rights": "Generated for gift.ceo by its owner; no third-party photographs, logos, trademarks or likenesses of real people were used as input. Depicted persons are fictional.",
+  "figma_file": "kAdb86EvEKMuT5wFsbi39d",
+  "post": "Resized and re-encoded only (sharp). No retouching. No text or interface was generated inside any image; QR codes and lettering are added in HTML."
+ },
+ "images": [
+  {
+   "id": "01",
+   "slug": "cover-wide",
+   "source": "media/src/01-cover-wide.png",
+   "source_sha256": "46edd412310df216d935365695e06f4a5b9abb333003f9d65575fc13ef7516bd",
+   "source_px": [
+    1536,
+    864
+   ],
+   "destination": "Landing hero, desktop and tablet (760px and wider); Open Graph image; film 27-30 s",
+   "focal_point": [
+    0.66,
+    0.52
+   ],
+   "crop": "native 16:9; left 45% kept empty for the HTML headline",
+   "alt_key": "img.01",
+   "prompt_summary": "Closed forest-green linen album on a worn oak workbench, Swiss workshop, morning side light, vintage workshop photo with worn corners sticking out between the pages, left 45% empty for a headline.",
+   "files": [
+    {
+     "file": "media/img/cover-wide-640.avif",
+     "width": 640,
+     "format": "avif",
+     "bytes": 15981
+    },
+    {
+     "file": "media/img/cover-wide-640.webp",
+     "width": 640,
+     "format": "webp",
+     "bytes": 25458
+    },
+    {
+     "file": "media/img/cover-wide-640.jpg",
+     "width": 640,
+     "format": "jpg",
+     "bytes": 33621
+    },
+    {
+     "file": "media/img/cover-wide-960.avif",
+     "width": 960,
+     "format": "avif",
+     "bytes": 29886
+    },
+    {
+     "file": "media/img/cover-wide-960.webp",
+     "width": 960,
+     "format": "webp",
+     "bytes": 47734
+    },
+    {
+     "file": "media/img/cover-wide-960.jpg",
+     "width": 960,
+     "format": "jpg",
+     "bytes": 65681
+    },
+    {
+     "file": "media/img/cover-wide-1280.avif",
+     "width": 1280,
+     "format": "avif",
+     "bytes": 45623
+    },
+    {
+     "file": "media/img/cover-wide-1280.webp",
+     "width": 1280,
+     "format": "webp",
+     "bytes": 69982
+    },
+    {
+     "file": "media/img/cover-wide-1280.jpg",
+     "width": 1280,
+     "format": "jpg",
+     "bytes": 103657
+    },
+    {
+     "file": "media/img/cover-wide-1536.avif",
+     "width": 1536,
+     "format": "avif",
+     "bytes": 59155
+    },
+    {
+     "file": "media/img/cover-wide-1536.webp",
+     "width": 1536,
+     "format": "webp",
+     "bytes": 91536
+    },
+    {
+     "file": "media/img/cover-wide-1536.jpg",
+     "width": 1536,
+     "format": "jpg",
+     "bytes": 138126
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "slug": "cover-mobile",
+   "source": "media/src/02-cover-mobile.png",
+   "source_sha256": "63d69941f304a2ee52143b0b3381939bcbd6fd063d088347e1059c637a0a6b4a",
+   "source_px": [
+    864,
+    1536
+   ],
+   "destination": "Landing hero, phones (under 760px); film 0-4 s (9:16)",
+   "focal_point": [
+    0.52,
+    0.3
+   ],
+   "crop": "native 9:16; the hero crops to the top 4:5 so the photograph stays above the first scroll",
+   "alt_key": "img.02",
+   "prompt_summary": "Half-open green album from above, a thumb holding the corner of the vintage photograph in the upper third, portrait composition.",
+   "files": [
+    {
+     "file": "media/img/cover-mobile-480.avif",
+     "width": 480,
+     "format": "avif",
+     "bytes": 32793
+    },
+    {
+     "file": "media/img/cover-mobile-480.webp",
+     "width": 480,
+     "format": "webp",
+     "bytes": 51126
+    },
+    {
+     "file": "media/img/cover-mobile-480.jpg",
+     "width": 480,
+     "format": "jpg",
+     "bytes": 64001
+    },
+    {
+     "file": "media/img/cover-mobile-720.avif",
+     "width": 720,
+     "format": "avif",
+     "bytes": 63752
+    },
+    {
+     "file": "media/img/cover-mobile-720.webp",
+     "width": 720,
+     "format": "webp",
+     "bytes": 97096
+    },
+    {
+     "file": "media/img/cover-mobile-720.jpg",
+     "width": 720,
+     "format": "jpg",
+     "bytes": 129051
+    },
+    {
+     "file": "media/img/cover-mobile-864.avif",
+     "width": 864,
+     "format": "avif",
+     "bytes": 84768
+    },
+    {
+     "file": "media/img/cover-mobile-864.webp",
+     "width": 864,
+     "format": "webp",
+     "bytes": 132000
+    },
+    {
+     "file": "media/img/cover-mobile-864.jpg",
+     "width": 864,
+     "format": "jpg",
+     "bytes": 175850
+    },
+    {
+     "file": "media/img/cover-mobile-hero-480.avif",
+     "width": 480,
+     "format": "avif",
+     "bytes": 21021
+    },
+    {
+     "file": "media/img/cover-mobile-hero-480.webp",
+     "width": 480,
+     "format": "webp",
+     "bytes": 33020
+    },
+    {
+     "file": "media/img/cover-mobile-hero-480.jpg",
+     "width": 480,
+     "format": "jpg",
+     "bytes": 42233
+    },
+    {
+     "file": "media/img/cover-mobile-hero-720.avif",
+     "width": 720,
+     "format": "avif",
+     "bytes": 42716
+    },
+    {
+     "file": "media/img/cover-mobile-hero-720.webp",
+     "width": 720,
+     "format": "webp",
+     "bytes": 66288
+    },
+    {
+     "file": "media/img/cover-mobile-hero-720.jpg",
+     "width": 720,
+     "format": "jpg",
+     "bytes": 86376
+    },
+    {
+     "file": "media/img/cover-mobile-hero-864.avif",
+     "width": 864,
+     "format": "avif",
+     "bytes": 57732
+    },
+    {
+     "file": "media/img/cover-mobile-hero-864.webp",
+     "width": 864,
+     "format": "webp",
+     "bytes": 91796
+    },
+    {
+     "file": "media/img/cover-mobile-hero-864.jpg",
+     "width": 864,
+     "format": "jpg",
+     "bytes": 118481
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "slug": "markus-portrait",
+   "source": "media/src/03-markus-portrait.png",
+   "source_sha256": "4bff9c1b9b781e05c25411cbf6b51fff709a3aaf99bfa80a5556891bfced585d",
+   "source_px": [
+    1024,
+    1280
+   ],
+   "destination": "Sample album page 1; landing story section",
+   "focal_point": [
+    0.52,
+    0.22
+   ],
+   "crop": "native 4:5; square crop keeps the face (top-centre)",
+   "alt_key": "img.03",
+   "prompt_summary": "Markus, 62, silver-grey hair, trimmed grey beard, round steel glasses, faded navy work jacket, by the tall workshop window, diffuse light, relaxed.",
+   "files": [
+    {
+     "file": "media/img/markus-portrait-480.avif",
+     "width": 480,
+     "format": "avif",
+     "bytes": 17799
+    },
+    {
+     "file": "media/img/markus-portrait-480.webp",
+     "width": 480,
+     "format": "webp",
+     "bytes": 25554
+    },
+    {
+     "file": "media/img/markus-portrait-480.jpg",
+     "width": 480,
+     "format": "jpg",
+     "bytes": 37198
+    },
+    {
+     "file": "media/img/markus-portrait-800.avif",
+     "width": 800,
+     "format": "avif",
+     "bytes": 40260
+    },
+    {
+     "file": "media/img/markus-portrait-800.webp",
+     "width": 800,
+     "format": "webp",
+     "bytes": 55296
+    },
+    {
+     "file": "media/img/markus-portrait-800.jpg",
+     "width": 800,
+     "format": "jpg",
+     "bytes": 85192
+    },
+    {
+     "file": "media/img/markus-portrait-1024.avif",
+     "width": 1024,
+     "format": "avif",
+     "bytes": 58728
+    },
+    {
+     "file": "media/img/markus-portrait-1024.webp",
+     "width": 1024,
+     "format": "webp",
+     "bytes": 81678
+    },
+    {
+     "file": "media/img/markus-portrait-1024.jpg",
+     "width": 1024,
+     "format": "jpg",
+     "bytes": 127931
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "slug": "first-day-archive",
+   "source": "media/src/04-first-day-archive.png",
+   "source_sha256": "1c042d6e54d9c1f97377583b21d1213f896c83a318ac5adfeb69507a8d07c5c0",
+   "source_px": [
+    1280,
+    960
+   ],
+   "destination": "Sample album page 2; film 0-4 s (16:9)",
+   "focal_point": [
+    0.74,
+    0.32
+   ],
+   "crop": "native 4:3 including the white print border",
+   "alt_key": "img.04",
+   "prompt_summary": "Fictional 1990s archive snapshot: a younger Markus on his first day beside the green tool cabinet, flash, faded colour, white border.",
+   "files": [
+    {
+     "file": "media/img/first-day-archive-480.avif",
+     "width": 480,
+     "format": "avif",
+     "bytes": 13360
+    },
+    {
+     "file": "media/img/first-day-archive-480.webp",
+     "width": 480,
+     "format": "webp",
+     "bytes": 18678
+    },
+    {
+     "file": "media/img/first-day-archive-480.jpg",
+     "width": 480,
+     "format": "jpg",
+     "bytes": 26917
+    },
+    {
+     "file": "media/img/first-day-archive-800.avif",
+     "width": 800,
+     "format": "avif",
+     "bytes": 29407
+    },
+    {
+     "file": "media/img/first-day-archive-800.webp",
+     "width": 800,
+     "format": "webp",
+     "bytes": 38520
+    },
+    {
+     "file": "media/img/first-day-archive-800.jpg",
+     "width": 800,
+     "format": "jpg",
+     "bytes": 61319
+    },
+    {
+     "file": "media/img/first-day-archive-1280.avif",
+     "width": 1280,
+     "format": "avif",
+     "bytes": 59011
+    },
+    {
+     "file": "media/img/first-day-archive-1280.webp",
+     "width": 1280,
+     "format": "webp",
+     "bytes": 75128
+    },
+    {
+     "file": "media/img/first-day-archive-1280.jpg",
+     "width": 1280,
+     "format": "jpg",
+     "bytes": 132228
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "slug": "caliper-hands",
+   "source": "media/src/05-caliper-hands.png",
+   "source_sha256": "af548b289d57cba14573577a4f314b11932dcb8f16e7164db2fbc3208808baef",
+   "source_px": [
+    1280,
+    960
+   ],
+   "destination": "Joel's contribution photo in the sample album; film 9-15 s",
+   "focal_point": [
+    0.5,
+    0.42
+   ],
+   "crop": "native 4:3; 1:1 crop centred on the caliper",
+   "alt_key": "img.05",
+   "prompt_summary": "Macro: the master's weathered hands pass a vernier caliper to the apprentice's hands over the workbench.",
+   "files": [
+    {
+     "file": "media/img/caliper-hands-480.avif",
+     "width": 480,
+     "format": "avif",
+     "bytes": 13819
+    },
+    {
+     "file": "media/img/caliper-hands-480.webp",
+     "width": 480,
+     "format": "webp",
+     "bytes": 20460
+    },
+    {
+     "file": "media/img/caliper-hands-480.jpg",
+     "width": 480,
+     "format": "jpg",
+     "bytes": 27086
+    },
+    {
+     "file": "media/img/caliper-hands-800.avif",
+     "width": 800,
+     "format": "avif",
+     "bytes": 29816
+    },
+    {
+     "file": "media/img/caliper-hands-800.webp",
+     "width": 800,
+     "format": "webp",
+     "bytes": 43860
+    },
+    {
+     "file": "media/img/caliper-hands-800.jpg",
+     "width": 800,
+     "format": "jpg",
+     "bytes": 60945
+    },
+    {
+     "file": "media/img/caliper-hands-1280.avif",
+     "width": 1280,
+     "format": "avif",
+     "bytes": 59613
+    },
+    {
+     "file": "media/img/caliper-hands-1280.webp",
+     "width": 1280,
+     "format": "webp",
+     "bytes": 89338
+    },
+    {
+     "file": "media/img/caliper-hands-1280.jpg",
+     "width": 1280,
+     "format": "jpg",
+     "bytes": 129470
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "slug": "joel-break-table",
+   "source": "media/src/06-joel-break-table.png",
+   "source_sha256": "e17fcf91bf89f0124483fbbddf668590186df31bdeca09f35d59ed4da1b41f17",
+   "source_px": [
+    1280,
+    960
+   ],
+   "destination": "Landing 'how it works' step 2; film 9-15 s",
+   "focal_point": [
+    0.48,
+    0.36
+   ],
+   "crop": "native 4:3",
+   "alt_key": "img.06",
+   "prompt_summary": "Joel, 28, curly brown hair, navy overalls, at the break table, hesitating over his phone (screen not visible).",
+   "files": [
+    {
+     "file": "media/img/joel-break-table-480.avif",
+     "width": 480,
+     "format": "avif",
+     "bytes": 10941
+    },
+    {
+     "file": "media/img/joel-break-table-480.webp",
+     "width": 480,
+     "format": "webp",
+     "bytes": 15072
+    },
+    {
+     "file": "media/img/joel-break-table-480.jpg",
+     "width": 480,
+     "format": "jpg",
+     "bytes": 22864
+    },
+    {
+     "file": "media/img/joel-break-table-800.avif",
+     "width": 800,
+     "format": "avif",
+     "bytes": 22360
+    },
+    {
+     "file": "media/img/joel-break-table-800.webp",
+     "width": 800,
+     "format": "webp",
+     "bytes": 30508
+    },
+    {
+     "file": "media/img/joel-break-table-800.jpg",
+     "width": 800,
+     "format": "jpg",
+     "bytes": 49124
+    },
+    {
+     "file": "media/img/joel-break-table-1280.avif",
+     "width": 1280,
+     "format": "avif",
+     "bytes": 43727
+    },
+    {
+     "file": "media/img/joel-break-table-1280.webp",
+     "width": 1280,
+     "format": "webp",
+     "bytes": 59246
+    },
+    {
+     "file": "media/img/joel-break-table-1280.jpg",
+     "width": 1280,
+     "format": "jpg",
+     "bytes": 101870
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "slug": "workshop-group",
+   "source": "media/src/07-workshop-group.png",
+   "source_sha256": "5a059115a277094eafe6045f9bfd1c9ac89caa4c1443f657d0628e61f1a8d9d8",
+   "source_px": [
+    1536,
+    1024
+   ],
+   "destination": "Sample album page 3; landing 'everyone adds a memory' band",
+   "focal_point": [
+    0.5,
+    0.42
+   ],
+   "crop": "native 3:2",
+   "alt_key": "img.07",
+   "prompt_summary": "Six colleagues around the workbench with Markus in the middle, spontaneous glances, worn overalls.",
+   "files": [
+    {
+     "file": "media/img/workshop-group-640.avif",
+     "width": 640,
+     "format": "avif",
+     "bytes": 25396
+    },
+    {
+     "file": "media/img/workshop-group-640.webp",
+     "width": 640,
+     "format": "webp",
+     "bytes": 38276
+    },
+    {
+     "file": "media/img/workshop-group-640.jpg",
+     "width": 640,
+     "format": "jpg",
+     "bytes": 48676
+    },
+    {
+     "file": "media/img/workshop-group-960.avif",
+     "width": 960,
+     "format": "avif",
+     "bytes": 46060
+    },
+    {
+     "file": "media/img/workshop-group-960.webp",
+     "width": 960,
+     "format": "webp",
+     "bytes": 67118
+    },
+    {
+     "file": "media/img/workshop-group-960.jpg",
+     "width": 960,
+     "format": "jpg",
+     "bytes": 92549
+    },
+    {
+     "file": "media/img/workshop-group-1536.avif",
+     "width": 1536,
+     "format": "avif",
+     "bytes": 89497
+    },
+    {
+     "file": "media/img/workshop-group-1536.webp",
+     "width": 1536,
+     "format": "webp",
+     "bytes": 123460
+    },
+    {
+     "file": "media/img/workshop-group-1536.jpg",
+     "width": 1536,
+     "format": "jpg",
+     "bytes": 191602
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "slug": "envelope-card",
+   "source": "media/src/08-envelope-card.png",
+   "source_sha256": "0f2b713ab4a0589271ff2f372fe7ee9c10587ff7a80225900d9d7fe8ec65002f",
+   "source_px": [
+    1280,
+    960
+   ],
+   "destination": "Recipient invitation (print card); the live QR code is composited on the blank card in HTML; film 15-21 s",
+   "focal_point": [
+    0.52,
+    0.52
+   ],
+   "crop": "native 4:3; the blank card spans x 45-76%, y 23-80% and the QR overlay is positioned from these numbers",
+   "alt_key": "img.08",
+   "overlay": {
+    "card": [
+     0.452,
+     0.225,
+     0.762,
+     0.8
+    ]
+   },
+   "prompt_summary": "Open ivory envelope with a completely blank cream card, from above, on the workbench.",
+   "files": [
+    {
+     "file": "media/img/envelope-card-480.avif",
+     "width": 480,
+     "format": "avif",
+     "bytes": 13827
+    },
+    {
+     "file": "media/img/envelope-card-480.webp",
+     "width": 480,
+     "format": "webp",
+     "bytes": 21600
+    },
+    {
+     "file": "media/img/envelope-card-480.jpg",
+     "width": 480,
+     "format": "jpg",
+     "bytes": 26398
+    },
+    {
+     "file": "media/img/envelope-card-800.avif",
+     "width": 800,
+     "format": "avif",
+     "bytes": 38048
+    },
+    {
+     "file": "media/img/envelope-card-800.webp",
+     "width": 800,
+     "format": "webp",
+     "bytes": 65434
+    },
+    {
+     "file": "media/img/envelope-card-800.jpg",
+     "width": 800,
+     "format": "jpg",
+     "bytes": 73474
+    },
+    {
+     "file": "media/img/envelope-card-1280.avif",
+     "width": 1280,
+     "format": "avif",
+     "bytes": 97272
+    },
+    {
+     "file": "media/img/envelope-card-1280.webp",
+     "width": 1280,
+     "format": "webp",
+     "bytes": 172794
+    },
+    {
+     "file": "media/img/envelope-card-1280.jpg",
+     "width": 1280,
+     "format": "jpg",
+     "bytes": 190839
+    }
+   ]
+  },
+  {
+   "id": "09",
+   "slug": "markus-reading",
+   "source": "media/src/09-markus-reading.png",
+   "source_sha256": "7ce9ed41b69fb8f2f896d819e9a751419e7246403a8cca5f1ea5598ec007f009",
+   "source_px": [
+    1024,
+    1280
+   ],
+   "destination": "Landing reveal section; film 15-21 s",
+   "focal_point": [
+    0.52,
+    0.3
+   ],
+   "crop": "native 4:5",
+   "alt_key": "img.09",
+   "prompt_summary": "Close portrait of Markus reading the album in silence, warm light reflected from the page.",
+   "files": [
+    {
+     "file": "media/img/markus-reading-480.avif",
+     "width": 480,
+     "format": "avif",
+     "bytes": 17613
+    },
+    {
+     "file": "media/img/markus-reading-480.webp",
+     "width": 480,
+     "format": "webp",
+     "bytes": 25332
+    },
+    {
+     "file": "media/img/markus-reading-480.jpg",
+     "width": 480,
+     "format": "jpg",
+     "bytes": 36756
+    },
+    {
+     "file": "media/img/markus-reading-800.avif",
+     "width": 800,
+     "format": "avif",
+     "bytes": 40519
+    },
+    {
+     "file": "media/img/markus-reading-800.webp",
+     "width": 800,
+     "format": "webp",
+     "bytes": 57788
+    },
+    {
+     "file": "media/img/markus-reading-800.jpg",
+     "width": 800,
+     "format": "jpg",
+     "bytes": 85537
+    },
+    {
+     "file": "media/img/markus-reading-1024.avif",
+     "width": 1024,
+     "format": "avif",
+     "bytes": 60011
+    },
+    {
+     "file": "media/img/markus-reading-1024.webp",
+     "width": 1024,
+     "format": "webp",
+     "bytes": 84590
+    },
+    {
+     "file": "media/img/markus-reading-1024.jpg",
+     "width": 1024,
+     "format": "jpg",
+     "bytes": 129817
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "slug": "colleagues-watching",
+   "source": "media/src/10-colleagues-watching.png",
+   "source_sha256": "40c1c943ba94adf49ffc91db2f4bdac5f6d432694ecfb5a01c7e1505ce41eb50",
+   "source_px": [
+    1536,
+    1024
+   ],
+   "destination": "Landing reveal section (secondary); film 15-21 s cutaway",
+   "focal_point": [
+    0.5,
+    0.4
+   ],
+   "crop": "native 3:2",
+   "alt_key": "img.10",
+   "prompt_summary": "Joel and a colleague in profile, watching Markus's reaction.",
+   "files": [
+    {
+     "file": "media/img/colleagues-watching-640.avif",
+     "width": 640,
+     "format": "avif",
+     "bytes": 15859
+    },
+    {
+     "file": "media/img/colleagues-watching-640.webp",
+     "width": 640,
+     "format": "webp",
+     "bytes": 21724
+    },
+    {
+     "file": "media/img/colleagues-watching-640.jpg",
+     "width": 640,
+     "format": "jpg",
+     "bytes": 34522
+    },
+    {
+     "file": "media/img/colleagues-watching-960.avif",
+     "width": 960,
+     "format": "avif",
+     "bytes": 27071
+    },
+    {
+     "file": "media/img/colleagues-watching-960.webp",
+     "width": 960,
+     "format": "webp",
+     "bytes": 36528
+    },
+    {
+     "file": "media/img/colleagues-watching-960.jpg",
+     "width": 960,
+     "format": "jpg",
+     "bytes": 62472
+    },
+    {
+     "file": "media/img/colleagues-watching-1536.avif",
+     "width": 1536,
+     "format": "avif",
+     "bytes": 50394
+    },
+    {
+     "file": "media/img/colleagues-watching-1536.webp",
+     "width": 1536,
+     "format": "webp",
+     "bytes": 67222
+    },
+    {
+     "file": "media/img/colleagues-watching-1536.jpg",
+     "width": 1536,
+     "format": "jpg",
+     "bytes": 126879
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "slug": "jetty-sunrise",
+   "source": "media/src/11-jetty-sunrise.png",
+   "source_sha256": "cf6fc9204da21e57618d7e733c064a7e7a87763802fd2d7cc0e4dc084b8273bd",
+   "source_px": [
+    1536,
+    864
+   ],
+   "destination": "The reveal itself: last spread of the sample album; film 21-27 s",
+   "focal_point": [
+    0.36,
+    0.62
+   ],
+   "crop": "native 16:9; the 9:16 reframing centres on the rods and mugs",
+   "alt_key": "img.11",
+   "prompt_summary": "Two fishing rods on an alpine jetty at sunrise, two enamel mugs, almost still water.",
+   "files": [
+    {
+     "file": "media/img/jetty-sunrise-640.avif",
+     "width": 640,
+     "format": "avif",
+     "bytes": 14961
+    },
+    {
+     "file": "media/img/jetty-sunrise-640.webp",
+     "width": 640,
+     "format": "webp",
+     "bytes": 21566
+    },
+    {
+     "file": "media/img/jetty-sunrise-640.jpg",
+     "width": 640,
+     "format": "jpg",
+     "bytes": 28722
+    },
+    {
+     "file": "media/img/jetty-sunrise-960.avif",
+     "width": 960,
+     "format": "avif",
+     "bytes": 29341
+    },
+    {
+     "file": "media/img/jetty-sunrise-960.webp",
+     "width": 960,
+     "format": "webp",
+     "bytes": 40806
+    },
+    {
+     "file": "media/img/jetty-sunrise-960.jpg",
+     "width": 960,
+     "format": "jpg",
+     "bytes": 56987
+    },
+    {
+     "file": "media/img/jetty-sunrise-1280.avif",
+     "width": 1280,
+     "format": "avif",
+     "bytes": 45560
+    },
+    {
+     "file": "media/img/jetty-sunrise-1280.webp",
+     "width": 1280,
+     "format": "webp",
+     "bytes": 61648
+    },
+    {
+     "file": "media/img/jetty-sunrise-1280.jpg",
+     "width": 1280,
+     "format": "jpg",
+     "bytes": 91682
+    },
+    {
+     "file": "media/img/jetty-sunrise-1536.avif",
+     "width": 1536,
+     "format": "avif",
+     "bytes": 59789
+    },
+    {
+     "file": "media/img/jetty-sunrise-1536.webp",
+     "width": 1536,
+     "format": "webp",
+     "bytes": 81372
+    },
+    {
+     "file": "media/img/jetty-sunrise-1536.jpg",
+     "width": 1536,
+     "format": "jpg",
+     "bytes": 125242
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "slug": "last-page",
+   "source": "media/src/12-last-page.png",
+   "source_sha256": "9f8776ce8eef2dccb6dd707b6bb061e3832940a575e9ce388b86922d0a2c86b5",
+   "source_px": [
+    1280,
+    960
+   ],
+   "destination": "Sample album closing page; film 21-27 s",
+   "focal_point": [
+    0.62,
+    0.58
+   ],
+   "crop": "native 4:3",
+   "alt_key": "img.12",
+   "prompt_summary": "The album's last page beside a print of Markus and his son on the jetty.",
+   "files": [
+    {
+     "file": "media/img/last-page-480.avif",
+     "width": 480,
+     "format": "avif",
+     "bytes": 13456
+    },
+    {
+     "file": "media/img/last-page-480.webp",
+     "width": 480,
+     "format": "webp",
+     "bytes": 20338
+    },
+    {
+     "file": "media/img/last-page-480.jpg",
+     "width": 480,
+     "format": "jpg",
+     "bytes": 26063
+    },
+    {
+     "file": "media/img/last-page-800.avif",
+     "width": 800,
+     "format": "avif",
+     "bytes": 31515
+    },
+    {
+     "file": "media/img/last-page-800.webp",
+     "width": 800,
+     "format": "webp",
+     "bytes": 46090
+    },
+    {
+     "file": "media/img/last-page-800.jpg",
+     "width": 800,
+     "format": "jpg",
+     "bytes": 63867
+    },
+    {
+     "file": "media/img/last-page-1280.avif",
+     "width": 1280,
+     "format": "avif",
+     "bytes": 65167
+    },
+    {
+     "file": "media/img/last-page-1280.webp",
+     "width": 1280,
+     "format": "webp",
+     "bytes": 98750
+    },
+    {
+     "file": "media/img/last-page-1280.jpg",
+     "width": 1280,
+     "format": "jpg",
+     "bytes": 142932
+    }
+   ]
+  }
+ ]
+}

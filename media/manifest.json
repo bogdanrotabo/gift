@@ -1,0 +1,2185 @@
+{
+ "product": "gift.ceo — group gifts (preview branch, not on sale)",
+ "generated": "2026-11-28T22:45:03.082Z",
+ "languages": {
+  "count": 38,
+  "declared_hreflang": [
+   "ar",
+   "bg",
+   "bn",
+   "cs",
+   "da",
+   "de",
+   "el",
+   "en",
+   "es",
+   "et",
+   "fi",
+   "fr",
+   "ga",
+   "hi",
+   "hr",
+   "hu",
+   "id",
+   "it",
+   "ja",
+   "ko",
+   "lt",
+   "lv",
+   "ms",
+   "mt",
+   "nl",
+   "pl",
+   "pt",
+   "ro",
+   "ru",
+   "sk",
+   "sl",
+   "sv",
+   "sw",
+   "th",
+   "tr",
+   "ur",
+   "vi",
+   "zh"
+  ],
+  "extra_active_languages": [],
+  "list": [
+   {
+    "code": "ar",
+    "name": "العربية",
+    "dir": "rtl",
+    "locale": "locales/gg/ar.json",
+    "strings": 196,
+    "subtitles": "media/film/subs/ar.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Noto Sans Arabic (self-hosted)",
+    "plural_forms": [
+     "zero",
+     "one",
+     "two",
+     "few",
+     "many",
+     "other"
+    ],
+    "checkout_locale": "en",
+    "checkout_fallback": true
+   },
+   {
+    "code": "bg",
+    "name": "Български",
+    "dir": "ltr",
+    "locale": "locales/gg/bg.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/bg.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + Noto Sans, Cyrillic (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "bg",
+    "checkout_fallback": false
+   },
+   {
+    "code": "bn",
+    "name": "বাংলা",
+    "dir": "ltr",
+    "locale": "locales/gg/bn.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/bn.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Noto Sans Bengali (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "en",
+    "checkout_fallback": true
+   },
+   {
+    "code": "cs",
+    "name": "Čeština",
+    "dir": "ltr",
+    "locale": "locales/gg/cs.json",
+    "strings": 194,
+    "subtitles": "media/film/subs/cs.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "few",
+     "many",
+     "other"
+    ],
+    "checkout_locale": "cs",
+    "checkout_fallback": false
+   },
+   {
+    "code": "da",
+    "name": "Dansk",
+    "dir": "ltr",
+    "locale": "locales/gg/da.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/da.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "da",
+    "checkout_fallback": false
+   },
+   {
+    "code": "de",
+    "name": "Deutsch",
+    "dir": "ltr",
+    "locale": "locales/gg/de.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/de.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "de",
+    "checkout_fallback": false
+   },
+   {
+    "code": "el",
+    "name": "Ελληνικά",
+    "dir": "ltr",
+    "locale": "locales/gg/el.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/el.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + Noto Sans, Greek (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "el",
+    "checkout_fallback": false
+   },
+   {
+    "code": "en",
+    "name": "English",
+    "dir": "ltr",
+    "locale": "locales/gg/en.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/en.vtt",
+    "review": "source text",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "en",
+    "checkout_fallback": false
+   },
+   {
+    "code": "es",
+    "name": "Español",
+    "dir": "ltr",
+    "locale": "locales/gg/es.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/es.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "es",
+    "checkout_fallback": false
+   },
+   {
+    "code": "et",
+    "name": "Eesti",
+    "dir": "ltr",
+    "locale": "locales/gg/et.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/et.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "et",
+    "checkout_fallback": false
+   },
+   {
+    "code": "fi",
+    "name": "Suomi",
+    "dir": "ltr",
+    "locale": "locales/gg/fi.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/fi.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "fi",
+    "checkout_fallback": false
+   },
+   {
+    "code": "fr",
+    "name": "Français",
+    "dir": "ltr",
+    "locale": "locales/gg/fr.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/fr.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "fr",
+    "checkout_fallback": false
+   },
+   {
+    "code": "ga",
+    "name": "Gaeilge",
+    "dir": "ltr",
+    "locale": "locales/gg/ga.json",
+    "strings": 195,
+    "subtitles": "media/film/subs/ga.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "two",
+     "few",
+     "many",
+     "other"
+    ],
+    "checkout_locale": "en",
+    "checkout_fallback": true
+   },
+   {
+    "code": "hi",
+    "name": "हिन्दी",
+    "dir": "ltr",
+    "locale": "locales/gg/hi.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/hi.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Noto Sans Devanagari (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "en",
+    "checkout_fallback": true
+   },
+   {
+    "code": "hr",
+    "name": "Hrvatski",
+    "dir": "ltr",
+    "locale": "locales/gg/hr.json",
+    "strings": 193,
+    "subtitles": "media/film/subs/hr.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "few",
+     "other"
+    ],
+    "checkout_locale": "hr",
+    "checkout_fallback": false
+   },
+   {
+    "code": "hu",
+    "name": "Magyar",
+    "dir": "ltr",
+    "locale": "locales/gg/hu.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/hu.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "hu",
+    "checkout_fallback": false
+   },
+   {
+    "code": "id",
+    "name": "Bahasa Indonesia",
+    "dir": "ltr",
+    "locale": "locales/gg/id.json",
+    "strings": 191,
+    "subtitles": "media/film/subs/id.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "other"
+    ],
+    "checkout_locale": "id",
+    "checkout_fallback": false
+   },
+   {
+    "code": "it",
+    "name": "Italiano",
+    "dir": "ltr",
+    "locale": "locales/gg/it.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/it.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "it",
+    "checkout_fallback": false
+   },
+   {
+    "code": "ja",
+    "name": "日本語",
+    "dir": "ltr",
+    "locale": "locales/gg/ja.json",
+    "strings": 191,
+    "subtitles": "media/film/subs/ja.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "system Japanese fonts (Hiragino / Yu / Noto CJK)",
+    "plural_forms": [
+     "other"
+    ],
+    "checkout_locale": "ja",
+    "checkout_fallback": false
+   },
+   {
+    "code": "ko",
+    "name": "한국어",
+    "dir": "ltr",
+    "locale": "locales/gg/ko.json",
+    "strings": 191,
+    "subtitles": "media/film/subs/ko.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "system Korean fonts (Apple SD Gothic Neo / Malgun / Noto CJK)",
+    "plural_forms": [
+     "other"
+    ],
+    "checkout_locale": "ko",
+    "checkout_fallback": false
+   },
+   {
+    "code": "lt",
+    "name": "Lietuvių",
+    "dir": "ltr",
+    "locale": "locales/gg/lt.json",
+    "strings": 194,
+    "subtitles": "media/film/subs/lt.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "few",
+     "many",
+     "other"
+    ],
+    "checkout_locale": "lt",
+    "checkout_fallback": false
+   },
+   {
+    "code": "lv",
+    "name": "Latviešu",
+    "dir": "ltr",
+    "locale": "locales/gg/lv.json",
+    "strings": 193,
+    "subtitles": "media/film/subs/lv.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "zero",
+     "one",
+     "other"
+    ],
+    "checkout_locale": "lv",
+    "checkout_fallback": false
+   },
+   {
+    "code": "ms",
+    "name": "Bahasa Melayu",
+    "dir": "ltr",
+    "locale": "locales/gg/ms.json",
+    "strings": 191,
+    "subtitles": "media/film/subs/ms.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "other"
+    ],
+    "checkout_locale": "ms",
+    "checkout_fallback": false
+   },
+   {
+    "code": "mt",
+    "name": "Malti",
+    "dir": "ltr",
+    "locale": "locales/gg/mt.json",
+    "strings": 195,
+    "subtitles": "media/film/subs/mt.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "two",
+     "few",
+     "many",
+     "other"
+    ],
+    "checkout_locale": "mt",
+    "checkout_fallback": false
+   },
+   {
+    "code": "nl",
+    "name": "Nederlands",
+    "dir": "ltr",
+    "locale": "locales/gg/nl.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/nl.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "nl",
+    "checkout_fallback": false
+   },
+   {
+    "code": "pl",
+    "name": "Polski",
+    "dir": "ltr",
+    "locale": "locales/gg/pl.json",
+    "strings": 194,
+    "subtitles": "media/film/subs/pl.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "few",
+     "many",
+     "other"
+    ],
+    "checkout_locale": "pl",
+    "checkout_fallback": false
+   },
+   {
+    "code": "pt",
+    "name": "Português",
+    "dir": "ltr",
+    "locale": "locales/gg/pt.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/pt.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "pt",
+    "checkout_fallback": false
+   },
+   {
+    "code": "ro",
+    "name": "Română",
+    "dir": "ltr",
+    "locale": "locales/gg/ro.json",
+    "strings": 193,
+    "subtitles": "media/film/subs/ro.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "few",
+     "other"
+    ],
+    "checkout_locale": "ro",
+    "checkout_fallback": false
+   },
+   {
+    "code": "ru",
+    "name": "Русский",
+    "dir": "ltr",
+    "locale": "locales/gg/ru.json",
+    "strings": 194,
+    "subtitles": "media/film/subs/ru.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + Noto Sans, Cyrillic (self-hosted)",
+    "plural_forms": [
+     "one",
+     "few",
+     "many",
+     "other"
+    ],
+    "checkout_locale": "ru",
+    "checkout_fallback": false
+   },
+   {
+    "code": "sk",
+    "name": "Slovenčina",
+    "dir": "ltr",
+    "locale": "locales/gg/sk.json",
+    "strings": 194,
+    "subtitles": "media/film/subs/sk.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "few",
+     "many",
+     "other"
+    ],
+    "checkout_locale": "sk",
+    "checkout_fallback": false
+   },
+   {
+    "code": "sl",
+    "name": "Slovenščina",
+    "dir": "ltr",
+    "locale": "locales/gg/sl.json",
+    "strings": 194,
+    "subtitles": "media/film/subs/sl.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "two",
+     "few",
+     "other"
+    ],
+    "checkout_locale": "sl",
+    "checkout_fallback": false
+   },
+   {
+    "code": "sv",
+    "name": "Svenska",
+    "dir": "ltr",
+    "locale": "locales/gg/sv.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/sv.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "sv",
+    "checkout_fallback": false
+   },
+   {
+    "code": "sw",
+    "name": "Kiswahili",
+    "dir": "ltr",
+    "locale": "locales/gg/sw.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/sw.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "en",
+    "checkout_fallback": true
+   },
+   {
+    "code": "th",
+    "name": "ไทย",
+    "dir": "ltr",
+    "locale": "locales/gg/th.json",
+    "strings": 191,
+    "subtitles": "media/film/subs/th.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Noto Sans Thai (self-hosted)",
+    "plural_forms": [
+     "other"
+    ],
+    "checkout_locale": "th",
+    "checkout_fallback": false
+   },
+   {
+    "code": "tr",
+    "name": "Türkçe",
+    "dir": "ltr",
+    "locale": "locales/gg/tr.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/tr.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + DM Sans (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "tr",
+    "checkout_fallback": false
+   },
+   {
+    "code": "ur",
+    "name": "اردو",
+    "dir": "rtl",
+    "locale": "locales/gg/ur.json",
+    "strings": 192,
+    "subtitles": "media/film/subs/ur.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Noto Nastaliq Urdu (self-hosted)",
+    "plural_forms": [
+     "one",
+     "other"
+    ],
+    "checkout_locale": "en",
+    "checkout_fallback": true
+   },
+   {
+    "code": "vi",
+    "name": "Tiếng Việt",
+    "dir": "ltr",
+    "locale": "locales/gg/vi.json",
+    "strings": 191,
+    "subtitles": "media/film/subs/vi.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "Source Serif 4 + Noto Sans, Vietnamese (self-hosted)",
+    "plural_forms": [
+     "other"
+    ],
+    "checkout_locale": "vi",
+    "checkout_fallback": false
+   },
+   {
+    "code": "zh",
+    "name": "中文",
+    "dir": "ltr",
+    "locale": "locales/gg/zh.json",
+    "strings": 191,
+    "subtitles": "media/film/subs/zh.vtt",
+    "review": "machine translation by the model that built this preview; NOT reviewed by a human speaker",
+    "fonts": "system Chinese fonts (PingFang / YaHei / Noto CJK)",
+    "plural_forms": [
+     "other"
+    ],
+    "checkout_locale": "zh",
+    "checkout_fallback": false
+   }
+  ]
+ },
+ "photographs": {
+  "generated": "2026-11-28T20:36:56.141Z",
+  "provenance": {
+   "generator": "Figma AI image generation (model gpt-image-2.5-flare), text-to-image, no reference photos",
+   "generated": "2026-11-28",
+   "account": "the site owner's own Figma account",
+   "rights": "Generated for gift.ceo by its owner; no third-party photographs, logos, trademarks or likenesses of real people were used as input. Depicted persons are fictional.",
+   "figma_file": "kAdb86EvEKMuT5wFsbi39d",
+   "post": "Resized and re-encoded only (sharp). No retouching. No text or interface was generated inside any image; QR codes and lettering are added in HTML."
+  },
+  "images": [
+   {
+    "id": "01",
+    "slug": "cover-wide",
+    "source": "media/src/01-cover-wide.png",
+    "source_sha256": "46edd412310df216d935365695e06f4a5b9abb333003f9d65575fc13ef7516bd",
+    "source_px": [
+     1536,
+     864
+    ],
+    "destination": "Landing hero, desktop and tablet (760px and wider); Open Graph image; film 27-30 s",
+    "focal_point": [
+     0.66,
+     0.52
+    ],
+    "crop": "native 16:9; left 45% kept empty for the HTML headline",
+    "alt_key": "img.01",
+    "prompt_summary": "Closed forest-green linen album on a worn oak workbench, Swiss workshop, morning side light, vintage workshop photo with worn corners sticking out between the pages, left 45% empty for a headline.",
+    "files": [
+     {
+      "file": "media/img/cover-wide-640.avif",
+      "width": 640,
+      "format": "avif",
+      "bytes": 15981
+     },
+     {
+      "file": "media/img/cover-wide-640.webp",
+      "width": 640,
+      "format": "webp",
+      "bytes": 25458
+     },
+     {
+      "file": "media/img/cover-wide-640.jpg",
+      "width": 640,
+      "format": "jpg",
+      "bytes": 33621
+     },
+     {
+      "file": "media/img/cover-wide-960.avif",
+      "width": 960,
+      "format": "avif",
+      "bytes": 29886
+     },
+     {
+      "file": "media/img/cover-wide-960.webp",
+      "width": 960,
+      "format": "webp",
+      "bytes": 47734
+     },
+     {
+      "file": "media/img/cover-wide-960.jpg",
+      "width": 960,
+      "format": "jpg",
+      "bytes": 65681
+     },
+     {
+      "file": "media/img/cover-wide-1280.avif",
+      "width": 1280,
+      "format": "avif",
+      "bytes": 45623
+     },
+     {
+      "file": "media/img/cover-wide-1280.webp",
+      "width": 1280,
+      "format": "webp",
+      "bytes": 69982
+     },
+     {
+      "file": "media/img/cover-wide-1280.jpg",
+      "width": 1280,
+      "format": "jpg",
+      "bytes": 103657
+     },
+     {
+      "file": "media/img/cover-wide-1536.avif",
+      "width": 1536,
+      "format": "avif",
+      "bytes": 59155
+     },
+     {
+      "file": "media/img/cover-wide-1536.webp",
+      "width": 1536,
+      "format": "webp",
+      "bytes": 91536
+     },
+     {
+      "file": "media/img/cover-wide-1536.jpg",
+      "width": 1536,
+      "format": "jpg",
+      "bytes": 138126
+     }
+    ]
+   },
+   {
+    "id": "02",
+    "slug": "cover-mobile",
+    "source": "media/src/02-cover-mobile.png",
+    "source_sha256": "63d69941f304a2ee52143b0b3381939bcbd6fd063d088347e1059c637a0a6b4a",
+    "source_px": [
+     864,
+     1536
+    ],
+    "destination": "Landing hero, phones (under 760px); film 0-4 s (9:16)",
+    "focal_point": [
+     0.52,
+     0.3
+    ],
+    "crop": "native 9:16; the hero crops to the top 4:5 so the photograph stays above the first scroll",
+    "alt_key": "img.02",
+    "prompt_summary": "Half-open green album from above, a thumb holding the corner of the vintage photograph in the upper third, portrait composition.",
+    "files": [
+     {
+      "file": "media/img/cover-mobile-480.avif",
+      "width": 480,
+      "format": "avif",
+      "bytes": 32793
+     },
+     {
+      "file": "media/img/cover-mobile-480.webp",
+      "width": 480,
+      "format": "webp",
+      "bytes": 51126
+     },
+     {
+      "file": "media/img/cover-mobile-480.jpg",
+      "width": 480,
+      "format": "jpg",
+      "bytes": 64001
+     },
+     {
+      "file": "media/img/cover-mobile-720.avif",
+      "width": 720,
+      "format": "avif",
+      "bytes": 63752
+     },
+     {
+      "file": "media/img/cover-mobile-720.webp",
+      "width": 720,
+      "format": "webp",
+      "bytes": 97096
+     },
+     {
+      "file": "media/img/cover-mobile-720.jpg",
+      "width": 720,
+      "format": "jpg",
+      "bytes": 129051
+     },
+     {
+      "file": "media/img/cover-mobile-864.avif",
+      "width": 864,
+      "format": "avif",
+      "bytes": 84768
+     },
+     {
+      "file": "media/img/cover-mobile-864.webp",
+      "width": 864,
+      "format": "webp",
+      "bytes": 132000
+     },
+     {
+      "file": "media/img/cover-mobile-864.jpg",
+      "width": 864,
+      "format": "jpg",
+      "bytes": 175850
+     },
+     {
+      "file": "media/img/cover-mobile-hero-480.avif",
+      "width": 480,
+      "format": "avif",
+      "bytes": 21021
+     },
+     {
+      "file": "media/img/cover-mobile-hero-480.webp",
+      "width": 480,
+      "format": "webp",
+      "bytes": 33020
+     },
+     {
+      "file": "media/img/cover-mobile-hero-480.jpg",
+      "width": 480,
+      "format": "jpg",
+      "bytes": 42233
+     },
+     {
+      "file": "media/img/cover-mobile-hero-720.avif",
+      "width": 720,
+      "format": "avif",
+      "bytes": 42716
+     },
+     {
+      "file": "media/img/cover-mobile-hero-720.webp",
+      "width": 720,
+      "format": "webp",
+      "bytes": 66288
+     },
+     {
+      "file": "media/img/cover-mobile-hero-720.jpg",
+      "width": 720,
+      "format": "jpg",
+      "bytes": 86376
+     },
+     {
+      "file": "media/img/cover-mobile-hero-864.avif",
+      "width": 864,
+      "format": "avif",
+      "bytes": 57732
+     },
+     {
+      "file": "media/img/cover-mobile-hero-864.webp",
+      "width": 864,
+      "format": "webp",
+      "bytes": 91796
+     },
+     {
+      "file": "media/img/cover-mobile-hero-864.jpg",
+      "width": 864,
+      "format": "jpg",
+      "bytes": 118481
+     }
+    ]
+   },
+   {
+    "id": "03",
+    "slug": "markus-portrait",
+    "source": "media/src/03-markus-portrait.png",
+    "source_sha256": "4bff9c1b9b781e05c25411cbf6b51fff709a3aaf99bfa80a5556891bfced585d",
+    "source_px": [
+     1024,
+     1280
+    ],
+    "destination": "Sample album page 1; landing story section",
+    "focal_point": [
+     0.52,
+     0.22
+    ],
+    "crop": "native 4:5; square crop keeps the face (top-centre)",
+    "alt_key": "img.03",
+    "prompt_summary": "Markus, 62, silver-grey hair, trimmed grey beard, round steel glasses, faded navy work jacket, by the tall workshop window, diffuse light, relaxed.",
+    "files": [
+     {
+      "file": "media/img/markus-portrait-480.avif",
+      "width": 480,
+      "format": "avif",
+      "bytes": 17799
+     },
+     {
+      "file": "media/img/markus-portrait-480.webp",
+      "width": 480,
+      "format": "webp",
+      "bytes": 25554
+     },
+     {
+      "file": "media/img/markus-portrait-480.jpg",
+      "width": 480,
+      "format": "jpg",
+      "bytes": 37198
+     },
+     {
+      "file": "media/img/markus-portrait-800.avif",
+      "width": 800,
+      "format": "avif",
+      "bytes": 40260
+     },
+     {
+      "file": "media/img/markus-portrait-800.webp",
+      "width": 800,
+      "format": "webp",
+      "bytes": 55296
+     },
+     {
+      "file": "media/img/markus-portrait-800.jpg",
+      "width": 800,
+      "format": "jpg",
+      "bytes": 85192
+     },
+     {
+      "file": "media/img/markus-portrait-1024.avif",
+      "width": 1024,
+      "format": "avif",
+      "bytes": 58728
+     },
+     {
+      "file": "media/img/markus-portrait-1024.webp",
+      "width": 1024,
+      "format": "webp",
+      "bytes": 81678
+     },
+     {
+      "file": "media/img/markus-portrait-1024.jpg",
+      "width": 1024,
+      "format": "jpg",
+      "bytes": 127931
+     }
+    ]
+   },
+   {
+    "id": "04",
+    "slug": "first-day-archive",
+    "source": "media/src/04-first-day-archive.png",
+    "source_sha256": "1c042d6e54d9c1f97377583b21d1213f896c83a318ac5adfeb69507a8d07c5c0",
+    "source_px": [
+     1280,
+     960
+    ],
+    "destination": "Sample album page 2; film 0-4 s (16:9)",
+    "focal_point": [
+     0.74,
+     0.32
+    ],
+    "crop": "native 4:3 including the white print border",
+    "alt_key": "img.04",
+    "prompt_summary": "Fictional 1990s archive snapshot: a younger Markus on his first day beside the green tool cabinet, flash, faded colour, white border.",
+    "files": [
+     {
+      "file": "media/img/first-day-archive-480.avif",
+      "width": 480,
+      "format": "avif",
+      "bytes": 13360
+     },
+     {
+      "file": "media/img/first-day-archive-480.webp",
+      "width": 480,
+      "format": "webp",
+      "bytes": 18678
+     },
+     {
+      "file": "media/img/first-day-archive-480.jpg",
+      "width": 480,
+      "format": "jpg",
+      "bytes": 26917
+     },
+     {
+      "file": "media/img/first-day-archive-800.avif",
+      "width": 800,
+      "format": "avif",
+      "bytes": 29407
+     },
+     {
+      "file": "media/img/first-day-archive-800.webp",
+      "width": 800,
+      "format": "webp",
+      "bytes": 38520
+     },
+     {
+      "file": "media/img/first-day-archive-800.jpg",
+      "width": 800,
+      "format": "jpg",
+      "bytes": 61319
+     },
+     {
+      "file": "media/img/first-day-archive-1280.avif",
+      "width": 1280,
+      "format": "avif",
+      "bytes": 59011
+     },
+     {
+      "file": "media/img/first-day-archive-1280.webp",
+      "width": 1280,
+      "format": "webp",
+      "bytes": 75128
+     },
+     {
+      "file": "media/img/first-day-archive-1280.jpg",
+      "width": 1280,
+      "format": "jpg",
+      "bytes": 132228
+     }
+    ]
+   },
+   {
+    "id": "05",
+    "slug": "caliper-hands",
+    "source": "media/src/05-caliper-hands.png",
+    "source_sha256": "af548b289d57cba14573577a4f314b11932dcb8f16e7164db2fbc3208808baef",
+    "source_px": [
+     1280,
+     960
+    ],
+    "destination": "Joel's contribution photo in the sample album; film 9-15 s",
+    "focal_point": [
+     0.5,
+     0.42
+    ],
+    "crop": "native 4:3; 1:1 crop centred on the caliper",
+    "alt_key": "img.05",
+    "prompt_summary": "Macro: the master's weathered hands pass a vernier caliper to the apprentice's hands over the workbench.",
+    "files": [
+     {
+      "file": "media/img/caliper-hands-480.avif",
+      "width": 480,
+      "format": "avif",
+      "bytes": 13819
+     },
+     {
+      "file": "media/img/caliper-hands-480.webp",
+      "width": 480,
+      "format": "webp",
+      "bytes": 20460
+     },
+     {
+      "file": "media/img/caliper-hands-480.jpg",
+      "width": 480,
+      "format": "jpg",
+      "bytes": 27086
+     },
+     {
+      "file": "media/img/caliper-hands-800.avif",
+      "width": 800,
+      "format": "avif",
+      "bytes": 29816
+     },
+     {
+      "file": "media/img/caliper-hands-800.webp",
+      "width": 800,
+      "format": "webp",
+      "bytes": 43860
+     },
+     {
+      "file": "media/img/caliper-hands-800.jpg",
+      "width": 800,
+      "format": "jpg",
+      "bytes": 60945
+     },
+     {
+      "file": "media/img/caliper-hands-1280.avif",
+      "width": 1280,
+      "format": "avif",
+      "bytes": 59613
+     },
+     {
+      "file": "media/img/caliper-hands-1280.webp",
+      "width": 1280,
+      "format": "webp",
+      "bytes": 89338
+     },
+     {
+      "file": "media/img/caliper-hands-1280.jpg",
+      "width": 1280,
+      "format": "jpg",
+      "bytes": 129470
+     }
+    ]
+   },
+   {
+    "id": "06",
+    "slug": "joel-break-table",
+    "source": "media/src/06-joel-break-table.png",
+    "source_sha256": "e17fcf91bf89f0124483fbbddf668590186df31bdeca09f35d59ed4da1b41f17",
+    "source_px": [
+     1280,
+     960
+    ],
+    "destination": "Landing 'how it works' step 2; film 9-15 s",
+    "focal_point": [
+     0.48,
+     0.36
+    ],
+    "crop": "native 4:3",
+    "alt_key": "img.06",
+    "prompt_summary": "Joel, 28, curly brown hair, navy overalls, at the break table, hesitating over his phone (screen not visible).",
+    "files": [
+     {
+      "file": "media/img/joel-break-table-480.avif",
+      "width": 480,
+      "format": "avif",
+      "bytes": 10941
+     },
+     {
+      "file": "media/img/joel-break-table-480.webp",
+      "width": 480,
+      "format": "webp",
+      "bytes": 15072
+     },
+     {
+      "file": "media/img/joel-break-table-480.jpg",
+      "width": 480,
+      "format": "jpg",
+      "bytes": 22864
+     },
+     {
+      "file": "media/img/joel-break-table-800.avif",
+      "width": 800,
+      "format": "avif",
+      "bytes": 22360
+     },
+     {
+      "file": "media/img/joel-break-table-800.webp",
+      "width": 800,
+      "format": "webp",
+      "bytes": 30508
+     },
+     {
+      "file": "media/img/joel-break-table-800.jpg",
+      "width": 800,
+      "format": "jpg",
+      "bytes": 49124
+     },
+     {
+      "file": "media/img/joel-break-table-1280.avif",
+      "width": 1280,
+      "format": "avif",
+      "bytes": 43727
+     },
+     {
+      "file": "media/img/joel-break-table-1280.webp",
+      "width": 1280,
+      "format": "webp",
+      "bytes": 59246
+     },
+     {
+      "file": "media/img/joel-break-table-1280.jpg",
+      "width": 1280,
+      "format": "jpg",
+      "bytes": 101870
+     }
+    ]
+   },
+   {
+    "id": "07",
+    "slug": "workshop-group",
+    "source": "media/src/07-workshop-group.png",
+    "source_sha256": "5a059115a277094eafe6045f9bfd1c9ac89caa4c1443f657d0628e61f1a8d9d8",
+    "source_px": [
+     1536,
+     1024
+    ],
+    "destination": "Sample album page 3; landing 'everyone adds a memory' band",
+    "focal_point": [
+     0.5,
+     0.42
+    ],
+    "crop": "native 3:2",
+    "alt_key": "img.07",
+    "prompt_summary": "Six colleagues around the workbench with Markus in the middle, spontaneous glances, worn overalls.",
+    "files": [
+     {
+      "file": "media/img/workshop-group-640.avif",
+      "width": 640,
+      "format": "avif",
+      "bytes": 25396
+     },
+     {
+      "file": "media/img/workshop-group-640.webp",
+      "width": 640,
+      "format": "webp",
+      "bytes": 38276
+     },
+     {
+      "file": "media/img/workshop-group-640.jpg",
+      "width": 640,
+      "format": "jpg",
+      "bytes": 48676
+     },
+     {
+      "file": "media/img/workshop-group-960.avif",
+      "width": 960,
+      "format": "avif",
+      "bytes": 46060
+     },
+     {
+      "file": "media/img/workshop-group-960.webp",
+      "width": 960,
+      "format": "webp",
+      "bytes": 67118
+     },
+     {
+      "file": "media/img/workshop-group-960.jpg",
+      "width": 960,
+      "format": "jpg",
+      "bytes": 92549
+     },
+     {
+      "file": "media/img/workshop-group-1536.avif",
+      "width": 1536,
+      "format": "avif",
+      "bytes": 89497
+     },
+     {
+      "file": "media/img/workshop-group-1536.webp",
+      "width": 1536,
+      "format": "webp",
+      "bytes": 123460
+     },
+     {
+      "file": "media/img/workshop-group-1536.jpg",
+      "width": 1536,
+      "format": "jpg",
+      "bytes": 191602
+     }
+    ]
+   },
+   {
+    "id": "08",
+    "slug": "envelope-card",
+    "source": "media/src/08-envelope-card.png",
+    "source_sha256": "0f2b713ab4a0589271ff2f372fe7ee9c10587ff7a80225900d9d7fe8ec65002f",
+    "source_px": [
+     1280,
+     960
+    ],
+    "destination": "Recipient invitation (print card); the live QR code is composited on the blank card in HTML; film 15-21 s",
+    "focal_point": [
+     0.52,
+     0.52
+    ],
+    "crop": "native 4:3; the blank card spans x 45-76%, y 23-80% and the QR overlay is positioned from these numbers",
+    "alt_key": "img.08",
+    "overlay": {
+     "card": [
+      0.452,
+      0.225,
+      0.762,
+      0.8
+     ]
+    },
+    "prompt_summary": "Open ivory envelope with a completely blank cream card, from above, on the workbench.",
+    "files": [
+     {
+      "file": "media/img/envelope-card-480.avif",
+      "width": 480,
+      "format": "avif",
+      "bytes": 13827
+     },
+     {
+      "file": "media/img/envelope-card-480.webp",
+      "width": 480,
+      "format": "webp",
+      "bytes": 21600
+     },
+     {
+      "file": "media/img/envelope-card-480.jpg",
+      "width": 480,
+      "format": "jpg",
+      "bytes": 26398
+     },
+     {
+      "file": "media/img/envelope-card-800.avif",
+      "width": 800,
+      "format": "avif",
+      "bytes": 38048
+     },
+     {
+      "file": "media/img/envelope-card-800.webp",
+      "width": 800,
+      "format": "webp",
+      "bytes": 65434
+     },
+     {
+      "file": "media/img/envelope-card-800.jpg",
+      "width": 800,
+      "format": "jpg",
+      "bytes": 73474
+     },
+     {
+      "file": "media/img/envelope-card-1280.avif",
+      "width": 1280,
+      "format": "avif",
+      "bytes": 97272
+     },
+     {
+      "file": "media/img/envelope-card-1280.webp",
+      "width": 1280,
+      "format": "webp",
+      "bytes": 172794
+     },
+     {
+      "file": "media/img/envelope-card-1280.jpg",
+      "width": 1280,
+      "format": "jpg",
+      "bytes": 190839
+     }
+    ]
+   },
+   {
+    "id": "09",
+    "slug": "markus-reading",
+    "source": "media/src/09-markus-reading.png",
+    "source_sha256": "7ce9ed41b69fb8f2f896d819e9a751419e7246403a8cca5f1ea5598ec007f009",
+    "source_px": [
+     1024,
+     1280
+    ],
+    "destination": "Landing reveal section; film 15-21 s",
+    "focal_point": [
+     0.52,
+     0.3
+    ],
+    "crop": "native 4:5",
+    "alt_key": "img.09",
+    "prompt_summary": "Close portrait of Markus reading the album in silence, warm light reflected from the page.",
+    "files": [
+     {
+      "file": "media/img/markus-reading-480.avif",
+      "width": 480,
+      "format": "avif",
+      "bytes": 17613
+     },
+     {
+      "file": "media/img/markus-reading-480.webp",
+      "width": 480,
+      "format": "webp",
+      "bytes": 25332
+     },
+     {
+      "file": "media/img/markus-reading-480.jpg",
+      "width": 480,
+      "format": "jpg",
+      "bytes": 36756
+     },
+     {
+      "file": "media/img/markus-reading-800.avif",
+      "width": 800,
+      "format": "avif",
+      "bytes": 40519
+     },
+     {
+      "file": "media/img/markus-reading-800.webp",
+      "width": 800,
+      "format": "webp",
+      "bytes": 57788
+     },
+     {
+      "file": "media/img/markus-reading-800.jpg",
+      "width": 800,
+      "format": "jpg",
+      "bytes": 85537
+     },
+     {
+      "file": "media/img/markus-reading-1024.avif",
+      "width": 1024,
+      "format": "avif",
+      "bytes": 60011
+     },
+     {
+      "file": "media/img/markus-reading-1024.webp",
+      "width": 1024,
+      "format": "webp",
+      "bytes": 84590
+     },
+     {
+      "file": "media/img/markus-reading-1024.jpg",
+      "width": 1024,
+      "format": "jpg",
+      "bytes": 129817
+     }
+    ]
+   },
+   {
+    "id": "10",
+    "slug": "colleagues-watching",
+    "source": "media/src/10-colleagues-watching.png",
+    "source_sha256": "40c1c943ba94adf49ffc91db2f4bdac5f6d432694ecfb5a01c7e1505ce41eb50",
+    "source_px": [
+     1536,
+     1024
+    ],
+    "destination": "Landing reveal section (secondary); film 15-21 s cutaway",
+    "focal_point": [
+     0.5,
+     0.4
+    ],
+    "crop": "native 3:2",
+    "alt_key": "img.10",
+    "prompt_summary": "Joel and a colleague in profile, watching Markus's reaction.",
+    "files": [
+     {
+      "file": "media/img/colleagues-watching-640.avif",
+      "width": 640,
+      "format": "avif",
+      "bytes": 15859
+     },
+     {
+      "file": "media/img/colleagues-watching-640.webp",
+      "width": 640,
+      "format": "webp",
+      "bytes": 21724
+     },
+     {
+      "file": "media/img/colleagues-watching-640.jpg",
+      "width": 640,
+      "format": "jpg",
+      "bytes": 34522
+     },
+     {
+      "file": "media/img/colleagues-watching-960.avif",
+      "width": 960,
+      "format": "avif",
+      "bytes": 27071
+     },
+     {
+      "file": "media/img/colleagues-watching-960.webp",
+      "width": 960,
+      "format": "webp",
+      "bytes": 36528
+     },
+     {
+      "file": "media/img/colleagues-watching-960.jpg",
+      "width": 960,
+      "format": "jpg",
+      "bytes": 62472
+     },
+     {
+      "file": "media/img/colleagues-watching-1536.avif",
+      "width": 1536,
+      "format": "avif",
+      "bytes": 50394
+     },
+     {
+      "file": "media/img/colleagues-watching-1536.webp",
+      "width": 1536,
+      "format": "webp",
+      "bytes": 67222
+     },
+     {
+      "file": "media/img/colleagues-watching-1536.jpg",
+      "width": 1536,
+      "format": "jpg",
+      "bytes": 126879
+     }
+    ]
+   },
+   {
+    "id": "11",
+    "slug": "jetty-sunrise",
+    "source": "media/src/11-jetty-sunrise.png",
+    "source_sha256": "cf6fc9204da21e57618d7e733c064a7e7a87763802fd2d7cc0e4dc084b8273bd",
+    "source_px": [
+     1536,
+     864
+    ],
+    "destination": "The reveal itself: last spread of the sample album; film 21-27 s",
+    "focal_point": [
+     0.36,
+     0.62
+    ],
+    "crop": "native 16:9; the 9:16 reframing centres on the rods and mugs",
+    "alt_key": "img.11",
+    "prompt_summary": "Two fishing rods on an alpine jetty at sunrise, two enamel mugs, almost still water.",
+    "files": [
+     {
+      "file": "media/img/jetty-sunrise-640.avif",
+      "width": 640,
+      "format": "avif",
+      "bytes": 14961
+     },
+     {
+      "file": "media/img/jetty-sunrise-640.webp",
+      "width": 640,
+      "format": "webp",
+      "bytes": 21566
+     },
+     {
+      "file": "media/img/jetty-sunrise-640.jpg",
+      "width": 640,
+      "format": "jpg",
+      "bytes": 28722
+     },
+     {
+      "file": "media/img/jetty-sunrise-960.avif",
+      "width": 960,
+      "format": "avif",
+      "bytes": 29341
+     },
+     {
+      "file": "media/img/jetty-sunrise-960.webp",
+      "width": 960,
+      "format": "webp",
+      "bytes": 40806
+     },
+     {
+      "file": "media/img/jetty-sunrise-960.jpg",
+      "width": 960,
+      "format": "jpg",
+      "bytes": 56987
+     },
+     {
+      "file": "media/img/jetty-sunrise-1280.avif",
+      "width": 1280,
+      "format": "avif",
+      "bytes": 45560
+     },
+     {
+      "file": "media/img/jetty-sunrise-1280.webp",
+      "width": 1280,
+      "format": "webp",
+      "bytes": 61648
+     },
+     {
+      "file": "media/img/jetty-sunrise-1280.jpg",
+      "width": 1280,
+      "format": "jpg",
+      "bytes": 91682
+     },
+     {
+      "file": "media/img/jetty-sunrise-1536.avif",
+      "width": 1536,
+      "format": "avif",
+      "bytes": 59789
+     },
+     {
+      "file": "media/img/jetty-sunrise-1536.webp",
+      "width": 1536,
+      "format": "webp",
+      "bytes": 81372
+     },
+     {
+      "file": "media/img/jetty-sunrise-1536.jpg",
+      "width": 1536,
+      "format": "jpg",
+      "bytes": 125242
+     }
+    ]
+   },
+   {
+    "id": "12",
+    "slug": "last-page",
+    "source": "media/src/12-last-page.png",
+    "source_sha256": "9f8776ce8eef2dccb6dd707b6bb061e3832940a575e9ce388b86922d0a2c86b5",
+    "source_px": [
+     1280,
+     960
+    ],
+    "destination": "Sample album closing page; film 21-27 s",
+    "focal_point": [
+     0.62,
+     0.58
+    ],
+    "crop": "native 4:3",
+    "alt_key": "img.12",
+    "prompt_summary": "The album's last page beside a print of Markus and his son on the jetty.",
+    "files": [
+     {
+      "file": "media/img/last-page-480.avif",
+      "width": 480,
+      "format": "avif",
+      "bytes": 13456
+     },
+     {
+      "file": "media/img/last-page-480.webp",
+      "width": 480,
+      "format": "webp",
+      "bytes": 20338
+     },
+     {
+      "file": "media/img/last-page-480.jpg",
+      "width": 480,
+      "format": "jpg",
+      "bytes": 26063
+     },
+     {
+      "file": "media/img/last-page-800.avif",
+      "width": 800,
+      "format": "avif",
+      "bytes": 31515
+     },
+     {
+      "file": "media/img/last-page-800.webp",
+      "width": 800,
+      "format": "webp",
+      "bytes": 46090
+     },
+     {
+      "file": "media/img/last-page-800.jpg",
+      "width": 800,
+      "format": "jpg",
+      "bytes": 63867
+     },
+     {
+      "file": "media/img/last-page-1280.avif",
+      "width": 1280,
+      "format": "avif",
+      "bytes": 65167
+     },
+     {
+      "file": "media/img/last-page-1280.webp",
+      "width": 1280,
+      "format": "webp",
+      "bytes": 98750
+     },
+     {
+      "file": "media/img/last-page-1280.jpg",
+      "width": 1280,
+      "format": "jpg",
+      "bytes": 142932
+     }
+    ]
+   }
+  ]
+ },
+ "fonts": {
+  "license": "SIL Open Font License 1.1",
+  "source": "@fontsource npm packages (Google Fonts builds)",
+  "self_hosted": true,
+  "system_fallback": "Chinese, Japanese and Korean use the reader's own system fonts (stacks in assets/gg.css); they are too large to self-host and are present on every device set to those languages.",
+  "files": [
+   {
+    "file": "assets/fonts/dm-sans-latin-400-normal.woff2",
+    "family": "DM Sans",
+    "subset": "latin",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 14200
+   },
+   {
+    "file": "assets/fonts/dm-sans-latin-500-normal.woff2",
+    "family": "DM Sans",
+    "subset": "latin",
+    "weight": 500,
+    "style": "normal",
+    "bytes": 14304
+   },
+   {
+    "file": "assets/fonts/dm-sans-latin-700-normal.woff2",
+    "family": "DM Sans",
+    "subset": "latin",
+    "weight": 700,
+    "style": "normal",
+    "bytes": 14348
+   },
+   {
+    "file": "assets/fonts/dm-sans-latin-ext-400-normal.woff2",
+    "family": "DM Sans",
+    "subset": "latin-ext",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 7364
+   },
+   {
+    "file": "assets/fonts/dm-sans-latin-ext-500-normal.woff2",
+    "family": "DM Sans",
+    "subset": "latin-ext",
+    "weight": 500,
+    "style": "normal",
+    "bytes": 7432
+   },
+   {
+    "file": "assets/fonts/dm-sans-latin-ext-700-normal.woff2",
+    "family": "DM Sans",
+    "subset": "latin-ext",
+    "weight": 700,
+    "style": "normal",
+    "bytes": 7452
+   },
+   {
+    "file": "assets/fonts/noto-nastaliq-urdu-arabic-400-normal.woff2",
+    "family": "Noto Nastaliq Urdu",
+    "subset": "arabic",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 159368
+   },
+   {
+    "file": "assets/fonts/noto-nastaliq-urdu-arabic-700-normal.woff2",
+    "family": "Noto Nastaliq Urdu",
+    "subset": "arabic",
+    "weight": 700,
+    "style": "normal",
+    "bytes": 157608
+   },
+   {
+    "file": "assets/fonts/noto-sans-arabic-arabic-400-normal.woff2",
+    "family": "Noto Sans Arabic",
+    "subset": "arabic",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 48840
+   },
+   {
+    "file": "assets/fonts/noto-sans-arabic-arabic-700-normal.woff2",
+    "family": "Noto Sans Arabic",
+    "subset": "arabic",
+    "weight": 700,
+    "style": "normal",
+    "bytes": 50228
+   },
+   {
+    "file": "assets/fonts/noto-sans-bengali-bengali-400-normal.woff2",
+    "family": "Noto Sans Bengali",
+    "subset": "bengali",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 44352
+   },
+   {
+    "file": "assets/fonts/noto-sans-bengali-bengali-700-normal.woff2",
+    "family": "Noto Sans Bengali",
+    "subset": "bengali",
+    "weight": 700,
+    "style": "normal",
+    "bytes": 47788
+   },
+   {
+    "file": "assets/fonts/noto-sans-cyrillic-400-normal.woff2",
+    "family": "Noto Sans",
+    "subset": "cyrillic",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 7096
+   },
+   {
+    "file": "assets/fonts/noto-sans-cyrillic-700-normal.woff2",
+    "family": "Noto Sans",
+    "subset": "cyrillic",
+    "weight": 700,
+    "style": "normal",
+    "bytes": 7288
+   },
+   {
+    "file": "assets/fonts/noto-sans-cyrillic-ext-400-normal.woff2",
+    "family": "Noto Sans",
+    "subset": "cyrillic-ext",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 22220
+   },
+   {
+    "file": "assets/fonts/noto-sans-cyrillic-ext-700-normal.woff2",
+    "family": "Noto Sans",
+    "subset": "cyrillic-ext",
+    "weight": 700,
+    "style": "normal",
+    "bytes": 22264
+   },
+   {
+    "file": "assets/fonts/noto-sans-devanagari-devanagari-400-normal.woff2",
+    "family": "Noto Sans Devanagari",
+    "subset": "devanagari",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 50416
+   },
+   {
+    "file": "assets/fonts/noto-sans-devanagari-devanagari-700-normal.woff2",
+    "family": "Noto Sans Devanagari",
+    "subset": "devanagari",
+    "weight": 700,
+    "style": "normal",
+    "bytes": 53984
+   },
+   {
+    "file": "assets/fonts/noto-sans-greek-400-normal.woff2",
+    "family": "Noto Sans",
+    "subset": "greek",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 7888
+   },
+   {
+    "file": "assets/fonts/noto-sans-greek-700-normal.woff2",
+    "family": "Noto Sans",
+    "subset": "greek",
+    "weight": 700,
+    "style": "normal",
+    "bytes": 8000
+   },
+   {
+    "file": "assets/fonts/noto-sans-latin-400-normal.woff2",
+    "family": "Noto Sans",
+    "subset": "latin",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 13120
+   },
+   {
+    "file": "assets/fonts/noto-sans-latin-700-normal.woff2",
+    "family": "Noto Sans",
+    "subset": "latin",
+    "weight": 700,
+    "style": "normal",
+    "bytes": 13464
+   },
+   {
+    "file": "assets/fonts/noto-sans-latin-ext-400-normal.woff2",
+    "family": "Noto Sans",
+    "subset": "latin-ext",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 55640
+   },
+   {
+    "file": "assets/fonts/noto-sans-latin-ext-700-normal.woff2",
+    "family": "Noto Sans",
+    "subset": "latin-ext",
+    "weight": 700,
+    "style": "normal",
+    "bytes": 59144
+   },
+   {
+    "file": "assets/fonts/noto-sans-thai-thai-400-normal.woff2",
+    "family": "Noto Sans Thai",
+    "subset": "thai",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 9112
+   },
+   {
+    "file": "assets/fonts/noto-sans-thai-thai-700-normal.woff2",
+    "family": "Noto Sans Thai",
+    "subset": "thai",
+    "weight": 700,
+    "style": "normal",
+    "bytes": 9128
+   },
+   {
+    "file": "assets/fonts/noto-sans-vietnamese-400-normal.woff2",
+    "family": "Noto Sans",
+    "subset": "vietnamese",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 5316
+   },
+   {
+    "file": "assets/fonts/noto-sans-vietnamese-700-normal.woff2",
+    "family": "Noto Sans",
+    "subset": "vietnamese",
+    "weight": 700,
+    "style": "normal",
+    "bytes": 5700
+   },
+   {
+    "file": "assets/fonts/source-serif-4-cyrillic-400-italic.woff2",
+    "family": "Source Serif 4",
+    "subset": "cyrillic",
+    "weight": 400,
+    "style": "italic",
+    "bytes": 13748
+   },
+   {
+    "file": "assets/fonts/source-serif-4-cyrillic-400-normal.woff2",
+    "family": "Source Serif 4",
+    "subset": "cyrillic",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 14172
+   },
+   {
+    "file": "assets/fonts/source-serif-4-cyrillic-600-normal.woff2",
+    "family": "Source Serif 4",
+    "subset": "cyrillic",
+    "weight": 600,
+    "style": "normal",
+    "bytes": 14776
+   },
+   {
+    "file": "assets/fonts/source-serif-4-cyrillic-ext-400-normal.woff2",
+    "family": "Source Serif 4",
+    "subset": "cyrillic-ext",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 7148
+   },
+   {
+    "file": "assets/fonts/source-serif-4-cyrillic-ext-600-normal.woff2",
+    "family": "Source Serif 4",
+    "subset": "cyrillic-ext",
+    "weight": 600,
+    "style": "normal",
+    "bytes": 7288
+   },
+   {
+    "file": "assets/fonts/source-serif-4-greek-400-italic.woff2",
+    "family": "Source Serif 4",
+    "subset": "greek",
+    "weight": 400,
+    "style": "italic",
+    "bytes": 8240
+   },
+   {
+    "file": "assets/fonts/source-serif-4-greek-400-normal.woff2",
+    "family": "Source Serif 4",
+    "subset": "greek",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 7924
+   },
+   {
+    "file": "assets/fonts/source-serif-4-greek-600-normal.woff2",
+    "family": "Source Serif 4",
+    "subset": "greek",
+    "weight": 600,
+    "style": "normal",
+    "bytes": 8132
+   },
+   {
+    "file": "assets/fonts/source-serif-4-latin-400-italic.woff2",
+    "family": "Source Serif 4",
+    "subset": "latin",
+    "weight": 400,
+    "style": "italic",
+    "bytes": 20092
+   },
+   {
+    "file": "assets/fonts/source-serif-4-latin-400-normal.woff2",
+    "family": "Source Serif 4",
+    "subset": "latin",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 20088
+   },
+   {
+    "file": "assets/fonts/source-serif-4-latin-600-normal.woff2",
+    "family": "Source Serif 4",
+    "subset": "latin",
+    "weight": 600,
+    "style": "normal",
+    "bytes": 21532
+   },
+   {
+    "file": "assets/fonts/source-serif-4-latin-ext-400-italic.woff2",
+    "family": "Source Serif 4",
+    "subset": "latin-ext",
+    "weight": 400,
+    "style": "italic",
+    "bytes": 18452
+   },
+   {
+    "file": "assets/fonts/source-serif-4-latin-ext-400-normal.woff2",
+    "family": "Source Serif 4",
+    "subset": "latin-ext",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 17844
+   },
+   {
+    "file": "assets/fonts/source-serif-4-latin-ext-600-normal.woff2",
+    "family": "Source Serif 4",
+    "subset": "latin-ext",
+    "weight": 600,
+    "style": "normal",
+    "bytes": 18332
+   },
+   {
+    "file": "assets/fonts/source-serif-4-vietnamese-400-italic.woff2",
+    "family": "Source Serif 4",
+    "subset": "vietnamese",
+    "weight": 400,
+    "style": "italic",
+    "bytes": 6356
+   },
+   {
+    "file": "assets/fonts/source-serif-4-vietnamese-400-normal.woff2",
+    "family": "Source Serif 4",
+    "subset": "vietnamese",
+    "weight": 400,
+    "style": "normal",
+    "bytes": 6296
+   },
+   {
+    "file": "assets/fonts/source-serif-4-vietnamese-600-normal.woff2",
+    "family": "Source Serif 4",
+    "subset": "vietnamese",
+    "weight": 600,
+    "style": "normal",
+    "bytes": 6372
+   }
+  ]
+ },
+ "film": {
+  "title": "For Markus",
+  "renderer": "tools/build-video.mjs (headless Chrome frames → WebCodecs H.264/AAC → mp4-muxer)",
+  "sound": "synthesised in tools/build-video.mjs from noise and sine waves; no samples, no licensed material; never starts on its own",
+  "scenes_source": "tools/film/render.html",
+  "interface_layer": "assets/film.js (same strings and markup as the product pages)",
+  "files": [
+   {
+    "file": "media/film/for-markus-16x9-en.mp4",
+    "bytes": 8880247,
+    "sha256": "976f9835e88e867b321667a698ca124f1e97b47c9f3c53d54786225d05d25103",
+    "codec": "H.264 High (avc1.640028) + AAC-LC 48 kHz stereo, MP4 fast-start",
+    "fps": 30,
+    "seconds": 30,
+    "px": [
+     1280,
+     720
+    ],
+    "text_in_picture": "English interface and subtitles burned in (stand-alone copy for sharing)"
+   },
+   {
+    "file": "media/film/for-markus-16x9-poster.jpg",
+    "bytes": 97490,
+    "sha256": "41ed46774e27ef5afafb8547ae2cfab01835a789de684c14c04d0deb762ca5c0",
+    "role": "poster"
+   },
+   {
+    "file": "media/film/for-markus-16x9.mp4",
+    "bytes": 8674235,
+    "sha256": "449161df973fcc831892790619386b47625e3c8dc5d5462c335c2db7081dfe77",
+    "codec": "H.264 High (avc1.640028) + AAC-LC 48 kHz stereo, MP4 fast-start",
+    "fps": 30,
+    "seconds": 30,
+    "px": [
+     1280,
+     720
+    ],
+    "text_in_picture": "none except the gift.ceo mark — served to all 38 languages; interface and subtitles are drawn by the player"
+   },
+   {
+    "file": "media/film/for-markus-9x16-en.mp4",
+    "bytes": 8663149,
+    "sha256": "2b9862e6ad3346d20e7cf258b23b29e86630e1c7eb540721c8f8aac9e0bb849c",
+    "codec": "H.264 High (avc1.640028) + AAC-LC 48 kHz stereo, MP4 fast-start",
+    "fps": 30,
+    "seconds": 30,
+    "px": [
+     720,
+     1280
+    ],
+    "text_in_picture": "English interface and subtitles burned in (stand-alone copy for sharing)"
+   },
+   {
+    "file": "media/film/for-markus-9x16-poster.jpg",
+    "bytes": 117787,
+    "sha256": "12738d0a9ada6282022c7eb0985741b7688b5af55c0c11fea0d302dd1d2739f6",
+    "role": "poster"
+   },
+   {
+    "file": "media/film/for-markus-9x16.mp4",
+    "bytes": 8666833,
+    "sha256": "87591582909c48fb5ba9e0a9a1835e7d858f5d0701a153518935dbec01b5e1b8",
+    "codec": "H.264 High (avc1.640028) + AAC-LC 48 kHz stereo, MP4 fast-start",
+    "fps": 30,
+    "seconds": 30,
+    "px": [
+     720,
+     1280
+    ],
+    "text_in_picture": "none except the gift.ceo mark — served to all 38 languages; interface and subtitles are drawn by the player"
+   }
+  ],
+  "subtitles": [
+   "media/film/subs/ar.vtt",
+   "media/film/subs/bg.vtt",
+   "media/film/subs/bn.vtt",
+   "media/film/subs/cs.vtt",
+   "media/film/subs/da.vtt",
+   "media/film/subs/de.vtt",
+   "media/film/subs/el.vtt",
+   "media/film/subs/en.vtt",
+   "media/film/subs/es.vtt",
+   "media/film/subs/et.vtt",
+   "media/film/subs/fi.vtt",
+   "media/film/subs/fr.vtt",
+   "media/film/subs/ga.vtt",
+   "media/film/subs/hi.vtt",
+   "media/film/subs/hr.vtt",
+   "media/film/subs/hu.vtt",
+   "media/film/subs/id.vtt",
+   "media/film/subs/it.vtt",
+   "media/film/subs/ja.vtt",
+   "media/film/subs/ko.vtt",
+   "media/film/subs/lt.vtt",
+   "media/film/subs/lv.vtt",
+   "media/film/subs/ms.vtt",
+   "media/film/subs/mt.vtt",
+   "media/film/subs/nl.vtt",
+   "media/film/subs/pl.vtt",
+   "media/film/subs/pt.vtt",
+   "media/film/subs/ro.vtt",
+   "media/film/subs/ru.vtt",
+   "media/film/subs/sk.vtt",
+   "media/film/subs/sl.vtt",
+   "media/film/subs/sv.vtt",
+   "media/film/subs/sw.vtt",
+   "media/film/subs/th.vtt",
+   "media/film/subs/tr.vtt",
+   "media/film/subs/ur.vtt",
+   "media/film/subs/vi.vtt",
+   "media/film/subs/zh.vtt"
+  ],
+  "transcript": "HTML, localized, under the player on index.html (film.s1–s6 + film.c1–c6)"
+ },
+ "proof": [
+  "media/proof/flow-de-1-create-desktop.png",
+  "media/proof/flow-de-2-contribute-mobile.png",
+  "media/proof/flow-de-3-checkout-simulated.png",
+  "media/proof/flow-de-4-organizer-premium-desktop.png",
+  "media/proof/flow-de-5-qr-card.png",
+  "media/proof/flow-de-6-reveal-cover-mobile.png",
+  "media/proof/flow-de-7-reveal-gift-mobile.png",
+  "media/proof/flow-de-album.pdf",
+  "media/proof/flow-de-qr-print-card.pdf",
+  "media/proof/flow-ro-1-create-desktop.png",
+  "media/proof/flow-ro-2-contribute-mobile.png",
+  "media/proof/flow-ro-3-checkout-simulated.png",
+  "media/proof/flow-ro-4-organizer-premium-desktop.png",
+  "media/proof/flow-ro-5-qr-card.png",
+  "media/proof/flow-ro-6-reveal-cover-mobile.png",
+  "media/proof/flow-ro-7-reveal-gift-mobile.png",
+  "media/proof/flow-ro-album.pdf",
+  "media/proof/flow-ro-qr-print-card.pdf",
+  "media/proof/pack-ar-desktop.png",
+  "media/proof/sample-album-ar.pdf",
+  "media/proof/sample-album-de.pdf",
+  "media/proof/sample-album-en.pdf",
+  "media/proof/sample-album-hi.pdf",
+  "media/proof/sample-album-ja.pdf",
+  "media/proof/sample-album-ro.pdf",
+  "media/proof/sample-album-th.pdf"
+ ]
+}

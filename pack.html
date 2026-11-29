@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-title="price.pack">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company Pack · gift.ceo</title>
+<!-- head:start -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:site_name" content="gift.ceo">
+<meta property="og:type" content="website">
+<meta property="og:title" content="gift.ceo — One gift. A story from everyone.">
+<meta property="og:description" content="Ask the whole team one question and gather every memory into one album.">
+<meta property="og:image" content="https://gift.ceo/media/img/cover-wide-1280.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gift.ceo/pack.html">
+<meta property="og:url" content="https://gift.ceo/pack.html">
+<link rel="alternate" hreflang="ar" href="https://gift.ceo/pack.html?lang=ar">
+<link rel="alternate" hreflang="bg" href="https://gift.ceo/pack.html?lang=bg">
+<link rel="alternate" hreflang="bn" href="https://gift.ceo/pack.html?lang=bn">
+<link rel="alternate" hreflang="cs" href="https://gift.ceo/pack.html?lang=cs">
+<link rel="alternate" hreflang="da" href="https://gift.ceo/pack.html?lang=da">
+<link rel="alternate" hreflang="de" href="https://gift.ceo/pack.html?lang=de">
+<link rel="alternate" hreflang="el" href="https://gift.ceo/pack.html?lang=el">
+<link rel="alternate" hreflang="en" href="https://gift.ceo/pack.html?lang=en">
+<link rel="alternate" hreflang="es" href="https://gift.ceo/pack.html?lang=es">
+<link rel="alternate" hreflang="et" href="https://gift.ceo/pack.html?lang=et">
+<link rel="alternate" hreflang="fi" href="https://gift.ceo/pack.html?lang=fi">
+<link rel="alternate" hreflang="fr" href="https://gift.ceo/pack.html?lang=fr">
+<link rel="alternate" hreflang="ga" href="https://gift.ceo/pack.html?lang=ga">
+<link rel="alternate" hreflang="hi" href="https://gift.ceo/pack.html?lang=hi">
+<link rel="alternate" hreflang="hr" href="https://gift.ceo/pack.html?lang=hr">
+<link rel="alternate" hreflang="hu" href="https://gift.ceo/pack.html?lang=hu">
+<link rel="alternate" hreflang="id" href="https://gift.ceo/pack.html?lang=id">
+<link rel="alternate" hreflang="it" href="https://gift.ceo/pack.html?lang=it">
+<link rel="alternate" hreflang="ja" href="https://gift.ceo/pack.html?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://gift.ceo/pack.html?lang=ko">
+<link rel="alternate" hreflang="lt" href="https://gift.ceo/pack.html?lang=lt">
+<link rel="alternate" hreflang="lv" href="https://gift.ceo/pack.html?lang=lv">
+<link rel="alternate" hreflang="ms" href="https://gift.ceo/pack.html?lang=ms">
+<link rel="alternate" hreflang="mt" href="https://gift.ceo/pack.html?lang=mt">
+<link rel="alternate" hreflang="nl" href="https://gift.ceo/pack.html?lang=nl">
+<link rel="alternate" hreflang="pl" href="https://gift.ceo/pack.html?lang=pl">
+<link rel="alternate" hreflang="pt" href="https://gift.ceo/pack.html?lang=pt">
+<link rel="alternate" hreflang="ro" href="https://gift.ceo/pack.html?lang=ro">
+<link rel="alternate" hreflang="ru" href="https://gift.ceo/pack.html?lang=ru">
+<link rel="alternate" hreflang="sk" href="https://gift.ceo/pack.html?lang=sk">
+<link rel="alternate" hreflang="sl" href="https://gift.ceo/pack.html?lang=sl">
+<link rel="alternate" hreflang="sv" href="https://gift.ceo/pack.html?lang=sv">
+<link rel="alternate" hreflang="sw" href="https://gift.ceo/pack.html?lang=sw">
+<link rel="alternate" hreflang="th" href="https://gift.ceo/pack.html?lang=th">
+<link rel="alternate" hreflang="tr" href="https://gift.ceo/pack.html?lang=tr">
+<link rel="alternate" hreflang="ur" href="https://gift.ceo/pack.html?lang=ur">
+<link rel="alternate" hreflang="vi" href="https://gift.ceo/pack.html?lang=vi">
+<link rel="alternate" hreflang="zh" href="https://gift.ceo/pack.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://gift.ceo/pack.html">
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/gg.css?v=1">
+<!-- head:end -->
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+<header data-chrome></header>
+
+<main id="main" class="wrap narrow" style="padding-top:28px">
+  <h1 style="font-size:clamp(2rem,6vw,3rem)" data-i18n="price.pack">Company Pack</h1>
+  <p class="lede" style="margin-top:10px"><span data-i18n="price.pack_per"></span>. <span data-i18n="price.pack_d"></span></p>
+  <hr class="rule">
+  <p class="msg" id="flash" role="status" hidden></p>
+
+  <form id="buy" hidden>
+    <label class="field"><span data-i18n="pack.company">Company name, for the invoice</span>
+      <input type="text" id="company" maxlength="120" autocomplete="organization" dir="auto">
+    </label>
+    <p class="msg" id="stripelang" hidden data-i18n="org.stripe_lang"></p>
+    <button class="btn btn-primary" type="submit" id="go"></button>
+    <p class="hint" style="margin-top:16px" data-i18n="price.note"></p>
+    <p class="hint" id="testnote" hidden data-i18n="org.test"></p>
+  </form>
+
+  <section id="have" hidden>
+    <h2 style="font-size:1.4rem" data-i18n="pack.code_t">Your company code</h2>
+    <p class="hint" data-i18n="pack.code_d"></p>
+    <div class="linkrow"><input type="text" id="code" readonly dir="ltr" data-i18n-attr="aria-label:pack.code_t"></div>
+    <div class="rowbtns"><button type="button" class="btn btn-primary" id="copy" data-i18n="org.copy"></button></div>
+    <p style="margin-top:22px;font:600 1.3rem var(--serif)" id="left"></p>
+    <p class="hint" data-i18n="org.keep"></p>
+  </section>
+</main>
+
+<footer data-footer></footer>
+
+<script type="module">
+import { boot, t, lang, api, errText, hashToken, copyText, fmtCHF, fmtNum, $ } from "/assets/gg.js";
+
+await boot({ nav: "min" });
+const params = new URLSearchParams(location.search);
+let token = hashToken("p");
+if (!token && params.has("paid")) {
+  try { token = sessionStorage.getItem("gg.pack"); } catch (e) {}
+  if (token && params.get("paid") === "1") history.replaceState(null, "", location.pathname + (lang === "en" ? "" : "?lang=" + lang) + "#" + token);
+}
+const flash = (text, kind = "") => { const f = $("#flash"); f.textContent = text; f.className = "msg " + kind; f.hidden = !text; };
+let config = { payments: "off", prices: { pack: 19900 } }, pack = null;
+config = await api("/config").catch(() => config);
+
+const draw = () => {
+  $("#go").textContent = t("pack.buy", { price: fmtCHF(config.prices.pack) });
+  $("#testnote").hidden = !(config.payments === "test" || config.payments === "simulated");
+  if (pack) $("#left").textContent = t("pack.left", { left: fmtNum(pack.credits_total - pack.credits_used), total: fmtNum(pack.credits_total) });
+};
+document.addEventListener("gg:lang", draw);
+
+async function show() {
+  let r = await api("/pack", { token });
+  if (params.get("paid") === "1") {
+    flash(t("pack.waiting"));
+    for (let i = 0; i < 30 && !r.pack.active; i++) { await new Promise(res => setTimeout(res, 700)); r = await api("/pack", { token }); }
+  }
+  pack = r.pack;
+  if (!pack.active) { flash(t("pack.inactive")); $("#buy").hidden = false; return; }
+  flash("");
+  $("#code").value = token;
+  $("#have").hidden = false;
+}
+try {
+  if (token && params.get("paid") !== "0") await show();
+  else { $("#buy").hidden = false; if (params.get("paid") === "0") flash(t("org.cancelled")); }
+} catch (e) { $("#buy").hidden = false; }
+draw();
+
+let goUrl = null;
+$("#buy").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (goUrl) { location.href = goUrl; return; }
+  const btn = $("#go");
+  btn.disabled = true;
+  try {
+    const r = await api("/checkout", { method: "POST", body: { kind: "pack", company: $("#company").value, lang, return_to: "/pack.html" + (lang === "en" ? "" : "?lang=" + lang) } });
+    try { sessionStorage.setItem("gg.pack", r.pack_token); } catch (e2) {}
+    if (r.locale_fallback) { $("#stripelang").hidden = false; goUrl = r.url; btn.disabled = false; btn.focus(); }
+    else location.href = r.url;
+  } catch (ex) { flash(errText(ex), "err"); btn.disabled = false; }
+});
+$("#copy").addEventListener("click", async e => {
+  if (await copyText(token)) { const b = e.currentTarget, old = b.textContent; b.textContent = t("org.copied"); setTimeout(() => { b.textContent = old; }, 1600); }
+});
+</script>
+</body>
+</html>

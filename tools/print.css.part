@@ -1,0 +1,37 @@
+/* ---------- the album sheet: A5 pages, on screen as a preview and in print as the PDF */
+.sheet{display:none}
+.sheet.show{display:grid;gap:22px;justify-content:center;padding:8px 0 40px;transform-origin:top center}
+.pg{width:148mm;height:209.5mm;position:relative;overflow:hidden;padding:16mm 15mm;display:flex;flex-direction:column;background:#fffdf8;box-shadow:var(--shadow);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg.cover{background:#183C33;color:#fff;justify-content:center;align-items:center;text-align:center}
+.pg.cover h1{font-size:30pt;color:#fff}
+.pg.cover .rule{margin:7mm auto}
+.pg.cover img{width:62%;aspect-ratio:4/3;object-fit:cover;border:2mm solid #fffdf8;margin-bottom:10mm}
+.pg .ph{width:100%;max-height:92mm;object-fit:cover;border:1.6mm solid #fff;outline:.2mm solid #ddd5c5;margin-bottom:8mm}
+.pg blockquote{margin:0;font:400 13.5pt/1.5 var(--serif);white-space:pre-wrap;unicode-bidi:plaintext}
+.pg.long blockquote{font-size:10.5pt}
+.pg cite{font-style:normal;font-weight:500;margin-top:5mm;display:block;font-size:11pt;unicode-bidi:plaintext}
+.pg cite::before{content:"— "}
+.pg .q{font-size:8.5pt;color:#4f5a55;margin-bottom:5mm}
+.pg .no{position:absolute;bottom:8mm;inset-inline:0;text-align:center;font-size:8pt;color:#4f5a55}
+.pg.reveal{padding:0;justify-content:flex-end;color:#fff;background:#10201b}
+.pg.reveal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pg.reveal .txt{position:relative;padding:14mm;background:linear-gradient(0deg,rgba(12,21,18,.92) 35%,rgba(12,21,18,0))}
+.pg.reveal .eyebrow{color:#e6ded0;font-size:8.5pt}
+.pg.reveal h2{font-size:24pt;color:#fff}
+.pg.reveal p{font:400 12pt/1.5 var(--serif);margin:3mm 0 0}
+.pg.end{justify-content:center;align-items:center;text-align:center}
+.pg.end p{font:400 14pt/1.6 var(--serif)}
+.pg.end small{font-size:8pt;color:#4f5a55;margin-top:6mm;display:block}
+.pg.card{justify-content:center;align-items:center;text-align:center;gap:8mm}
+.pg.card svg{width:62mm;height:62mm}
+.pg.card h2{font-size:20pt}
+:lang(ur) .pg blockquote{line-height:2.3}
+:lang(th) .pg blockquote,:lang(hi) .pg blockquote,:lang(bn) .pg blockquote{line-height:1.8}
+@page{size:A5;margin:0}
+@media print{
+  html,body{background:#fff}
+  .top,.foot,.noprint,.pager,.demo-tag,dialog{display:none!important}
+  .sheet,.sheet.show{display:block;zoom:1!important;padding:0}
+  .pg{box-shadow:none;page-break-after:always;break-after:page}
+  .pg:last-child{page-break-after:auto;break-after:auto}
+}

@@ -1,0 +1,31 @@
+{
+  "name": "gift-ceo-tools",
+  "private": true,
+  "type": "module",
+  "description": "Build-time tooling only. Nothing here is served; the site itself still has no build step.",
+  "scripts": {
+    "images": "node build-images.mjs",
+    "video": "node build-video.mjs",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@fontsource/dm-sans": "^5.3.0",
+    "@fontsource/noto-nastaliq-urdu": "^5.3.0",
+    "@fontsource/noto-sans": "^5.3.0",
+    "@fontsource/noto-sans-arabic": "^5.3.0",
+    "@fontsource/noto-sans-bengali": "^5.3.0",
+    "@fontsource/noto-sans-devanagari": "^5.3.0",
+    "@fontsource/noto-sans-thai": "^5.3.0",
+    "@fontsource/source-serif-4": "^5.3.1",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "jsqr": "^1.4.0",
+    "mp4-muxer": "^5.2.2",
+    "pdf-lib": "^1.17.1",
+    "playwright-core": "^1.65.1",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4",
+    "qrcode-generator": "^2.0.4",
+    "sharp": "^0.35.6"
+  }
+}

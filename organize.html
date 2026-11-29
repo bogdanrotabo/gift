@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" data-title="org.title">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gift.ceo</title>
+<!-- head:start -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:site_name" content="gift.ceo">
+<meta property="og:type" content="website">
+<meta property="og:title" content="gift.ceo — One gift. A story from everyone.">
+<meta property="og:description" content="Ask the whole team one question and gather every memory into one album.">
+<meta property="og:image" content="https://gift.ceo/media/img/cover-wide-1280.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/gg.css?v=1">
+<!-- head:end -->
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+<header data-chrome></header>
+
+<main id="main" class="wrap narrow org">
+  <p class="msg" id="gone" role="alert" hidden data-i18n="alb.notfound"></p>
+
+  <div id="app" hidden>
+    <h1 id="h"></h1>
+    <p class="hint" data-i18n="org.keep"></p>
+    <p class="msg" id="flash" role="status" hidden></p>
+
+    <section aria-labelledby="s1">
+      <h2 id="s1" data-i18n="org.invite_t"></h2>
+      <p class="hint" data-i18n="org.invite_d"></p>
+      <div class="linkrow"><input type="text" id="invite" readonly data-i18n-attr="aria-label:org.invite_t"></div>
+      <div class="rowbtns">
+        <button type="button" class="btn btn-primary" id="copyinvite" data-i18n="org.invite_copy"></button>
+        <a class="btn btn-small" id="mail" data-i18n="org.email"></a>
+        <button type="button" class="btn btn-quiet btn-small" id="newinvite" data-i18n="org.new_link"></button>
+      </div>
+    </section>
+
+    <section aria-labelledby="s2">
+      <h2 id="s2" data-i18n="org.mem_t"></h2>
+      <p class="hint" id="memcount"></p>
+      <div id="mems"></div>
+      <label style="display:flex;gap:10px;align-items:center;margin-top:14px;min-height:44px"><input type="radio" name="cover" id="coveralbum" value="album"> <span data-i18n="org.cover_album"></span></label>
+    </section>
+
+    <section aria-labelledby="s3">
+      <h2 id="s3"><span data-i18n="org.reveal_t"></span> <span class="tag" id="lock3" hidden data-i18n="org.locked"></span></h2>
+      <p class="hint" data-i18n="org.reveal_d"></p>
+      <form id="rf" style="margin-top:16px">
+        <label class="field"><span data-i18n="org.reveal_title"></span><input type="text" id="rtitle" maxlength="120" dir="auto"></label>
+        <label class="field"><span data-i18n="org.reveal_text"></span><textarea id="rtext" maxlength="600" style="min-height:96px" dir="auto"></textarea></label>
+        <div class="photo-pick">
+          <img id="rthumb" alt="" hidden>
+          <label class="btn btn-small" for="rfile" data-i18n="org.reveal_photo"></label>
+          <input class="sr" type="file" id="rfile" accept="image/jpeg,image/png,image/webp,image/heic">
+        </div>
+        <button class="btn btn-small" type="submit" data-i18n="org.save"></button>
+      </form>
+    </section>
+
+    <section aria-labelledby="s4">
+      <h2 id="s4" data-i18n="org.hand_t"></h2>
+      <p class="hint" id="handd"></p>
+      <div class="linkrow"><input type="text" id="reclink" readonly data-i18n-attr="aria-label:org.hand_t"></div>
+      <div class="rowbtns">
+        <button type="button" class="btn btn-small" id="copyrec" data-i18n="org.copy"></button>
+        <a class="btn btn-small" id="preview" target="_blank" rel="noopener"></a>
+        <button type="button" class="btn btn-quiet btn-small" id="newrec" data-i18n="org.new_link"></button>
+      </div>
+      <p class="hint" id="freenote" hidden style="margin-top:16px"></p>
+      <div id="premium" hidden style="margin-top:22px">
+        <div class="qrcard" id="qrcard"></div>
+        <div class="rowbtns" style="margin-top:16px">
+          <a class="btn btn-small" id="printcard" target="_blank" rel="noopener" data-i18n="org.print"></a>
+          <a class="btn btn-small" id="pdf" target="_blank" rel="noopener" data-i18n="org.pdf"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="upgrade" id="upgrade" hidden aria-labelledby="s5">
+      <h2 id="s5" data-i18n="org.up_t"></h2>
+      <p class="hint" data-i18n="price.reveal_d"></p>
+      <p class="msg" id="stripelang" hidden data-i18n="org.stripe_lang"></p>
+      <div class="rowbtns" style="margin-top:14px">
+        <button type="button" class="btn" id="pay"></button>
+        <a class="btn btn-quiet btn-small" href="/album.html?demo=1" target="_blank" rel="noopener" data-keep-lang data-i18n="price.sample"></a>
+      </div>
+      <form class="or" id="cf">
+        <label class="field"><span data-i18n="org.code"></span><input type="text" id="code" autocomplete="off" spellcheck="false" dir="ltr"></label>
+        <button class="btn btn-small" type="submit" data-i18n="org.use_code"></button>
+      </form>
+      <p class="hint" id="testnote" hidden style="margin-top:14px" data-i18n="org.test"></p>
+    </section>
+
+    <section>
+      <button type="button" class="btn btn-danger" id="delgift" data-i18n="org.delete_gift"></button>
+    </section>
+  </div>
+</main>
+
+<footer data-footer></footer>
+
+<script type="module">
+import { boot, t, tIn, tn, lang, api, errText, hashToken, photoUrl, shrinkPhoto, qrSvg, copyText, fmtCHF, mine, esc, pageUrl, setTitleVars, $ } from "/assets/gg.js";
+import { pic } from "/assets/album.js";
+
+await boot({ nav: "min" });
+
+// Coming back from the payment page the fragment is gone (it never left this
+// browser), so the token is restored from where it was parked before leaving.
+const params = new URLSearchParams(location.search);
+let token = hashToken("o");
+if (!token && params.has("paid")) {
+  try { token = sessionStorage.getItem("gg.back"); } catch (e) {}
+  if (token) history.replaceState(null, "", location.pathname + (lang === "en" ? "" : "?lang=" + lang) + "#" + token);
+}
+const paid = params.get("paid");
+
+let S = null, config = { payments: "off", prices: { reveal: 2900 } };
+const flash = (text, kind = "") => { const f = $("#flash"); f.textContent = text; f.className = "msg " + kind; f.hidden = !text; };
+const stripMarks = s => s.replace(/[⁦-⁩]/g, "");
+
+async function load() { S = await api("/organizer", { token }); }
+const inviteUrl = () => S.invite_token ? `${location.origin}/contribute.html?lang=${S.gift.invite_lang}#${S.invite_token}` : "";
+const recUrl = () => S.recipient_token ? pageUrl("reveal.html", S.recipient_token) : "";
+
+async function draw() {
+  const g = S.gift, name = g.recipient_name, premium = g.tier === "reveal";
+  $("#h").textContent = t("org.title", { name });
+  $("#invite").value = inviteUrl();
+  $("#reclink").value = recUrl();
+  $("#handd").textContent = t("org.hand_d", { name });
+  $("#preview").textContent = t("org.preview", { name });
+  $("#preview").href = recUrl();
+  $("#freenote").textContent = t("org.free_note", { name });
+  $("#freenote").hidden = premium;
+  $("#lock3").hidden = premium;
+  $("#upgrade").hidden = premium;
+  $("#premium").hidden = !premium;
+  $("#pay").textContent = t("org.pay", { price: fmtCHF(config.prices.reveal) });
+  $("#testnote").hidden = !(config.payments === "test" || config.payments === "simulated");
+  $("#memcount").textContent = S.contributions.length ? tn("n_memories", S.contributions.length) : t("org.mem_none");
+  $("#coveralbum").checked = g.cover === "album";
+
+  // The invitation is written in the language the organiser chose for the
+  // team, whatever language the organiser is reading this page in.
+  const il = g.invite_lang;
+  const v = { name, question: g.question, link: inviteUrl(), organizer: g.organizer_name || "", raw_link: true };
+  $("#mail").href = "mailto:?subject=" + encodeURIComponent(stripMarks(await tIn(il, "mail.invite_s", v))) + "&body=" + encodeURIComponent(stripMarks(await tIn(il, "mail.invite_b", v)));
+
+  const box = $("#mems");
+  box.innerHTML = S.contributions.map((c, i) => `
+    <article class="mem" data-id="${c.id}">
+      ${c.photo_id ? `<img class="thumb" alt="" data-photo="${c.photo_id}">` : `<div class="thumb none" aria-hidden="true">“</div>`}
+      <div><blockquote dir="auto">${esc(c.message)}</blockquote><cite dir="auto">${esc(c.author_name)}</cite>${g.cover === "photo:" + c.photo_id ? ` · <span class="tag">${esc(t("org.cover_on"))}</span>` : ""}</div>
+      <div class="rowbtns">
+        <button type="button" class="btn btn-small" data-act="up" ${i === 0 ? "disabled" : ""} aria-label="${esc(t("org.up"))}">↑</button>
+        <button type="button" class="btn btn-small" data-act="down" ${i === S.contributions.length - 1 ? "disabled" : ""} aria-label="${esc(t("org.down"))}">↓</button>
+        ${c.photo_id && g.cover !== "photo:" + c.photo_id ? `<button type="button" class="btn btn-small" data-act="cover">${esc(t("org.cover"))}</button>` : ""}
+        <button type="button" class="btn btn-danger btn-small" data-act="del">${esc(t("org.del"))}</button>
+      </div>
+    </article>`).join("");
+  box.querySelectorAll("img[data-photo]").forEach(async img => { const u = await photoUrl(img.dataset.photo, token); if (u) img.src = u; });
+
+  if (document.activeElement !== $("#rtitle")) $("#rtitle").value = g.reveal_title || "";
+  if (document.activeElement !== $("#rtext")) $("#rtext").value = g.reveal_text || "";
+  if (g.reveal_photo) { const u = await photoUrl(g.reveal_photo, token); if (u) { $("#rthumb").src = u; $("#rthumb").hidden = false; } }
+
+  if (premium && S.recipient_token) {
+    // The real QR, drawn in code on the blank card of the photograph.
+    $("#qrcard").innerHTML = pic("envelope-card", "img.08", { sizes: "(max-width:640px) 100vw, 560px" }) +
+      `<div class="qr" style="left:45.2%;top:22.5%;width:31%;height:57.5%">${await qrSvg(recUrl())}<b>${esc(t("alb.scan"))}</b></div>`;
+    $("#printcard").href = `/album.html?card=1${lang === "en" ? "" : "&lang=" + lang}#${token}`;
+    $("#pdf").href = `/album.html${lang === "en" ? "" : "?lang=" + lang}#${token}`;
+  }
+}
+const refresh = async () => { await load(); await draw(); };
+
+try {
+  if (!token) throw new Error("no token");
+  config = await api("/config").catch(() => config);
+  await load();
+  mine.add(token, S.gift.recipient_name);
+  setTitleVars({ name: S.gift.recipient_name });
+  $("#app").hidden = false;
+  await draw();
+} catch (e) {
+  $("#gone").hidden = false;
+}
+document.addEventListener("gg:lang", () => { if (S) draw(); });
+
+if (S && paid === "0") flash(t("org.cancelled"));
+if (S && paid === "1") {
+  // The webhook grants the tier; this page only waits for it to land.
+  flash(t("org.pending"));
+  for (let i = 0; i < 30 && S.gift.tier !== "reveal"; i++) { await new Promise(r => setTimeout(r, 700)); await load(); }
+  flash(S.gift.tier === "reveal" ? t("org.paid") : t("err.generic"), S.gift.tier === "reveal" ? "ok" : "err");
+  await draw();
+}
+
+const said = (btn, key) => { const old = btn.textContent; btn.textContent = t(key); setTimeout(() => { btn.textContent = old; }, 1600); };
+$("#copyinvite").addEventListener("click", async e => {
+  const g = S.gift;
+  const text = stripMarks(await tIn(g.invite_lang, "mail.invite_b", { name: g.recipient_name, question: g.question, link: inviteUrl(), organizer: g.organizer_name || "" }));
+  if (await copyText(text)) said(e.currentTarget, "org.copied");
+});
+$("#copyrec").addEventListener("click", async e => { if (await copyText(recUrl())) said(e.currentTarget, "org.copied"); });
+for (const [id, which] of [["#newinvite", "invite"], ["#newrec", "recipient"]]) {
+  $(id).addEventListener("click", async () => {
+    if (!confirm(t("org.new_link_c"))) return;
+    await api("/organizer/links", { method: "POST", token, body: { which } });
+    await refresh();
+  });
+}
+
+$("#mems").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-act]");
+  if (!b) return;
+  const id = b.closest(".mem").dataset.id, ids = S.contributions.map(c => c.id), i = ids.indexOf(id);
+  try {
+    if (b.dataset.act === "del") {
+      if (!confirm(t("org.del_c"))) return;
+      await api("/organizer/contributions/" + id, { method: "DELETE", token });
+    } else if (b.dataset.act === "cover") {
+      await api("/organizer", { method: "PATCH", token, body: { cover: "photo:" + S.contributions[i].photo_id } });
+    } else {
+      const j = b.dataset.act === "up" ? i - 1 : i + 1;
+      [ids[i], ids[j]] = [ids[j], ids[i]];
+      await api("/organizer", { method: "PATCH", token, body: { order: ids } });
+    }
+    await refresh();
+    const again = document.querySelector(`.mem[data-id="${id}"] [data-act="${b.dataset.act}"]:not([disabled])`);
+    if (again) again.focus();
+  } catch (ex) { flash(errText(ex), "err"); }
+});
+$("#coveralbum").addEventListener("change", async () => { await api("/organizer", { method: "PATCH", token, body: { cover: "album" } }); await refresh(); });
+
+$("#rf").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    await api("/organizer", { method: "PATCH", token, body: { reveal_title: $("#rtitle").value, reveal_text: $("#rtext").value } });
+    said(e.submitter || $("#rf button"), "org.saved");
+    await load();
+  } catch (ex) { flash(errText(ex), "err"); }
+});
+$("#rfile").addEventListener("change", async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    const data = await shrinkPhoto(file);
+    await api("/organizer/reveal-photo", { method: "POST", token, body: { photo: data.split(",")[1] } });
+    $("#rthumb").src = data; $("#rthumb").hidden = false;
+    await load();
+  } catch (ex) { flash(errText(ex.code ? ex : { code: "photo_invalid" }), "err"); }
+});
+
+let goUrl = null;
+$("#pay").addEventListener("click", async e => {
+  if (goUrl) { location.href = goUrl; return; }
+  e.currentTarget.disabled = true;
+  try {
+    const r = await api("/checkout", { method: "POST", token, body: { kind: "reveal", lang, return_to: "/organize.html" + (lang === "en" ? "" : "?lang=" + lang) } });
+    try { sessionStorage.setItem("gg.back", token); } catch (e2) {}
+    if (r.locale_fallback) {
+      // Say so before the visitor lands on a page in another language; the
+      // second press goes there.
+      $("#stripelang").hidden = false; goUrl = r.url; e.currentTarget.disabled = false; e.currentTarget.focus();
+    } else location.href = r.url;
+  } catch (ex) { flash(errText(ex), "err"); e.currentTarget.disabled = false; }
+});
+$("#cf").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    await api("/redeem", { method: "POST", token, body: { pack_code: $("#code").value } });
+    await refresh();
+    flash(t("org.paid"), "ok");
+  } catch (ex) { flash(errText(ex), "err"); }
+});
+$("#delgift").addEventListener("click", async () => {
+  if (!confirm(t("org.delete_gift_c"))) return;
+  await api("/organizer", { method: "DELETE", token });
+  mine.remove(token);
+  location.href = "/";
+});
+</script>
+</body>
+</html>

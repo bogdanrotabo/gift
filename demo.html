@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-title="nav.demo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample gift · gift.ceo</title>
+<meta name="description" data-i18n-content="hero.sub" content="Ask the whole team one question. gift.ceo gathers every memory and photo into one album you hand over on the last day.">
+<!-- head:start -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:site_name" content="gift.ceo">
+<meta property="og:type" content="website">
+<meta property="og:title" content="gift.ceo — One gift. A story from everyone.">
+<meta property="og:description" content="Ask the whole team one question and gather every memory into one album.">
+<meta property="og:image" content="https://gift.ceo/media/img/cover-wide-1280.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gift.ceo/demo.html">
+<meta property="og:url" content="https://gift.ceo/demo.html">
+<link rel="alternate" hreflang="ar" href="https://gift.ceo/demo.html?lang=ar">
+<link rel="alternate" hreflang="bg" href="https://gift.ceo/demo.html?lang=bg">
+<link rel="alternate" hreflang="bn" href="https://gift.ceo/demo.html?lang=bn">
+<link rel="alternate" hreflang="cs" href="https://gift.ceo/demo.html?lang=cs">
+<link rel="alternate" hreflang="da" href="https://gift.ceo/demo.html?lang=da">
+<link rel="alternate" hreflang="de" href="https://gift.ceo/demo.html?lang=de">
+<link rel="alternate" hreflang="el" href="https://gift.ceo/demo.html?lang=el">
+<link rel="alternate" hreflang="en" href="https://gift.ceo/demo.html?lang=en">
+<link rel="alternate" hreflang="es" href="https://gift.ceo/demo.html?lang=es">
+<link rel="alternate" hreflang="et" href="https://gift.ceo/demo.html?lang=et">
+<link rel="alternate" hreflang="fi" href="https://gift.ceo/demo.html?lang=fi">
+<link rel="alternate" hreflang="fr" href="https://gift.ceo/demo.html?lang=fr">
+<link rel="alternate" hreflang="ga" href="https://gift.ceo/demo.html?lang=ga">
+<link rel="alternate" hreflang="hi" href="https://gift.ceo/demo.html?lang=hi">
+<link rel="alternate" hreflang="hr" href="https://gift.ceo/demo.html?lang=hr">
+<link rel="alternate" hreflang="hu" href="https://gift.ceo/demo.html?lang=hu">
+<link rel="alternate" hreflang="id" href="https://gift.ceo/demo.html?lang=id">
+<link rel="alternate" hreflang="it" href="https://gift.ceo/demo.html?lang=it">
+<link rel="alternate" hreflang="ja" href="https://gift.ceo/demo.html?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://gift.ceo/demo.html?lang=ko">
+<link rel="alternate" hreflang="lt" href="https://gift.ceo/demo.html?lang=lt">
+<link rel="alternate" hreflang="lv" href="https://gift.ceo/demo.html?lang=lv">
+<link rel="alternate" hreflang="ms" href="https://gift.ceo/demo.html?lang=ms">
+<link rel="alternate" hreflang="mt" href="https://gift.ceo/demo.html?lang=mt">
+<link rel="alternate" hreflang="nl" href="https://gift.ceo/demo.html?lang=nl">
+<link rel="alternate" hreflang="pl" href="https://gift.ceo/demo.html?lang=pl">
+<link rel="alternate" hreflang="pt" href="https://gift.ceo/demo.html?lang=pt">
+<link rel="alternate" hreflang="ro" href="https://gift.ceo/demo.html?lang=ro">
+<link rel="alternate" hreflang="ru" href="https://gift.ceo/demo.html?lang=ru">
+<link rel="alternate" hreflang="sk" href="https://gift.ceo/demo.html?lang=sk">
+<link rel="alternate" hreflang="sl" href="https://gift.ceo/demo.html?lang=sl">
+<link rel="alternate" hreflang="sv" href="https://gift.ceo/demo.html?lang=sv">
+<link rel="alternate" hreflang="sw" href="https://gift.ceo/demo.html?lang=sw">
+<link rel="alternate" hreflang="th" href="https://gift.ceo/demo.html?lang=th">
+<link rel="alternate" hreflang="tr" href="https://gift.ceo/demo.html?lang=tr">
+<link rel="alternate" hreflang="ur" href="https://gift.ceo/demo.html?lang=ur">
+<link rel="alternate" hreflang="vi" href="https://gift.ceo/demo.html?lang=vi">
+<link rel="alternate" hreflang="zh" href="https://gift.ceo/demo.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://gift.ceo/demo.html">
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/gg.css?v=1">
+<!-- head:end -->
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+<div class="stage">
+  <header data-chrome></header>
+  <main id="main">
+    <div id="album"></div>
+  </main>
+  <div>
+    <p class="demo-tag"><span data-i18n="alb.demo">Sample gift, a fictional story</span> · <a href="/create.html" data-keep-lang data-i18n="hero.cta">Create a group gift</a></p>
+  </div>
+</div>
+
+<script type="module">
+import { boot, $ } from "/assets/gg.js";
+import { mountAlbum, demoModel } from "/assets/album.js";
+
+await boot();
+let album;
+const draw = () => {
+  // Browse at your own pace; switching language keeps the page you are on.
+  const at = album ? album.page : Number(new URLSearchParams(location.search).get("p") || 0);
+  if (album) album.destroy();
+  album = mountAlbum($("#album"), demoModel(), { start: at });
+};
+draw();
+document.addEventListener("gg:lang", draw);
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-title="alb.for">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gift.ceo</title>
+<!-- head:start -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:site_name" content="gift.ceo">
+<meta property="og:type" content="website">
+<meta property="og:title" content="gift.ceo — One gift. A story from everyone.">
+<meta property="og:description" content="Ask the whole team one question and gather every memory into one album.">
+<meta property="og:image" content="https://gift.ceo/media/img/cover-wide-1280.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/gg.css?v=1">
+<!-- head:end -->
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+<div class="stage" id="stage">
+  <header data-chrome></header>
+  <main id="main">
+    <p class="msg wrap narrow" id="gone" role="alert" hidden style="margin-top:40px" data-i18n="alb.notfound"></p>
+    <div id="album"></div>
+    <div class="wrap narrow plainlist" id="plain" hidden></div>
+  </main>
+  <div></div>
+</div>
+
+<script type="module">
+import { boot, t, api, hashToken, photoUrl, setTitleVars, esc, $ } from "/assets/gg.js";
+import { mountAlbum } from "/assets/album.js";
+
+await boot({ nav: "min" });
+const token = hashToken("r");
+let data, album;
+
+async function model() {
+  const g = data.gift;
+  const pages = await Promise.all(data.contributions.map(async c => ({
+    author: c.author_name, message: c.message, photo: c.photo_id ? await photoUrl(c.photo_id, token) : null
+  })));
+  return {
+    name: g.recipient_name, question: g.question,
+    cover: g.cover.startsWith("photo:") ? await photoUrl(g.cover.slice(6), token) : null,
+    pages,
+    reveal: g.reveal_title ? { title: g.reveal_title, text: g.reveal_text, photo: g.reveal_photo ? await photoUrl(g.reveal_photo, token) : null } : null
+  };
+}
+async function draw() {
+  const m = await model();
+  if (data.gift.tier === "reveal") {
+    const at = album ? album.page : 0;
+    if (album) album.destroy();
+    album = mountAlbum($("#album"), m, { start: at });
+  } else {
+    // The free Gift Page: every memory, in order, as a plain list.
+    const box = $("#plain");
+    box.hidden = false;
+    box.innerHTML = `<h1 style="font-size:clamp(2rem,7vw,3rem);margin:24px 0 6px">${esc(t("alb.for", { name: m.name }))}</h1>
+      <p class="hint">${esc(m.question)}</p><hr class="rule">` +
+      (m.pages.length ? m.pages.map(p => `<article>${p.photo ? `<img src="${esc(p.photo)}" alt="">` : ""}<blockquote dir="auto">${esc(p.message)}</blockquote><cite dir="auto">— ${esc(p.author)}</cite></article>`).join("")
+        : `<p>${esc(t("alb.empty"))}</p>`);
+  }
+}
+try {
+  if (!token) throw new Error("no token");
+  data = await api("/recipient", { token });
+  setTitleVars({ name: data.gift.recipient_name });
+  await draw();
+  document.addEventListener("gg:lang", draw);
+} catch (e) {
+  $("#gone").hidden = false;
+}
+</script>
+</body>
+</html>

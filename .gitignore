@@ -3,3 +3,6 @@ desktop.ini
 .DS_Store
 node_modules/
 package-lock.json
+tools/node_modules/
+tools/.preview-db/
+tools/hreflang.txt

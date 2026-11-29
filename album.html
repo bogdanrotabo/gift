@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-title="org.pdf">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gift.ceo</title>
+<!-- head:start -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:site_name" content="gift.ceo">
+<meta property="og:type" content="website">
+<meta property="og:title" content="gift.ceo — One gift. A story from everyone.">
+<meta property="og:description" content="Ask the whole team one question and gather every memory into one album.">
+<meta property="og:image" content="https://gift.ceo/media/img/cover-wide-1280.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/gg.css?v=1">
+<!-- head:end -->
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+<header data-chrome></header>
+
+<main id="main">
+  <div class="wrap narrow noprint" style="text-align:center;padding:18px 24px 6px">
+    <p class="msg" id="gone" role="alert" hidden data-i18n="alb.notfound"></p>
+    <p class="msg" id="locked" hidden><span data-i18n="org.locked"></span> · <a href="/album.html?demo=1" data-keep-lang data-i18n="price.sample"></a></p>
+    <div id="bar" hidden>
+      <p class="tag" id="demotag" hidden data-i18n="alb.demo"></p>
+      <p style="margin:14px 0 10px"><button type="button" class="btn btn-primary" id="save" data-i18n="alb.save_pdf">Save as PDF</button></p>
+      <p class="hint" data-i18n="alb.print_hint"></p>
+    </div>
+  </div>
+  <div class="sheet show" id="sheet"></div>
+</main>
+
+<script type="module">
+import { boot, t, lang, api, hashToken, photoUrl, qrSvg, pageUrl, setTitleVars, esc, $ } from "/assets/gg.js";
+import { sheetHtml, demoModel } from "/assets/album.js";
+
+await boot({ nav: "min" });
+const q = new URLSearchParams(location.search);
+const demo = q.get("demo") === "1", card = q.get("card") === "1";
+const token = hashToken("o");
+let data;
+
+// On a phone an A5 page is wider than the screen: scale the preview, never the print.
+const fit = () => { $("#sheet").style.zoom = String(Math.min(1, (innerWidth - 24) / 560)); };
+addEventListener("resize", fit); fit();
+
+async function draw() {
+  const sheet = $("#sheet");
+  if (demo) {
+    const m = demoModel();
+    sheet.innerHTML = sheetHtml(m, { qrSvg: await qrSvg("https://gift.ceo/demo.html" + (lang === "en" ? "" : "?lang=" + lang)), scanText: t("alb.scan") });
+    $("#demotag").hidden = false;
+    document.title = t("alb.for", { name: m.name }) + " · gift.ceo";
+  } else {
+    const g = data.gift, rec = data.recipient_token ? pageUrl("reveal.html", data.recipient_token) : "";
+    const qr = rec ? await qrSvg(rec) : "";
+    if (card) {
+      // The printable invitation for the recipient: their own QR, nothing else.
+      sheet.innerHTML = `<section class="pg card"><hr class="rule" style="margin:0 auto"><h2>${esc(t("alb.for", { name: g.recipient_name }))}</h2>${qr}<p>${esc(t("alb.scan"))}</p><small style="font-size:8pt;color:#4f5a55">gift.ceo</small></section>`;
+    } else {
+      const pages = await Promise.all(data.contributions.map(async c => ({ author: c.author_name, message: c.message, photo: c.photo_id ? await photoUrl(c.photo_id, token) : null })));
+      sheet.innerHTML = sheetHtml({
+        name: g.recipient_name, question: g.question, pages,
+        cover: g.cover.startsWith("photo:") ? await photoUrl(g.cover.slice(6), token) : null,
+        reveal: g.reveal_title ? { title: g.reveal_title, text: g.reveal_text, photo: g.reveal_photo ? await photoUrl(g.reveal_photo, token) : null } : null
+      }, { qrSvg: qr, scanText: t("alb.scan") });
+    }
+    document.title = t("alb.for", { name: g.recipient_name }) + " · gift.ceo";
+  }
+  // Tell automation (and the Save button) when every image has decoded.
+  await Promise.all([...sheet.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
+  await document.fonts.ready;
+  document.documentElement.dataset.ready = lang;
+}
+
+try {
+  if (!demo) {
+    if (!token) throw new Error("no token");
+    data = await api("/organizer", { token });
+    setTitleVars({ name: data.gift.recipient_name });
+    if (data.gift.tier !== "reveal") { $("#locked").hidden = false; throw new Error("locked"); }
+  }
+  $("#bar").hidden = false;
+  await draw();
+  document.addEventListener("gg:lang", draw);
+} catch (e) {
+  if (e.message !== "locked") $("#gone").hidden = false;
+}
+$("#save").addEventListener("click", () => window.print());
+</script>
+</body>
+</html>

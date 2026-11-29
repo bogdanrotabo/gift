@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For Markus — renderer</title>
+<link rel="stylesheet" href="/assets/gg.css">
+<style>
+  html,body{margin:0;background:#0c1512;overflow:hidden}
+  #f{position:relative;width:100vw;height:100vh;overflow:hidden;background:#0c1512}
+  .sc{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;will-change:transform,opacity}
+  #turn{position:absolute;inset:0;transform-origin:0 50%;background-size:cover;backface-visibility:hidden}
+  #turnshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 60%)}
+  #qr{position:absolute;display:grid;place-items:center}
+  #qr svg{width:64%;height:auto}
+  #end{position:absolute;inset:0;background:#F6F1E8 radial-gradient(120% 90% at 70% 0%,#fbf7ef 0%,#e6dcc8 100%);display:grid;place-items:center;align-content:center;gap:5vh}
+  #print{width:58vw;aspect-ratio:16/9;background-size:cover;border:1.1vw solid #fffdf8;box-shadow:0 3vw 5vw -2.4vw rgba(32,40,37,.6)}
+  .tall #print{width:80vw}
+  #mark{font:600 6.4vh/1 "Source Serif 4",Georgia,serif;color:#202825;letter-spacing:-.01em}
+  .tall #mark{font-size:4.6vh}
+  #mark i{font-style:normal;color:#183C33}
+  #rule{width:8vh;height:1px;background:#AD8959}
+  .film{position:absolute;inset:0;border-radius:0;margin:0;aspect-ratio:auto;background:none;box-shadow:none}
+  .film .caption{bottom:7%}
+  .film .caption span{font-size:3.6vh}
+  .tall.film .caption span{font-size:2.5vh}
+</style>
+</head>
+<body>
+<div id="f"></div>
+<script type="module">
+import { setLang } from "/assets/gg.js";
+import { uiLayer, cueAt } from "/assets/film.js";
+import { default as qrcode } from "/assets/vendor/qrcode-generator.mjs";
+
+const q = new URLSearchParams(location.search);
+const tall = q.get("ratio") === "tall", withUi = q.get("ui") === "1";
+await setLang(q.get("lang") || "en", { remember: false, url: false });
+
+const W = tall ? 864 : 1536;
+const img = (slug, w) => `/media/img/${slug}-${w}.jpg`;
+// One timeline, two framings. `pos` is the focal point kept in frame; `k` is
+// the slow push (scale from → to). Later scenes sit above earlier ones and
+// fade in over them, so there is never a dip to black between shots.
+const S = [
+  { id: "open",   from: 0,    to: 2.4,  src: tall ? img("cover-mobile", 864) : img("cover-wide", 1536), pos: tall ? "50% 28%" : "66% 55%", k: [1.0, 1.09] },
+  { id: "first",  from: 1.9,  to: 4.5,  src: img("first-day-archive", 1280), pos: tall ? "74% 40%" : "70% 30%", k: [1.03, 1.12] },
+  { id: "desk",   from: 4.0,  to: 9.5,  src: img("cover-wide", 1536), pos: "60% 50%", k: [1.12, 1.18], dim: "blur(10px) brightness(.62)" },
+  { id: "joel",   from: 9.0,  to: 12.2, src: img("joel-break-table", 1280), pos: "48% 36%", k: [1.04, 1.1], dim: "blur(5px) brightness(.6)" },
+  { id: "hands",  from: 11.7, to: 15.5, src: img("caliper-hands", 1280), pos: "50% 45%", k: [1.04, 1.1], dim: "blur(5px) brightness(.6)" },
+  { id: "card",   from: 15.0, to: 17.0, src: img("envelope-card", 1280), pos: "55% 50%", k: [1.0, 1.05], qr: true },
+  { id: "reads",  from: 16.5, to: 20.1, src: img("markus-reading", 1024), pos: "52% 26%", k: [1.0, 1.1] },
+  { id: "watch",  from: 19.6, to: 21.5, src: img("colleagues-watching", 1536), pos: "45% 38%", k: [1.03, 1.08] },
+  { id: "jetty",  from: 22.2, to: 27.7, src: img("jetty-sunrise", 1536), pos: tall ? "34% 60%" : "40% 60%", k: [1.0, 1.09], hard: true },
+  { id: "last",   from: 21.0, to: 23.8, src: img("last-page", 1280), pos: tall ? "40% 50%" : "50% 55%", k: [1.05, 1.0], turn: [22.4, 23.7] }
+];
+
+const f = document.getElementById("f");
+f.classList.toggle("tall", tall);
+for (const s of S) {
+  const d = document.createElement("div");
+  d.className = "sc"; d.id = "s-" + s.id;
+  d.style.backgroundImage = `url(${s.src})`;
+  d.style.backgroundPosition = s.pos;
+  d.style.transformOrigin = s.pos;
+  if (s.dim) d.style.filter = s.dim;
+  if (s.turn) d.innerHTML = '<div id="turnshade"></div>';
+  f.append(d);
+  s.el = d;
+}
+// The real QR, composited on the blank card of the photograph.
+const card = S.find(s => s.qr);
+{
+  const qr = qrcode(0, "M"); qr.addData("https://gift.ceo/demo.html"); qr.make();
+  const n = qr.getModuleCount(); let p = "";
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) p += `M${c + 2} ${r + 2}h1v1h-1z`;
+  const box = document.createElement("div");
+  box.id = "qr";
+  box.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n + 4} ${n + 4}" shape-rendering="crispEdges"><path d="${p}" fill="#202825"/></svg>`;
+  card.el.append(box);
+  // background-size:cover maths, so the code sits on the card at any ratio.
+  const iw = 1280, ih = 960, vw = innerWidth, vh = innerHeight;
+  const sc = Math.max(vw / iw, vh / ih), dw = iw * sc, dh = ih * sc;
+  const ox = (vw - dw) * 0.55, oy = (vh - dh) * 0.5;
+  Object.assign(box.style, { left: ox + dw * 0.452 + "px", top: oy + dh * 0.225 + "px", width: dw * 0.31 + "px", height: dh * 0.575 + "px" });
+}
+f.insertAdjacentHTML("beforeend", `<div id="end"><div id="print" style="background-image:url(${img("cover-wide", 1536)});background-position:66% 55%"></div><div id="rule"></div><div id="mark">gift<i>.</i>ceo</div></div>`);
+const end = document.getElementById("end"), print = document.getElementById("print"), mark = document.getElementById("mark"), rule = document.getElementById("rule");
+
+let ui, cap;
+if (withUi) {
+  f.insertAdjacentHTML("beforeend", `<div class="film${tall ? " tall" : ""}"><div class="uilayer"></div><div class="caption"><span></span></div></div>`);
+  ui = f.querySelector(".uilayer"); cap = f.querySelector(".caption span");
+}
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ramp = (x, a, b) => clamp((x - a) / (b - a));
+const ease = x => x * x * (3 - 2 * x);
+
+window.setTime = t => {
+  for (const s of S) {
+    const on = t >= s.from && t < s.to;
+    s.el.style.display = on ? "block" : "none";
+    if (!on) continue;
+    const u = (t - s.from) / (s.to - s.from);
+    let tr = `scale(${s.k[0] + (s.k[1] - s.k[0]) * u})`;
+    s.el.style.opacity = s.hard || s.turn ? (s.turn ? ramp(t, s.from, s.from + 0.5) : 1) : ramp(t, s.from, s.from + 0.5);
+    if (s.turn) {
+      // The single page turn: the last page swings over the spine and the
+      // jetty is underneath.
+      const k = ease(ramp(t, s.turn[0], s.turn[1]));
+      s.el.style.transformOrigin = "0% 50%";
+      tr = `perspective(${innerWidth * 1.6}px) rotateY(${-104 * k}deg)`;
+      s.el.firstChild.style.opacity = k * 0.9;
+      s.el.style.opacity = k > 0 ? 1 - ramp(k, 0.86, 1) : ramp(t, s.from, s.from + 0.5);
+      s.el.style.zIndex = 5;
+    }
+    s.el.style.transform = tr;
+  }
+  const e = ramp(t, 27, 27.7);
+  end.style.display = t >= 27 ? "grid" : "none";
+  end.style.opacity = e;
+  print.style.transform = `rotate(-1.6deg) scale(${1.05 - 0.05 * ease(ramp(t, 27, 29))})`;
+  mark.style.opacity = rule.style.opacity = ramp(t, 27.9, 28.6);
+  if (withUi) { ui.innerHTML = uiLayer(t); cap.textContent = cueAt(t); }
+};
+await Promise.all(S.map(s => { const i = new Image(); i.src = s.src; return i.decode(); }));
+await document.fonts.ready;
+setTime(0);
+window.ready = true;
+</script>
+</body>
+</html>
