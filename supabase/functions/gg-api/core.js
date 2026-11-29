@@ -25,7 +25,19 @@ export function checkoutLocale(lang) {
 }
 
 const GIFT = "*, to_char(event_date, 'YYYY-MM-DD') as event_day";
-const LIMITS = { contributions: 300, photoBytes: 2_000_000, body: 3_200_000 };
+const LIMITS = { contributions: 300, photoBytes: 1_500_000, body: 2_400_000, order: 300 };
+// Abuse limits. There are no accounts, so the database protects itself: one
+// person must not be able to fill it and take all of gift.ceo down with it.
+// Generous for real use (a retirement album is tens of memories, not
+// thousands), and every refusal says so rather than failing silently.
+export const CAPS = {
+  giftsPerHour: 60,            // across the whole site
+  packsPerHour: 30,            // unpaid pack rows created by "Buy" clicks
+  contributionsPerHour: 600,   // across the whole site
+  photosPerGift: 80,           // memories + reveal photo
+  bytesPerGift: 40_000_000,    // ~40 MB per album
+  photoBytesTotal: 250_000_000 // ~250 MB for all group-gift photos together
+};
 const enc = new TextEncoder();
 
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
@@ -174,6 +186,15 @@ export function createApi({ db, stripe, webhookSecret, siteOrigin, allowOrigins 
   });
   const fail = (req, status, error) => json(req, status, { error });
   const q = async (sql, params = []) => (await db.query(sql, params)).rows;
+  const count = async (sql, params = []) => Number((await q(sql, params))[0].n);
+  // Returns an error code when a photo would go over a cap, otherwise null.
+  async function photoRoom(giftId, incoming) {
+    const per = (await q(`select count(*)::int as n, coalesce(sum(size), 0)::bigint as b from gg_photos where gift_id = $1`, [giftId]))[0];
+    if (Number(per.n) >= CAPS.photosPerGift || Number(per.b) + incoming > CAPS.bytesPerGift) return "gift_full";
+    const all = await count(`select coalesce(sum(size), 0)::bigint as n from gg_photos`);
+    if (all + incoming > CAPS.photoBytesTotal) return "busy";
+    return null;
+  }
 
   const bearer = req => {
     const m = /^Bearer\s+([a-z]_[A-Za-z0-9_-]{40,60})$/.exec(req.headers.get("authorization") || "");
@@ -221,7 +242,12 @@ export function createApi({ db, stripe, webhookSecret, siteOrigin, allowOrigins 
     // Only our own pages may be a return target, and the token itself is never
     // put in a URL we hand to the provider: the client restores it from the
     // fragment it kept.
-    const back = new URL(returnTo && returnTo.startsWith("/") && !returnTo.startsWith("//") ? returnTo : "/", siteOrigin);
+    // "/\evil.com" parses as another host, so the result is checked, not the input.
+    let back = new URL("/", siteOrigin);
+    try {
+      const cand = new URL(typeof returnTo === "string" && returnTo.startsWith("/") ? returnTo : "/", siteOrigin);
+      if (cand.origin === new URL(siteOrigin).origin) back = cand;
+    } catch { /* keep "/" */ }
     const ok = new URL(back); ok.searchParams.set("paid", "1");
     const no = new URL(back); no.searchParams.set("paid", "0");
     const s = await stripe.createSession({ kind, ...price, locale, successUrl: ok.toString(), cancelUrl: no.toString(), reference });
@@ -249,6 +275,9 @@ export function createApi({ db, stripe, webhookSecret, siteOrigin, allowOrigins 
         if (!name) return fail(req, 422, "name_required");
         if (!question) return fail(req, 422, "question_required");
         if (b.event_date && !isDate(b.event_date)) return fail(req, 422, "date_invalid");
+        if (await count(`select count(*)::int as n from gg_gifts where created_at > now() - interval '1 hour'`) >= CAPS.giftsPerHour) {
+          return fail(req, 429, "busy");
+        }
         const o = newToken("o");
         const t = { o, i: await deriveToken("invite", o, 1), r: await deriveToken("recipient", o, 1) };
         const rows = await q(
@@ -291,7 +320,7 @@ export function createApi({ db, stripe, webhookSecret, siteOrigin, allowOrigins 
             put("cover", b.cover);
           }
           if (set.length) await q(`update gg_gifts set ${set.join(", ")} where id = $1`, val);
-          if (Array.isArray(b.order) && b.order.every(isUuid)) {
+          if (Array.isArray(b.order) && b.order.length <= LIMITS.order && b.order.every(isUuid)) {
             for (let i = 0; i < b.order.length; i++) {
               await q(`update gg_contributions set position = $3 where id = $2 and gift_id = $1`, [g.id, b.order[i], i + 1]);
             }
@@ -323,6 +352,8 @@ export function createApi({ db, stripe, webhookSecret, siteOrigin, allowOrigins 
         const b = await body(req);
         const ph = b && decodePhoto(b.photo);
         if (!ph) return fail(req, 422, "photo_invalid");
+        const room = await photoRoom(g.id, ph.bytes.length);
+        if (room) return fail(req, room === "busy" ? 429 : 409, room);
         const rows = await q(`insert into gg_photos (gift_id, mime, bytes) values ($1,$2,decode($3, 'hex')) returning id`, [g.id, ph.mime, toHex(ph.bytes)]);
         if (g.reveal_photo) await q(`delete from gg_photos where id = $1 and gift_id = $2`, [g.reveal_photo, g.id]);
         await q(`update gg_gifts set reveal_photo = $2 where id = $1`, [g.id, rows[0].id]);
@@ -330,6 +361,7 @@ export function createApi({ db, stripe, webhookSecret, siteOrigin, allowOrigins 
       }
 
       let mt = /^\/organizer\/contributions\/([0-9a-f-]{36})$/i.exec(path);
+      if (mt && !isUuid(mt[1])) return fail(req, 404, "not_found");
       if (mt && m === "DELETE") {
         const g = await giftBy(req, "organizer");
         if (!g) return fail(req, 404, "not_found");
@@ -361,10 +393,15 @@ export function createApi({ db, stripe, webhookSecret, siteOrigin, allowOrigins 
         if (!message.trim()) return fail(req, 422, "message_required");
         const n = await q(`select count(*)::int as n from gg_contributions where gift_id = $1`, [g.id]);
         if (n[0].n >= LIMITS.contributions) return fail(req, 409, "gift_full");
+        if (await count(`select count(*)::int as n from gg_contributions where created_at > now() - interval '1 hour'`) >= CAPS.contributionsPerHour) {
+          return fail(req, 429, "busy");
+        }
         let photoId = null;
         if (b.photo) {
           const ph = decodePhoto(b.photo);
           if (!ph) return fail(req, 422, "photo_invalid");
+          const room = await photoRoom(g.id, ph.bytes.length);
+          if (room) return fail(req, room === "busy" ? 429 : 409, room);
           photoId = (await q(`insert into gg_photos (gift_id, mime, bytes) values ($1,$2,decode($3, 'hex')) returning id`, [g.id, ph.mime, toHex(ph.bytes)]))[0].id;
         }
         const del = newToken("c");
@@ -398,6 +435,7 @@ export function createApi({ db, stripe, webhookSecret, siteOrigin, allowOrigins 
       }
 
       mt = /^\/photo\/([0-9a-f-]{36})$/i.exec(path);
+      if (mt && !isUuid(mt[1])) return fail(req, 404, "not_found");
       if (mt && m === "GET") {
         const a = await giftByAny(req);
         if (!a || a.role === "i") return fail(req, 404, "not_found");
@@ -422,6 +460,9 @@ export function createApi({ db, stripe, webhookSecret, siteOrigin, allowOrigins 
         }
         if (b.kind === "pack") {
           if (!stripe) return fail(req, 503, "payments_not_configured");
+          if (await count(`select count(*)::int as n from gg_packs where created_at > now() - interval '1 hour'`) >= CAPS.packsPerHour) {
+            return fail(req, 429, "busy");
+          }
           const tok = newToken("p");
           const pack = (await q(`insert into gg_packs (token_hash, company) values ($1,$2) returning id`,
             [await sha256(tok), clean(b.company, 120) || null]))[0];

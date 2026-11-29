@@ -195,7 +195,8 @@
     "unknown_pack": "Taj kod nije valjan.",
     "no_credits": "U ovom paketu više nema kredita.",
     "already_premium": "Ovaj dar već ima Otkrivanje.",
-    "payments_not_configured": "Plaćanja ovdje nisu uključena."
+    "payments_not_configured": "Plaćanja ovdje nisu uključena.",
+    "busy": "Trenutačno ima previše zahtjeva. Pokušajte ponovno za nekoliko minuta."
   },
   "mail": {
     "invite_s": "Sjećanje za: {name}",

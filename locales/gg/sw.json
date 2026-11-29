@@ -194,7 +194,8 @@
     "unknown_pack": "Msimbo huo si sahihi.",
     "no_credits": "Kifurushi hiki hakina salio lililobaki.",
     "already_premium": "Zawadi hii tayari ina Ufichuzi.",
-    "payments_not_configured": "Malipo hayajawashwa hapa."
+    "payments_not_configured": "Malipo hayajawashwa hapa.",
+    "busy": "Kuna maombi mengi mno kwa sasa. Tafadhali jaribu tena baada ya dakika chache."
   },
   "mail": {
     "invite_s": "Kumbukumbu kwa ajili ya {name}",

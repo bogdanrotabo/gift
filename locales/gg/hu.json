@@ -194,7 +194,8 @@
     "unknown_pack": "Ez a kód nem érvényes.",
     "no_credits": "Ebben a csomagban nincs több kredit.",
     "already_premium": "Ehhez az ajándékhoz már tartozik Leleplezés.",
-    "payments_not_configured": "A fizetés itt nincs bekapcsolva."
+    "payments_not_configured": "A fizetés itt nincs bekapcsolva.",
+    "busy": "Jelenleg túl sok a kérés. Kérjük, próbálja újra néhány perc múlva."
   },
   "mail": {
     "invite_s": "Egy emlék neki: {name}",

@@ -193,7 +193,8 @@
     "unknown_pack": "このコードは無効です。",
     "no_credits": "このパックにはクレジットが残っていません。",
     "already_premium": "このギフトはすでにリビールが有効です。",
-    "payments_not_configured": "ここではお支払いが有効になっていません。"
+    "payments_not_configured": "ここではお支払いが有効になっていません。",
+    "busy": "現在リクエストが集中しています。数分後にもう一度お試しください。"
   },
   "mail": {
     "invite_s": "{name}さんへの思い出",

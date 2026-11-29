@@ -194,7 +194,8 @@
     "unknown_pack": "Dieser Code ist ungültig.",
     "no_credits": "Dieses Paket hat kein Guthaben mehr.",
     "already_premium": "Dieses Geschenk hat die Enthüllung bereits.",
-    "payments_not_configured": "Zahlungen sind hier nicht eingeschaltet."
+    "payments_not_configured": "Zahlungen sind hier nicht eingeschaltet.",
+    "busy": "Gerade sind zu viele Anfragen unterwegs. Bitte versuch es in ein paar Minuten noch einmal."
   },
   "mail": {
     "invite_s": "Eine Erinnerung für {name}",

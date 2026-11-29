@@ -79,6 +79,24 @@ in the database can open anything. Photos are served only to a valid token,
 send no Referer, and share one generic social card: no name, message or photo
 can appear in a link preview.
 
+## Security and abuse limits (29 November 2026 audit)
+
+- No accounts, so the database protects itself (`CAPS` in `core.js`,
+  migration `0014`): 60 new gifts and 600 memories per hour across the site,
+  30 unpaid pack rows per hour, 80 photos and 40 MB per album, 250 MB for all
+  group-gift photos together, 1.5 MB per photo. Over a cap the API answers
+  429 `busy` (or 409 `gift_full`), translated in all 38 languages.
+- Pages carry a Content-Security-Policy meta tag (only this site and
+  `api.gift.ceo`), refuse to render inside a foreign frame, and every piece of
+  user text is escaped (tested with hostile markup in `tests/e2e.test.mjs`).
+- Probed in production: all `gg_*` tables and both functions answer 401 to the
+  public key; forged, swapped or missing tokens get 404; SVG/script uploads,
+  oversized bodies, malformed ids and unsigned webhooks are refused.
+- Supabase's advisor still lists pre-existing items outside group gifts:
+  `alerta_plata` callable by anon (by design: returns only a seat activated in
+  the last 30 minutes), `pg_net` in `public`, leaked-password protection off
+  (no passwords are used: sign-in is Google only).
+
 ## Still open
 
 - The translations are machine translations (each locale says so in

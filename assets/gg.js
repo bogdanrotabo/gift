@@ -191,6 +191,13 @@ export function mountChrome({ nav = "full" } = {}) {
 }
 
 export async function boot(opts) {
+  // Never inside someone else's frame: an organiser page in a hidden iframe
+  // could be clicked through (delete, replace link) without the owner seeing.
+  if (window.top !== window.self) {
+    document.documentElement.style.display = "none";
+    try { window.top.location = window.self.location.href; } catch (e) {}
+    throw new Error("framed");
+  }
   await setLang(pickLang(), { remember: false, url: false });
   mountChrome(opts);
   await setLang(lang, { remember: false, url: false });
@@ -242,7 +249,7 @@ export async function shrinkPhoto(file, max = 1600) {
   c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
   c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
   let q = 0.86, data;
-  do { data = c.toDataURL("image/jpeg", q); q -= 0.1; } while (data.length > 1_900_000 * 1.37 && q > 0.3);
+  do { data = c.toDataURL("image/jpeg", q); q -= 0.1; } while (data.length > 1_400_000 * 1.37 && q > 0.3);
   return data;
 }
 

@@ -196,7 +196,8 @@
     "unknown_pack": "Ten kod jest nieprawidłowy.",
     "no_credits": "W tym pakiecie nie ma już kredytów.",
     "already_premium": "Ten prezent ma już Odsłonę.",
-    "payments_not_configured": "Płatności nie są tutaj włączone."
+    "payments_not_configured": "Płatności nie są tutaj włączone.",
+    "busy": "W tej chwili jest zbyt wiele żądań. Spróbuj ponownie za kilka minut."
   },
   "mail": {
     "invite_s": "Wspomnienie dla: {name}",

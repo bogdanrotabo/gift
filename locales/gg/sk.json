@@ -196,7 +196,8 @@
     "unknown_pack": "Tento kód nie je platný.",
     "no_credits": "V tomto balíku už nezostali žiadne kredity.",
     "already_premium": "Tento dar už Odhalenie má.",
-    "payments_not_configured": "Platby tu nie sú zapnuté."
+    "payments_not_configured": "Platby tu nie sú zapnuté.",
+    "busy": "Práve teraz je príliš veľa požiadaviek. Skúste to prosím o pár minút znova."
   },
   "mail": {
     "invite_s": "Spomienka pre: {name}",

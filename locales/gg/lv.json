@@ -195,7 +195,8 @@
     "unknown_pack": "Šis kods nav derīgs.",
     "no_credits": "Šajā komplektā kredītu vairs nav.",
     "already_premium": "Šai dāvanai Atklāšana jau ir.",
-    "payments_not_configured": "Maksājumi šeit nav ieslēgti."
+    "payments_not_configured": "Maksājumi šeit nav ieslēgti.",
+    "busy": "Pašlaik ir pārāk daudz pieprasījumu. Lūdzu, mēģiniet vēlreiz pēc dažām minūtēm."
   },
   "mail": {
     "invite_s": "Atmiņa, kas domāta: {name}",

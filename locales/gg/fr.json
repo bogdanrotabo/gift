@@ -194,7 +194,8 @@
     "unknown_pack": "Ce code n’est pas valide.",
     "no_credits": "Ce pack n’a plus de crédits.",
     "already_premium": "Ce cadeau dispose déjà de La Révélation.",
-    "payments_not_configured": "Les paiements ne sont pas activés ici."
+    "payments_not_configured": "Les paiements ne sont pas activés ici.",
+    "busy": "Trop de demandes en ce moment. Veuillez réessayer dans quelques minutes."
   },
   "mail": {
     "invite_s": "Un souvenir pour {name}",

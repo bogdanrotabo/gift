@@ -194,7 +194,8 @@
     "unknown_pack": "Koodi ei kelpaa.",
     "no_credits": "Tässä paketissa ei ole saldoa jäljellä.",
     "already_premium": "Tässä lahjassa on jo Paljastus.",
-    "payments_not_configured": "Maksut eivät ole käytössä täällä."
+    "payments_not_configured": "Maksut eivät ole käytössä täällä.",
+    "busy": "Liian monta pyyntöä juuri nyt. Yritä uudelleen muutaman minuutin kuluttua."
   },
   "mail": {
     "invite_s": "Muisto henkilölle {name}",

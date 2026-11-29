@@ -25,6 +25,9 @@ for (const file of [...Object.keys(PUBLIC), ...PRIVATE]) {
   if (html == null) continue;
   const isPublic = file in PUBLIC;
   const block = [
+    // GitHub Pages cannot send headers, so the policy rides in a meta tag:
+    // nothing loads from, or talks to, anywhere but this site and its API.
+    `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self' https://api.gift.ceo; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">`,
     `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`,
     `<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">`,
     `<link rel="apple-touch-icon" href="/icon-192.png">`,

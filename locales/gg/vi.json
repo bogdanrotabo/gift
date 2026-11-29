@@ -193,7 +193,8 @@
     "unknown_pack": "Mã đó không hợp lệ.",
     "no_credits": "Gói này đã hết lượt.",
     "already_premium": "Món quà này đã có Màn Hé Lộ.",
-    "payments_not_configured": "Thanh toán chưa được bật ở đây."
+    "payments_not_configured": "Thanh toán chưa được bật ở đây.",
+    "busy": "Hiện có quá nhiều yêu cầu. Vui lòng thử lại sau vài phút."
   },
   "mail": {
     "invite_s": "Một kỷ niệm dành cho {name}",

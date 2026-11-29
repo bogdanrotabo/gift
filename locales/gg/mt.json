@@ -197,7 +197,8 @@
     "unknown_pack": "Dak il-kodiċi mhux validu.",
     "no_credits": "Dan il-pakkett m’għad fadallu ebda kreditu.",
     "already_premium": "Dan ir-rigal diġà għandu Il-Kxif.",
-    "payments_not_configured": "Il-ħlasijiet mhumiex mixgħula hawn."
+    "payments_not_configured": "Il-ħlasijiet mhumiex mixgħula hawn.",
+    "busy": "Hemm wisq talbiet bħalissa. Jekk jogħġbok erġa’ pprova fi ftit minuti."
   },
   "mail": {
     "invite_s": "Tifkira għal {name}",

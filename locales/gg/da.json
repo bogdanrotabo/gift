@@ -194,7 +194,8 @@
     "unknown_pack": "Koden er ikke gyldig.",
     "no_credits": "Pakken har ikke flere tilgodehavender.",
     "already_premium": "Denne gave har allerede Afsløringen.",
-    "payments_not_configured": "Betalinger er ikke slået til her."
+    "payments_not_configured": "Betalinger er ikke slået til her.",
+    "busy": "For mange forespørgsler lige nu. Prøv igen om et par minutter."
   },
   "mail": {
     "invite_s": "Et minde til {name}",

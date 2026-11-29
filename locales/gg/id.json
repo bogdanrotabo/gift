@@ -193,7 +193,8 @@
     "unknown_pack": "Kode itu tidak valid.",
     "no_credits": "Paket ini tidak memiliki sisa kredit.",
     "already_premium": "Hadiah ini sudah memiliki Pengungkapan.",
-    "payments_not_configured": "Pembayaran tidak diaktifkan di sini."
+    "payments_not_configured": "Pembayaran tidak diaktifkan di sini.",
+    "busy": "Terlalu banyak permintaan saat ini. Silakan coba lagi dalam beberapa menit."
   },
   "mail": {
     "invite_s": "Sebuah kenangan untuk {name}",

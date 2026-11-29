@@ -194,7 +194,8 @@
     "unknown_pack": "Questo codice non è valido.",
     "no_credits": "Questo pacchetto non ha più crediti.",
     "already_premium": "Questo regalo ha già La Rivelazione.",
-    "payments_not_configured": "I pagamenti non sono attivi qui."
+    "payments_not_configured": "I pagamenti non sono attivi qui.",
+    "busy": "Troppe richieste in questo momento. Riprova tra qualche minuto."
   },
   "mail": {
     "invite_s": "Un ricordo per {name}",

@@ -34,7 +34,7 @@ const PRIVATE = /^\/(tools|supabase|\.git|\.github|node_modules)(\/|$)/;
 
 export async function startPreview({ port = 4173, dataDir = null, quiet = false } = {}) {
   const db = dataDir ? new PGlite(dataDir) : new PGlite();
-  await db.exec(await fs.readFile(path.join(root, "supabase/migrations/0013_group_gifts.sql"), "utf8"));
+  for (const m of ["0013_group_gifts.sql", "0014_group_gifts_limits.sql"]) await db.exec(await fs.readFile(path.join(root, "supabase/migrations", m), "utf8"));
 
   let origin = `http://localhost:${port}`;
   const sessions = new Map();

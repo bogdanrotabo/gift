@@ -462,3 +462,30 @@ test("screens for the hand-over: mobile and desktop, Arabic, Urdu, Japanese", as
     await ctx.close();
   }
 });
+
+test("hostile text and framing: nothing runs, everything shows as text", async () => {
+  const evil = '<img src=x onerror="window.__pwned=1"><script>window.__pwned=2</script>"><svg onload=window.__pwned=3>';
+  const g = await (await fetch(p.origin + "/api/gg/gifts", { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ recipient_name: evil.slice(0, 80), question: evil.slice(0, 200), organizer_name: evil.slice(0, 80) }) })).json();
+  await fetch(p.origin + "/api/gg/invite/contributions", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + g.invite_token },
+    body: JSON.stringify({ author_name: evil.slice(0, 60), message: evil }) });
+  // make it premium so the page-turning album renders it too
+  await p.db.query(`update gg_gifts set tier = 'reveal', reveal_title = $2, reveal_text = $2 where id = $1`, [g.gift.id, evil.slice(0, 120)]);
+  for (const url of [`/organize.html#${g.organizer_token}`, `/contribute.html#${g.invite_token}`, `/reveal.html#${g.recipient_token}`, `/album.html#${g.organizer_token}`]) {
+    const { ctx, page } = await open(DESK, url);
+    await page.waitForTimeout(800);
+    if (url.startsWith("/reveal")) { for (let i = 0; i < 3; i++) { await page.click(".next"); await page.waitForTimeout(1400); } }
+    assert.equal(await page.evaluate(() => window.__pwned), undefined, url + " ran injected code");
+    assert.equal(await page.locator("main script, main img[src='x'], main svg[onload]").count(), 0, url + " parsed injected markup");
+    await ctx.close();
+  }
+  // framed by another site: the page refuses to show itself
+  const { ctx, page } = await open(DESK);
+  await page.route("https://evil.example/**", r => r.fulfill({ contentType: "text/html", body: `<iframe src="${p.origin}/organize.html#${g.organizer_token}" width="800" height="600"></iframe>` }));
+  await page.goto("https://evil.example/");
+  await page.waitForTimeout(1500);
+  const frame = page.frames().find(f => f.url().startsWith(p.origin));
+  const shown = frame ? await frame.evaluate(() => getComputedStyle(document.documentElement).display).catch(() => "gone") : "gone";
+  assert.notEqual(shown, "block", "the organiser page does not render inside a foreign frame");
+  await ctx.close();
+});

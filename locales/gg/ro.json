@@ -195,7 +195,8 @@
     "unknown_pack": "Codul nu este valid.",
     "no_credits": "Acest pachet nu mai are credite.",
     "already_premium": "Acest cadou are deja Dezvăluirea.",
-    "payments_not_configured": "Plățile nu sunt activate aici."
+    "payments_not_configured": "Plățile nu sunt activate aici.",
+    "busy": "Prea multe solicitări în acest moment. Te rugăm să încerci din nou peste câteva minute."
   },
   "mail": {
     "invite_s": "O amintire pentru {name}",

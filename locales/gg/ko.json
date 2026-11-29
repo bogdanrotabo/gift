@@ -193,7 +193,8 @@
     "unknown_pack": "유효하지 않은 코드입니다.",
     "no_credits": "이 패키지에는 남은 크레딧이 없습니다.",
     "already_premium": "이 선물에는 이미 리빌이 적용되어 있습니다.",
-    "payments_not_configured": "여기서는 결제가 켜져 있지 않습니다."
+    "payments_not_configured": "여기서는 결제가 켜져 있지 않습니다.",
+    "busy": "지금 요청이 너무 많습니다. 몇 분 후에 다시 시도해 주세요."
   },
   "mail": {
     "invite_s": "{name} 님을 위한 추억",

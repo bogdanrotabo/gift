@@ -194,7 +194,8 @@
     "unknown_pack": "Bu kod geçerli değil.",
     "no_credits": "Bu pakette kredi kalmadı.",
     "already_premium": "Bu hediyede Sürpriz zaten var.",
-    "payments_not_configured": "Ödemeler burada açık değil."
+    "payments_not_configured": "Ödemeler burada açık değil.",
+    "busy": "Şu anda çok fazla istek var. Lütfen birkaç dakika sonra yeniden deneyin."
   },
   "mail": {
     "invite_s": "{name} için bir anı",

@@ -194,7 +194,8 @@
     "unknown_pack": "Die code is niet geldig.",
     "no_credits": "Dit pakket heeft geen tegoed meer.",
     "already_premium": "Dit cadeau heeft De Onthulling al.",
-    "payments_not_configured": "Betalingen zijn hier niet ingeschakeld."
+    "payments_not_configured": "Betalingen zijn hier niet ingeschakeld.",
+    "busy": "Er zijn nu te veel verzoeken. Probeer het over een paar minuten opnieuw."
   },
   "mail": {
     "invite_s": "Een herinnering voor {name}",

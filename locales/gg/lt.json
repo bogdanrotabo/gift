@@ -196,7 +196,8 @@
     "unknown_pack": "Šis kodas negalioja.",
     "no_credits": "Šiame pakete kreditų nebeliko.",
     "already_premium": "Ši dovana jau turi Atskleidimą.",
-    "payments_not_configured": "Mokėjimai čia neįjungti."
+    "payments_not_configured": "Mokėjimai čia neįjungti.",
+    "busy": "Šiuo metu per daug užklausų. Bandykite dar kartą po kelių minučių."
   },
   "mail": {
     "invite_s": "Prisiminimas, skirtas: {name}",

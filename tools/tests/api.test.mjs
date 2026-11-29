@@ -239,3 +239,60 @@ test("the same reference paid in a second session is recorded but never granted 
   const pack = (await p.db.query("select credits_total from gg_packs p join gg_checkouts c on c.pack_id = p.id where c.id = $1", [ref])).rows[0];
   assert.equal(pack.credits_total, 10, "still ten credits, not twenty");
 });
+
+test("abuse limits: gifts per hour, photos per gift, contributions per hour", async () => {
+  const { CAPS } = await import("../../supabase/functions/gg-api/core.js");
+  // gifts per hour: fill the hour with rows, then the next create is refused
+  await p.db.query(`insert into gg_gifts (recipient_name, question, organizer_hash)
+    select 'cap', 'q', 'cap-' || g from generate_series(1, $1::int) g`, [CAPS.giftsPerHour]);
+  const busy = await call("POST", "/gifts", { body: { recipient_name: "X", question: "q" } });
+  assert.deepEqual([busy.status, busy.json.error], [429, "busy"]);
+  await p.db.query(`update gg_gifts set created_at = now() - interval '2 hours' where organizer_hash like 'cap-%'`);
+  const g = await newGift();
+  assert.ok(g.organizer_token, "allowed again once the hour has passed");
+
+  // photos per gift
+  await p.db.query(`insert into gg_photos (gift_id, mime, bytes) select $1, 'image/jpeg', '\xffd8ff'::bytea from generate_series(1, $2::int)`,
+    [g.gift.id, CAPS.photosPerGift]);
+  const full = await call("POST", "/invite/contributions", { token: g.invite_token, body: { author_name: "J", message: "m", photo: JPEG } });
+  assert.deepEqual([full.status, full.json.error], [409, "gift_full"]);
+  const textOnly = await call("POST", "/invite/contributions", { token: g.invite_token, body: { author_name: "J", message: "m" } });
+  assert.equal(textOnly.status, 201, "a memory without a photo still goes in");
+  const rev = await call("POST", "/organizer/reveal-photo", { token: g.organizer_token, body: { photo: JPEG } });
+  assert.equal(rev.json.error, "gift_full");
+
+  // contributions per hour, across the site
+  await p.db.query(`insert into gg_contributions (gift_id, author_name, message, delete_hash)
+    select $1, 'cap', 'm', 'cap-' || g from generate_series(1, $2::int) g`, [g.gift.id, CAPS.contributionsPerHour]);
+  const g2 = await newGift();
+  const c = await call("POST", "/invite/contributions", { token: g2.invite_token, body: { author_name: "J", message: "m" } });
+  assert.deepEqual([c.status, c.json.error], [429, "busy"]);
+  await p.db.query(`delete from gg_gifts where id = $1`, [g.gift.id]);
+  await p.db.query(`delete from gg_gifts where organizer_hash like 'cap-%'`);
+});
+
+test("photo size is stored and the per-album byte cap counts it", async () => {
+  const g = await newGift();
+  await call("POST", "/invite/contributions", { token: g.invite_token, body: { author_name: "J", message: "m", photo: JPEG } });
+  const r = (await p.db.query(`select size, octet_length(bytes) as len from gg_photos where gift_id = $1`, [g.gift.id])).rows[0];
+  assert.equal(Number(r.size), Number(r.len));
+  assert.ok(Number(r.size) > 100);
+});
+
+test("the return address after payment can only be on this site", async () => {
+  const g = await newGift();
+  for (const evil of ["/\evil.example", "//evil.example", "https://evil.example/x", "/\/evil.example"]) {
+    const r = await call("POST", "/checkout", { token: g.organizer_token, body: { kind: "reveal", return_to: evil } });
+    const s = p.sessions.get(sessionOf(r.json.url));
+    assert.equal(new URL(s.successUrl).origin, p.origin, evil + " → " + s.successUrl);
+    assert.equal(new URL(s.cancelUrl).origin, p.origin);
+  }
+});
+
+test("malformed ids and oversized reorders are refused quietly", async () => {
+  const g = await newGift();
+  assert.equal((await call("GET", "/photo/" + "-".repeat(36), { token: g.recipient_token })).status, 404);
+  assert.equal((await call("DELETE", "/organizer/contributions/" + "f".repeat(36), { token: g.organizer_token })).status, 404);
+  const many = Array.from({ length: 301 }, () => "11111111-2222-3333-4444-555555555555");
+  assert.equal((await call("PATCH", "/organizer", { token: g.organizer_token, body: { order: many } })).status, 200, "ignored, not processed");
+});

@@ -194,7 +194,8 @@
     "unknown_pack": "That code is not valid.",
     "no_credits": "This pack has no credits left.",
     "already_premium": "This gift already has The Reveal.",
-    "payments_not_configured": "Payments are not switched on here."
+    "payments_not_configured": "Payments are not switched on here.",
+    "busy": "Too many people are using gift.ceo right now. Please try again in a few minutes."
   },
   "mail": {
     "invite_s": "A memory for {name}",

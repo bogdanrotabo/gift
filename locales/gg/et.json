@@ -194,7 +194,8 @@
     "unknown_pack": "See kood ei kehti.",
     "no_credits": "Selles paketis pole enam krediiti.",
     "already_premium": "Sellel kingitusel on Avamine juba olemas.",
-    "payments_not_configured": "Maksed ei ole siin sisse lülitatud."
+    "payments_not_configured": "Maksed ei ole siin sisse lülitatud.",
+    "busy": "Praegu on liiga palju päringuid. Palun proovi mõne minuti pärast uuesti."
   },
   "mail": {
     "invite_s": "Mälestus inimesele {name}",

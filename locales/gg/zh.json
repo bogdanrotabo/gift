@@ -193,7 +193,8 @@
     "unknown_pack": "此代码无效。",
     "no_credits": "此套餐已无剩余额度。",
     "already_premium": "这份礼物已拥有揭晓版。",
-    "payments_not_configured": "此处尚未开启付款。"
+    "payments_not_configured": "此处尚未开启付款。",
+    "busy": "当前请求过多，请几分钟后再试。"
   },
   "mail": {
     "invite_s": "给{name}的一段回忆",

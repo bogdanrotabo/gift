@@ -193,7 +193,8 @@
     "unknown_pack": "Kod itu tidak sah.",
     "no_credits": "Pakej ini tiada baki kredit.",
     "already_premium": "Hadiah ini sudah mempunyai Pendedahan.",
-    "payments_not_configured": "Bayaran tidak dihidupkan di sini."
+    "payments_not_configured": "Bayaran tidak dihidupkan di sini.",
+    "busy": "Terlalu banyak permintaan pada masa ini. Sila cuba lagi dalam beberapa minit."
   },
   "mail": {
     "invite_s": "Sebuah kenangan untuk {name}",

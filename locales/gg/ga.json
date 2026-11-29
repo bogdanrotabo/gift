@@ -197,7 +197,8 @@
     "unknown_pack": "Níl an cód sin bailí.",
     "no_credits": "Níl aon chreidmheas fágtha sa phacáiste seo.",
     "already_premium": "Tá An Nochtadh ag an mbronntanas seo cheana.",
-    "payments_not_configured": "Níl íocaíochtaí curtha ar siúl anseo."
+    "payments_not_configured": "Níl íocaíochtaí curtha ar siúl anseo.",
+    "busy": "Tá an iomarca iarratas ann faoi láthair. Bain triail eile as i gceann cúpla nóiméad."
   },
   "mail": {
     "invite_s": "Cuimhne do {name}",

@@ -196,7 +196,8 @@
     "unknown_pack": "Ta koda ni veljavna.",
     "no_credits": "V tem paketu ni več dobroimetja.",
     "already_premium": "To darilo že ima Razkritje.",
-    "payments_not_configured": "Plačila tukaj niso vklopljena."
+    "payments_not_configured": "Plačila tukaj niso vklopljena.",
+    "busy": "Trenutno je preveč zahtev. Poskusite znova čez nekaj minut."
   },
   "mail": {
     "invite_s": "Spomin za: {name}",

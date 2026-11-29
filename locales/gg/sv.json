@@ -194,7 +194,8 @@
     "unknown_pack": "Koden är inte giltig.",
     "no_credits": "Paketet har inga tillgodohavanden kvar.",
     "already_premium": "Den här gåvan har redan Avslöjandet.",
-    "payments_not_configured": "Betalningar är inte aktiverade här."
+    "payments_not_configured": "Betalningar är inte aktiverade här.",
+    "busy": "För många förfrågningar just nu. Försök igen om några minuter."
   },
   "mail": {
     "invite_s": "Ett minne till {name}",

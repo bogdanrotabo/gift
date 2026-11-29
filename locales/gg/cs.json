@@ -196,7 +196,8 @@
     "unknown_pack": "Tento kód není platný.",
     "no_credits": "V tomto balíčku už nezbývají žádné kredity.",
     "already_premium": "Tento dárek už Odhalení má.",
-    "payments_not_configured": "Platby zde nejsou zapnuté."
+    "payments_not_configured": "Platby zde nejsou zapnuté.",
+    "busy": "Právě teď je příliš mnoho požadavků. Zkuste to prosím za pár minut znovu."
   },
   "mail": {
     "invite_s": "Vzpomínka pro: {name}",
