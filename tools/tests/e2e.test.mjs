@@ -288,7 +288,7 @@ test("every language: form, invitation, subtitles, PDF", { timeout: 900_000 }, a
     assert.equal(sub.cue, d.film.c1, code + " subtitle track");
     assert.equal(sub.shown, d.film.c1, code + " subtitle on screen");
     assert.equal(sub.lang, code);
-    assert.equal(sub.muted, true, "never starts with sound");
+    assert.equal(sub.muted, false, "the press that starts the film starts its music");
     assert.equal(strip(await page.textContent("#transcript li q")), d.film.c1, code + " transcript");
     // the localized interface layer of the film
     const ui = await page.evaluate(async () => {
@@ -327,19 +327,21 @@ test("every language: form, invitation, subtitles, PDF", { timeout: 900_000 }, a
 
 });
 
-test("the film: H.264 + AAC, 30 s, plays silent, seeks, keyboard; poster first", async () => {
+test("the film: H.264 + AAC with its score, 30 s, plays, seeks, keyboard; poster first", async () => {
   for (const [file, w, h] of [["for-markus-16x9.mp4", 1280, 720], ["for-markus-9x16.mp4", 720, 1280], ["for-markus-16x9-en.mp4", 1280, 720], ["for-markus-9x16-en.mp4", 720, 1280]]) {
     const raw = (await fs.readFile(path.join(root, "media/film", file))).toString("latin1");
     assert.ok(raw.includes("avc1"), file + " video is H.264");
     assert.ok(raw.includes("mp4a"), file + " audio is AAC");
     assert.ok(raw.indexOf("moov") < raw.indexOf("mdat"), file + " is fast-start");
     const { ctx, page } = await open(DESK);
-    await page.setContent(`<video src="${p.origin}/media/film/${file}" muted playsinline></video>`);
+    await page.goto(p.origin + "/404.html");
+    await page.evaluate(url => { document.body.innerHTML = `<video src="${url}" muted playsinline></video>`; }, `${p.origin}/media/film/${file}`);
     const v = await page.evaluate(async () => {
       const v = document.querySelector("video");
       if (v.readyState < 1) await new Promise((r, j) => { v.onloadedmetadata = r; v.onerror = () => j(new Error("cannot decode")); });
       await v.play();
-      await new Promise(r => setTimeout(r, 1500));
+      // A cold headless start can take a second; wait for real progress.
+      for (let i = 0; i < 40 && v.currentTime < 0.9; i++) await new Promise(r => setTimeout(r, 100));
       const played = v.currentTime;
       v.currentTime = 29.5;
       await new Promise(r => v.addEventListener("seeked", r, { once: true }));
@@ -350,6 +352,18 @@ test("the film: H.264 + AAC, 30 s, plays silent, seeks, keyboard; poster first",
     assert.deepEqual([v.w, v.h], [w, h]);
     assert.ok(v.played > 0.8, file + " actually plays");
     assert.ok(v.ended, file + " plays to the end");
+    // The soundtrack is really there: decode the AAC and measure it.
+    const lv = await page.evaluate(async url => {
+      const buf = await new OfflineAudioContext(2, 48000, 48000).decodeAudioData(await (await fetch(url)).arrayBuffer());
+      const d = buf.getChannelData(0), sr = buf.sampleRate;
+      const rms = (a, b) => { const i0 = Math.floor(a * sr), i1 = Math.floor(b * sr); let s = 0; for (let i = i0; i < i1; i++) s += d[i] * d[i]; return 20 * Math.log10(Math.sqrt(s / (i1 - i0)) + 1e-9); };
+      let peak = 0; for (const x of d) peak = Math.max(peak, Math.abs(x));
+      return { open: rms(1, 6), question: rms(9, 15), quiet: rms(16.6, 17.6), turn: rms(21, 27), peak: 20 * Math.log10(peak), seconds: buf.duration };
+    }, `${p.origin}/media/film/${file}`);
+    assert.ok(Math.abs(lv.seconds - 30) < 0.3, file + " audio lasts 30 s");
+    assert.ok(lv.open > -32 && lv.question > -32 && lv.turn > -28, `${file} music is audible ${JSON.stringify(lv)}`);
+    assert.ok(lv.quiet < lv.turn - 8, `${file} his reaction gets its quiet ${JSON.stringify(lv)}`);
+    assert.ok(lv.peak < -0.5, `${file} no clipping, peak ${lv.peak.toFixed(1)} dBFS`);
     await ctx.close();
   }
   // the player on the page
@@ -363,7 +377,7 @@ test("the film: H.264 + AAC, 30 s, plays silent, seeks, keyboard; poster first",
   await page.keyboard.press("Enter");
   await page.waitForFunction(() => { const v = document.querySelector("#player video"); return v && !v.paused && v.currentTime > 0.3; });
   assert.equal(requested.length > 0 && /16x9\.mp4$/.test(requested[0]), true, "desktop gets the 16:9 file");
-  assert.equal(await page.evaluate(() => document.querySelector("#player video").muted), true);
+  assert.equal(await page.evaluate(() => document.querySelector("#player video").muted), false, "the press that starts the film starts its music");
   assert.equal(await page.evaluate(() => document.activeElement.className), "pp", "focus lands on Play/Pause");
   await page.keyboard.press("Enter");
   assert.equal(await page.evaluate(() => document.querySelector("#player video").paused), true, "Pause from the keyboard");
@@ -375,7 +389,7 @@ test("the film: H.264 + AAC, 30 s, plays silent, seeks, keyboard; poster first",
   await page.keyboard.press("c");
   assert.equal(await page.textContent("#player .caption span"), "", "subtitles can be switched off");
   await page.keyboard.press("m");
-  assert.equal(await page.evaluate(() => document.querySelector("#player video").muted), false, "sound is one key away, never automatic");
+  assert.equal(await page.evaluate(() => document.querySelector("#player video").muted), true, "sound off is one key away");
   await page.screenshot({ path: path.join(proof, "film-player-desktop.png") });
   assert.deepEqual(errors, []);
   await ctx.close();

@@ -170,9 +170,12 @@ export function mountFilm(root) {
     });
     document.addEventListener("gg:lang", () => { track(); labels(); lastUi = null; paint(); });
     track(); labels();
-    // Starts silent: the story is complete without sound, and sound is one
-    // labelled button away. Nothing ever plays audio on its own.
-    video.play().catch(() => labels());
+    // The film only ever starts because the visitor pressed Play, so it starts
+    // with its music. Nothing plays before that press. If the browser still
+    // refuses sound, the film plays silent with subtitles — the story is
+    // complete either way — and sound is one labelled button away.
+    video.muted = false;
+    video.play().then(labels).catch(() => { video.muted = true; labels(); video.play().catch(() => labels()); });
     pp.focus();
   };
   root.querySelector(".start").addEventListener("click", begin);

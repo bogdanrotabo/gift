@@ -1,6 +1,6 @@
 {
  "product": "gift.ceo — group gifts (preview branch, not on sale)",
- "generated": "2026-11-29T07:46:15.175Z",
+ "generated": "2026-11-29T08:11:39.094Z",
  "languages": {
   "count": 38,
   "declared_hreflang": [
@@ -2043,14 +2043,15 @@
  "film": {
   "title": "For Markus",
   "renderer": "tools/build-video.mjs (headless Chrome frames → WebCodecs H.264/AAC → mp4-muxer)",
-  "sound": "synthesised in tools/build-video.mjs from noise and sine waves; no samples, no licensed material; never starts on its own",
+  "sound": "original score written for this film (tools/film/score.js): piano and strings in D major, 80 bpm, phrased on the scenes, with the workshop room tone, paper and still water underneath; synthesised, no samples, no licensed material; plays only after the visitor presses Play, one button to mute",
+  "score_preview": "media/film/for-markus-score.wav",
   "scenes_source": "tools/film/render.html",
   "interface_layer": "assets/film.js (same strings and markup as the product pages)",
   "files": [
    {
     "file": "media/film/for-markus-16x9-en.mp4",
-    "bytes": 8880247,
-    "sha256": "976f9835e88e867b321667a698ca124f1e97b47c9f3c53d54786225d05d25103",
+    "bytes": 8894497,
+    "sha256": "8d26300d301b4cb2baffdb1cda5c3ae5f64dc68f9b80781fe2944aab214fe9b5",
     "codec": "H.264 High (avc1.640028) + AAC-LC 48 kHz stereo, MP4 fast-start",
     "fps": 30,
     "seconds": 30,
@@ -2068,8 +2069,8 @@
    },
    {
     "file": "media/film/for-markus-16x9.mp4",
-    "bytes": 8674235,
-    "sha256": "449161df973fcc831892790619386b47625e3c8dc5d5462c335c2db7081dfe77",
+    "bytes": 8674007,
+    "sha256": "806b5495ebb92cda61c2044b5dc37f9241115004b314e249a94fff2fa971ffbc",
     "codec": "H.264 High (avc1.640028) + AAC-LC 48 kHz stereo, MP4 fast-start",
     "fps": 30,
     "seconds": 30,
@@ -2081,8 +2082,8 @@
    },
    {
     "file": "media/film/for-markus-9x16-en.mp4",
-    "bytes": 8663149,
-    "sha256": "2b9862e6ad3346d20e7cf258b23b29e86630e1c7eb540721c8f8aac9e0bb849c",
+    "bytes": 8670289,
+    "sha256": "823047d6a1862a99144dd1118a80f207fd7c7af9c78a798814ad730ac0ff22d9",
     "codec": "H.264 High (avc1.640028) + AAC-LC 48 kHz stereo, MP4 fast-start",
     "fps": 30,
     "seconds": 30,
@@ -2094,14 +2095,14 @@
    },
    {
     "file": "media/film/for-markus-9x16-poster.jpg",
-    "bytes": 117787,
-    "sha256": "12738d0a9ada6282022c7eb0985741b7688b5af55c0c11fea0d302dd1d2739f6",
+    "bytes": 117823,
+    "sha256": "1638dc75241ad8ffb87cc8335ef106cdc3d7494831cdb15cca4802c8c59fc590",
     "role": "poster"
    },
    {
     "file": "media/film/for-markus-9x16.mp4",
-    "bytes": 8666833,
-    "sha256": "87591582909c48fb5ba9e0a9a1835e7d858f5d0701a153518935dbec01b5e1b8",
+    "bytes": 8721352,
+    "sha256": "66be69986378c6bcea6976537134ffd13fb518217255cdb9300c2a88773eda80",
     "codec": "H.264 High (avc1.640028) + AAC-LC 48 kHz stereo, MP4 fast-start",
     "fps": 30,
     "seconds": 30,
@@ -2155,6 +2156,7 @@
   "transcript": "HTML, localized, under the player on index.html (film.s1–s6 + film.c1–c6)"
  },
  "proof": [
+  "media/proof/film-player-desktop.png",
   "media/proof/flow-de-1-create-desktop.png",
   "media/proof/flow-de-2-contribute-mobile.png",
   "media/proof/flow-de-3-checkout-simulated.png",

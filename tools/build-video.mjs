@@ -4,9 +4,9 @@
 // value; headless Chrome screenshots it 30 times per second of film.
 // Encoding: Chrome's own WebCodecs H.264 and AAC encoders, muxed with
 // mp4-muxer (fast-start, so the film can begin before it has downloaded).
-// Sound: synthesised here from noise and sine waves — paper, a workshop room
-// tone that falls away at 15 s, still water and three soft notes. Nothing
-// sampled, nothing licensed, nothing borrowed.
+// Sound: tools/film/score.js — an original piano-and-strings score written
+// note by note for the scenes, with the workshop room tone, paper and still
+// water underneath. Synthesised, nothing sampled, nothing licensed.
 //
 //   node build-video.mjs            all four files
 //   node build-video.mjs wide       only the 16:9 pair
@@ -36,6 +36,7 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
 
 const encoderPage = `<!doctype html><meta charset="utf-8"><script type="module">
 import { Muxer, ArrayBufferTarget } from "/__mux.mjs";
+import { sound } from "/__score.js";
 let muxer, target, venc, n = 0;
 window.start = async (w, h, fps) => {
   target = new ArrayBufferTarget();
@@ -51,70 +52,6 @@ window.frame = async (b64, fps) => {
   vf.close(); bmp.close(); n++;
   if (venc.encodeQueueSize > 8) await new Promise(r => venc.addEventListener("dequeue", r, { once: true }));
 };
-// ---- the soundtrack, synthesised
-async function sound(seconds) {
-  const sr = 48000, ctx = new OfflineAudioContext(2, sr * seconds, sr);
-  const noise = (color) => {
-    const b = ctx.createBuffer(2, sr * seconds, sr);
-    for (let ch = 0; ch < 2; ch++) {
-      const d = b.getChannelData(ch); let last = 0;
-      for (let i = 0; i < d.length; i++) {
-        const w = Math.random() * 2 - 1;
-        if (color === "brown") { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w;
-      }
-    }
-    const s = ctx.createBufferSource(); s.buffer = b; return s;
-  };
-  const master = ctx.createGain(); master.connect(ctx.destination);
-  master.gain.setValueAtTime(0, 0); master.gain.linearRampToValueAtTime(1, 0.4);
-  master.gain.setValueAtTime(1, seconds - 1.2); master.gain.linearRampToValueAtTime(0, seconds);
-
-  // workshop room tone, falling away at 15 s so his reaction has silence
-  const room = noise("brown"), rf = ctx.createBiquadFilter(), rg = ctx.createGain();
-  rf.type = "lowpass"; rf.frequency.value = 420;
-  rg.gain.setValueAtTime(0.5, 0); rg.gain.setValueAtTime(0.5, 15); rg.gain.linearRampToValueAtTime(0.03, 17.2); rg.gain.setValueAtTime(0.03, 21); rg.gain.linearRampToValueAtTime(0, 22);
-  room.connect(rf).connect(rg).connect(master); room.start();
-  const hum = ctx.createOscillator(), hg = ctx.createGain(); hum.frequency.value = 100;
-  hg.gain.setValueAtTime(0.012, 0); hg.gain.setValueAtTime(0.012, 15); hg.gain.linearRampToValueAtTime(0, 17);
-  hum.connect(hg).connect(master); hum.start();
-  // small metal sounds from across the room
-  for (const [at, hz, pan] of [[5.3, 2890, -0.5], [7.7, 3410, 0.4], [10.6, 2540, 0.6], [13.4, 3120, -0.3]]) {
-    const o = ctx.createOscillator(), g = ctx.createGain(), pn = ctx.createStereoPanner();
-    o.frequency.value = hz; pn.pan.value = pan;
-    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(0.02, at + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.5);
-    o.connect(g).connect(pn).connect(master); o.start(at); o.stop(at + 0.6);
-  }
-  // paper: the album opening, and the last page turning
-  const paper = (from, to, level) => {
-    const s = noise("white"), hp = ctx.createBiquadFilter(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
-    hp.type = "highpass"; hp.frequency.value = 1800; bp.type = "bandpass"; bp.frequency.value = 4200; bp.Q.value = 0.6;
-    g.gain.setValueAtTime(0, 0);
-    const steps = Math.round((to - from) * 40);
-    for (let i = 0; i <= steps; i++) {
-      const u = i / steps, env = Math.sin(Math.PI * u) ** 1.5;
-      g.gain.linearRampToValueAtTime(level * env * (0.35 + Math.random() * 0.65), from + u * (to - from));
-    }
-    g.gain.linearRampToValueAtTime(0, to + 0.05);
-    s.connect(hp).connect(bp).connect(g).connect(master); s.start();
-  };
-  paper(0.25, 1.7, 0.16); paper(22.35, 23.75, 0.2);
-  // still water
-  const lake = noise("brown"), lf = ctx.createBiquadFilter(), lg = ctx.createGain(), lfo = ctx.createOscillator(), lfg = ctx.createGain();
-  lf.type = "bandpass"; lf.frequency.value = 700; lf.Q.value = 0.4;
-  lg.gain.setValueAtTime(0, 0); lg.gain.setValueAtTime(0, 22.6); lg.gain.linearRampToValueAtTime(0.3, 24.2);
-  lfo.frequency.value = 0.23; lfg.gain.value = 0.12; lfo.connect(lfg).connect(lg.gain); lfo.start();
-  lake.connect(lf).connect(lg).connect(master); lake.start();
-  // three soft notes: A, C sharp, E
-  for (const [hz, at, pan] of [[220, 22.9, -0.2], [277.18, 23.6, 0.2], [329.63, 24.4, 0]]) {
-    const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), pn = ctx.createStereoPanner();
-    o.type = "sine"; o.frequency.value = hz; o2.type = "sine"; o2.frequency.value = hz * 2.003; pn.pan.value = pan;
-    const g2 = ctx.createGain(); g2.gain.value = 0.18;
-    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(0.05, at + 1.4); g.gain.setValueAtTime(0.05, seconds - 2.2); g.gain.linearRampToValueAtTime(0, seconds - 0.2);
-    o.connect(g); o2.connect(g2).connect(g); g.connect(pn).connect(master);
-    o.start(at); o2.start(at);
-  }
-  return ctx.startRendering();
-}
 window.finish = async (seconds) => {
   await venc.flush();
   const buf = await sound(seconds);
@@ -141,6 +78,7 @@ for (const job of JOBS) {
   const ctx = await browser.newContext({ viewport: { width: job.w, height: job.h }, deviceScaleFactor: 1, locale: "en-US" });
   await ctx.route(p.origin + "/__film.html*", async r => r.fulfill({ contentType: "text/html; charset=utf-8", body: await fs.readFile(path.join(here, "film/render.html")) }));
   await ctx.route(p.origin + "/__enc.html", r => r.fulfill({ contentType: "text/html; charset=utf-8", body: encoderPage }));
+  await ctx.route(p.origin + "/__score.js", async r => r.fulfill({ contentType: "text/javascript", body: await fs.readFile(path.join(here, "film/score.js")) }));
   await ctx.route(p.origin + "/__mux.mjs", async r => r.fulfill({ contentType: "text/javascript", body: await fs.readFile(path.join(here, "node_modules/mp4-muxer/build/mp4-muxer.mjs")) }));
   const film = await ctx.newPage(), enc = await ctx.newPage();
   film.on("pageerror", e => console.error("film:", e.message));

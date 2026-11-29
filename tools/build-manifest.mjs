@@ -54,7 +54,8 @@ const out = {
   fonts: await J("media/manifest.fonts.json"),
   film: {
     title: "For Markus", renderer: "tools/build-video.mjs (headless Chrome frames → WebCodecs H.264/AAC → mp4-muxer)",
-    sound: "synthesised in tools/build-video.mjs from noise and sine waves; no samples, no licensed material; never starts on its own",
+    sound: "original score written for this film (tools/film/score.js): piano and strings in D major, 80 bpm, phrased on the scenes, with the workshop room tone, paper and still water underneath; synthesised, no samples, no licensed material; plays only after the visitor presses Play, one button to mute",
+    score_preview: "media/film/for-markus-score.wav",
     scenes_source: "tools/film/render.html", interface_layer: "assets/film.js (same strings and markup as the product pages)",
     files: film, subtitles: languages.map(l => l.subtitles), transcript: "HTML, localized, under the player on index.html (film.s1–s6 + film.c1–c6)"
   },
