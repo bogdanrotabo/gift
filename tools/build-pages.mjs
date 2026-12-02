@@ -31,6 +31,10 @@ for (const file of [...Object.keys(PUBLIC), ...PRIVATE]) {
     `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`,
     `<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">`,
     `<link rel="apple-touch-icon" href="/icon-192.png">`,
+    // Installable on a phone; /pwa.js refreshes the installed copy daily.
+    `<link rel="manifest" href="/manifest.webmanifest">`,
+    `<meta name="theme-color" content="#faf9f7">`,
+    `<script src="/pwa.js" defer></script>`,
     `<meta property="og:site_name" content="gift.ceo">`,
     `<meta property="og:type" content="website">`,
     `<meta property="og:title" content="gift.ceo — One gift. A story from everyone.">`,
