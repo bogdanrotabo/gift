@@ -146,6 +146,72 @@ Deno.serve(async (req) => {
   const { count: giftCount } = await admin
     .from("gifts").select("id", { count: "exact", head: true });
 
+  // ---------------------------------------------------------------- accounts
+  // Everyone in auth.users, with what each one has. Signing in creates an
+  // account (and the owner gets a "new sign-up" email), but leaves no row in
+  // companies, ceos or gifts until the person does something; the Accounts
+  // tab is where those people show up (owner's report on rotabo, 2026-12-06).
+  // Read in pages so db.max_rows cannot silently cut a table short.
+  async function all(table: string, cols: string, order: string) {
+    const out: Array<Record<string, any>> = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await admin.from(table).select(cols)
+        .order(order, { ascending: true }).range(from, from + 999);
+      if (error) throw new Error(`${table}: ${error.message}`);
+      out.push(...((data ?? []) as Array<Record<string, any>>));
+      if (!data || data.length < 1000) break;
+    }
+    return out;
+  }
+  let profiles: Array<Record<string, any>>, allCeos: Array<Record<string, any>>,
+      allGifts: Array<Record<string, any>>;
+  try {
+    [profiles, allCeos, allGifts] = await Promise.all([
+      all("profiles", "user_id,hd,full_name", "user_id"),
+      all("ceos", "id,user_id,company_id,is_current", "id"),
+      all("gifts", "id,ceo_id", "id"),
+    ]);
+  } catch (e) {
+    return json({ error: (e as Error).message }, 500);
+  }
+  const profileOf = new Map(profiles.map(p => [p.user_id, p]));
+  const companyByDomain = new Map((companies ?? [])
+    .filter(c => c.domain).map(c => [String(c.domain).toLowerCase(), c]));
+  const companyById = new Map((companies ?? []).map(c => [c.id, c]));
+  const giftsByCeo = new Map<string, number>();
+  for (const g of allGifts) {
+    if (g.ceo_id) giftsByCeo.set(g.ceo_id, (giftsByCeo.get(g.ceo_id) ?? 0) + 1);
+  }
+
+  const accountRows = accounts.map(u => {
+    const meta = u.user_metadata ?? {};
+    const prof = profileOf.get(u.id);
+    const domain = String(prof?.hd ?? meta.hd ?? meta.custom_claims?.hd ?? "").toLowerCase() || null;
+    const company = domain ? companyByDomain.get(domain) : undefined;
+    const mine = allCeos.filter(c => c.user_id === u.id);
+    const current = mine.find(c => c.is_current);
+    const providers = (u.app_metadata?.providers ??
+      [u.app_metadata?.provider].filter(Boolean)) as string[];
+    return {
+      id: u.id,
+      email: u.email ?? null,
+      name: meta.full_name ?? meta.name ?? prof?.full_name ?? null,
+      providers,
+      domain,
+      created_at: u.created_at ?? null,
+      last_sign_in_at: u.last_sign_in_at ?? null,
+      // The seat belongs to the domain, not the person: a colleague's seat
+      // shows here too, which is what this person can act on.
+      company: company ? { name: company.name, seat_status: company.seat_status } : null,
+      ceo_of: current ? (companyById.get(current.company_id)?.name ?? "—") : null,
+      gifts: mine.reduce((n, c) => n + (giftsByCeo.get(c.id) ?? 0), 0),
+      ceo_ever: mine.length > 0,
+    };
+  }).sort((a, b) => String(b.created_at ?? "").localeCompare(String(a.created_at ?? "")));
+
+  const weekAgo = Date.now() - 7 * 864e5;
+  const nothingYet = (a: typeof accountRows[number]) => !a.company && !a.ceo_ever && !a.gifts;
+
   // ----------------------------------------------------------------- traffic
   const since = new Date(Date.now() - VIEW_WINDOW_DAYS * 864e5).toISOString();
   const { data: views } = await admin
@@ -175,6 +241,17 @@ Deno.serve(async (req) => {
   return json({
     as_of: new Date().toISOString(),
     people,
+    // Group gifts (gg_*) are made without an account, so they cannot be
+    // counted per person and are not part of "what they have".
+    accounts: accountRows,
+    accounts_stats: {
+      total: accountRows.length,
+      nothing_yet: accountRows.filter(nothingYet).length,
+      with_seat: accountRows.filter(a => a.company).length,
+      ceos: accountRows.filter(a => a.ceo_of).length,
+      last_7_days: accountRows.filter(a =>
+        a.created_at && Date.parse(a.created_at) > weekAgo).length,
+    },
     seats: {
       companies: companies ?? [],
       ceos: ceos ?? [],
