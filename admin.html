@@ -48,6 +48,13 @@
      row, one labelled line per column: as tables they showed one or two of
      their five to seven columns and hid the rest sideways. The two-column
      rankings stay tables; they fit. */
+  /* Tablet in portrait: seats lost 78px (the Stripe session) and accounts 37px.
+     The long-text columns are cut to a narrower width; the whole value stays
+     on hover. */
+  @media (min-width:641px) and (max-width:900px) {
+    td.clip { max-width:150px }
+    .stack td.muted.clip[style] { max-width:110px !important }
+  }
   @media (max-width:640px) {
     .tabs button { padding:9px 9px; font-size:.84rem }
     .scroll.stack { overflow:visible }
