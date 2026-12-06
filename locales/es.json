@@ -83,8 +83,8 @@
     "terms_accept": "He leído y acepto los Términos.",
     "submit": "Continuar al pago — 10 000 CHF",
     "takeover_title": "Esta empresa ya tiene una plaza",
-    "takeover_body": "Alguien de tu empresa ya compró la plaza. Puedes tomarla como director ejecutivo actual. Los regalos ya publicados conservan el nombre de quien los hizo.",
-    "takeover_cta": "Tomar esta plaza"
+    "takeover_body": "Alguien de tu empresa ya compró la plaza. Puedes tomarla como director ejecutivo actual. Los regalos ya publicados conservan el nombre de quien los hizo. Asumirlo cuesta el precio de la plaza; pasas a ser el CEO actual en cuanto llega el pago.",
+    "takeover_cta": "Tomar esta plaza — 10 000 CHF"
   },
   "thanks": {
     "title": "Tu plaza se está activando…",

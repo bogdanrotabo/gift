@@ -83,8 +83,8 @@
     "terms_accept": "Olen lukenut Ehdot ja hyväksyn ne.",
     "submit": "Jatka maksuun — 10 000 CHF",
     "takeover_title": "Tällä yrityksellä on jo paikka",
-    "takeover_body": "Joku yrityksestäsi on jo ostanut paikan. Voit ottaa sen istuvana toimitusjohtajana. Jo julkaistut lahjat säilyttävät antajansa nimen.",
-    "takeover_cta": "Ota tämä paikka"
+    "takeover_body": "Joku yrityksestäsi on jo ostanut paikan. Voit ottaa sen istuvana toimitusjohtajana. Jo julkaistut lahjat säilyttävät antajansa nimen. Siirto maksaa paikan hinnan; sinusta tulee nykyinen toimitusjohtaja, kun maksu on saapunut.",
+    "takeover_cta": "Ota tämä paikka — 10 000 CHF"
   },
   "thanks": {
     "title": "Paikkaasi aktivoidaan…",

@@ -83,8 +83,8 @@
     "terms_accept": "Olen Tingimused läbi lugenud ja nõustun nendega.",
     "submit": "Edasi maksmisele — 10 000 CHF",
     "takeover_title": "Sellel ettevõttel on juba koht",
-    "takeover_body": "Keegi sinu ettevõttest on koha juba ostnud. Sa võid selle praeguse tegevjuhina üle võtta. Juba avaldatud kingid säilitavad selle nime, kes need tegi.",
-    "takeover_cta": "Võta see koht üle"
+    "takeover_body": "Keegi sinu ettevõttest on koha juba ostnud. Sa võid selle praeguse tegevjuhina üle võtta. Juba avaldatud kingid säilitavad selle nime, kes need tegi. Ülevõtmine maksab sama palju kui koht; saate praeguseks juhiks, kui makse on laekunud.",
+    "takeover_cta": "Võta see koht üle — 10 000 CHF"
   },
   "thanks": {
     "title": "Sinu kohta aktiveeritakse…",

@@ -83,8 +83,8 @@
     "terms_accept": "Li e aceito os Termos.",
     "submit": "Continuar para o pagamento — 10 000 CHF",
     "takeover_title": "Esta empresa já tem um lugar",
-    "takeover_body": "Alguém da sua empresa já comprou o lugar. Pode assumi-lo como presidente executivo atual. As ofertas já publicadas mantêm o nome de quem as fez.",
-    "takeover_cta": "Assumir este lugar"
+    "takeover_body": "Alguém da sua empresa já comprou o lugar. Pode assumi-lo como presidente executivo atual. As ofertas já publicadas mantêm o nome de quem as fez. Assumir custa o preço do lugar; passa a ser o CEO atual assim que o pagamento chegar.",
+    "takeover_cta": "Assumir este lugar — 10 000 CHF"
   },
   "thanks": {
     "title": "O seu lugar está a ser ativado…",

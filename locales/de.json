@@ -83,8 +83,8 @@
     "terms_accept": "Ich habe die Nutzungsbedingungen gelesen und akzeptiere sie.",
     "submit": "Weiter zur Zahlung — 10 000 CHF",
     "takeover_title": "Dieses Unternehmen hat bereits einen Platz",
-    "takeover_body": "Jemand aus Ihrem Unternehmen hat den Platz bereits gekauft. Sie können ihn als amtierender CEO übernehmen. Bereits veröffentlichte Geschenke behalten den Namen derjenigen, die sie gemacht haben.",
-    "takeover_cta": "Diesen Platz übernehmen"
+    "takeover_body": "Jemand aus Ihrem Unternehmen hat den Platz bereits gekauft. Sie können ihn als amtierender CEO übernehmen. Bereits veröffentlichte Geschenke behalten den Namen derjenigen, die sie gemacht haben. Die Übernahme kostet den Preis des Platzes; Sie werden aktueller CEO, sobald die Zahlung eingegangen ist.",
+    "takeover_cta": "Diesen Platz übernehmen — 10 000 CHF"
   },
   "thanks": {
     "title": "Ihr Platz wird aktiviert …",

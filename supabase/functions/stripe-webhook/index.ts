@@ -174,6 +174,27 @@ Deno.serve(async (req) => {
       }
 
       if (companyId && paidForSeat && isUuid) {
+        // A paid takeover carries the id of a ceo_takeovers intent instead of
+        // a company id. apply_ceo_takeover() answers 'none' for anything that
+        // is not an intent, and the seat is then activated as before.
+        const tk = await fetch(`${SUPABASE_URL}/rest/v1/rpc/apply_ceo_takeover`, {
+          method: "POST",
+          headers: {
+            "apikey": SERVICE_KEY,
+            "Authorization": `Bearer ${SERVICE_KEY}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ p_id: companyId, p_session: s.id ?? null }),
+        });
+        if (!tk.ok) throw new Error(`takeover db ${tk.status}: ${await tk.text()}`);
+        const outcome = await tk.json();
+        if (outcome !== "none") {
+          console.log(`stripe-webhook: takeover ${companyId} -> ${outcome}`);
+          return new Response(JSON.stringify({ received: true, takeover: outcome }), {
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+
         // seat_number and activated_at are set by the trigger on the way in,
         // so the number reflects the order money actually landed.
         await patchCompany(companyId, {

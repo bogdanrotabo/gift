@@ -83,8 +83,8 @@
     "terms_accept": "Jag har läst och godkänner Villkoren.",
     "submit": "Fortsätt till betalning — 10 000 CHF",
     "takeover_title": "Det här företaget har redan en plats",
-    "takeover_body": "Någon på ditt företag har redan köpt platsen. Du kan ta över den som sittande vd. Gåvor som redan publicerats behåller namnet på den som gav dem.",
-    "takeover_cta": "Ta över den här platsen"
+    "takeover_body": "Någon på ditt företag har redan köpt platsen. Du kan ta över den som sittande vd. Gåvor som redan publicerats behåller namnet på den som gav dem. Att ta över kostar lika mycket som platsen; du blir nuvarande vd när betalningen har kommit in.",
+    "takeover_cta": "Ta över den här platsen — 10 000 CHF"
   },
   "thanks": {
     "title": "Din plats aktiveras…",
