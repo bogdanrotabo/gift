@@ -82,9 +82,22 @@ Deno.serve(async (req) => {
   // Google only (owner's call, 2026-12-06: "only me, with my Gmail login").
   // The register's other sign-in is a magic link; the administrator's address
   // signed in that way is refused, so the way in is his Google account alone.
+  //
+  // Which providers the *account* has linked says nothing about how *this
+  // session* was opened: the administrator's account has a Google identity,
+  // so a magic link to the same address passed the old test. The session's
+  // own record is the amr claim of the access token (already verified above
+  // by getUser and by verify_jwt): an OAuth sign-in carries method "oauth".
   const providers = (user.app_metadata?.providers ?? []) as string[];
-  const viaGoogle = providers.includes("google") ||
+  const hasGoogle = providers.includes("google") ||
     (user.identities ?? []).some((i) => i.provider === "google");
+  let amr: Array<{ method?: string }> = [];
+  try {
+    const part = auth.slice(7).split(".")[1] ?? "";
+    const b64 = part.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(part.length / 4) * 4, "=");
+    amr = JSON.parse(atob(b64)).amr ?? [];
+  } catch { amr = []; }
+  const viaGoogle = hasGoogle && Array.isArray(amr) && amr.some((a) => a?.method === "oauth");
   if (!viaGoogle) {
     console.error("admin-overview: refused, not a Google sign-in");
     return json({ error: "Sign in with Google to open the admin." }, 403);
