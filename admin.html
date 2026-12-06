@@ -9,19 +9,41 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v=22">
 <style>
-  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); margin-bottom:26px }
-  .stat { padding:16px 18px }
-  .stat b { display:block; font:700 1.9rem/1 var(--sans); letter-spacing:-.03em }
-  .stat span { display:block; margin-top:6px; color:var(--dim); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em }
+  /* A desk, not a report: three tabs instead of one long column, figures in
+     one compact row, the thirty days as a small chart rather than thirty
+     table rows, and every table one line per row. */
+  .adm-head { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:14px }
+  .adm-head h1 { margin:0; font:700 1.35rem/1.2 var(--sans); letter-spacing:-.01em }
+  .adm-head p { margin:2px 0 0; color:var(--dim); font-size:.82rem }
+  .tabs { display:flex; gap:2px; border-bottom:1px solid var(--line); margin-bottom:18px; overflow-x:auto; scrollbar-width:none }
+  .tabs button { background:none; border:0; border-bottom:2px solid transparent; margin-bottom:-1px; padding:9px 12px;
+                 font:600 .88rem/1 var(--sans); color:var(--dim); cursor:pointer; white-space:nowrap }
+  .tabs button:hover { color:var(--ink) }
+  .tabs button[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--accent) }
+  .grid { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); margin-bottom:16px }
+  .stat { padding:12px 14px }
+  .stat b { display:block; font:700 1.35rem/1.1 var(--sans); letter-spacing:-.02em; font-variant-numeric:tabular-nums }
+  .stat span { display:block; margin-top:4px; color:var(--dim); font-size:.7rem; text-transform:uppercase; letter-spacing:.06em }
+  .card.tight { padding:14px 16px }
   .scroll { overflow-x:auto }
-  table { border-collapse:collapse; width:100%; font-size:.88rem }
-  th { text-align:left; font-weight:600; color:var(--dim); font-size:.74rem;
-       text-transform:uppercase; letter-spacing:.06em; padding:0 14px 8px 0; white-space:nowrap }
-  td { padding:8px 14px 8px 0; border-top:1px solid var(--line); vertical-align:top }
-  td.num { font-variant-numeric:tabular-nums }
+  table { border-collapse:collapse; width:100%; font-size:.84rem }
+  th { text-align:left; font-weight:600; color:var(--dim); font-size:.68rem;
+       text-transform:uppercase; letter-spacing:.06em; padding:0 12px 8px 0; white-space:nowrap }
+  td { padding:7px 12px 7px 0; border-top:1px solid var(--line-soft); vertical-align:middle; white-space:nowrap }
+  td.num { font-variant-numeric:tabular-nums; text-align:right }
+  th.num { text-align:right }
+  td.clip { max-width:240px; overflow:hidden; text-overflow:ellipsis }
+  .cols td.clip { max-width:150px; width:100% }
   .muted { color:var(--dim) }
-  .bar { height:6px; background:currentColor; border-radius:3px; min-width:2px; opacity:.75 }
-  h2 { font:700 1.05rem/1.2 var(--sans); margin:0 0 12px; letter-spacing:-.01em }
+  h2 { font:600 .72rem/1.2 var(--sans); margin:0 0 10px; letter-spacing:.06em; text-transform:uppercase; color:var(--dim) }
+  .cols { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)) }
+  .chart { display:flex; align-items:flex-end; gap:3px; height:120px; padding-top:6px }
+  .chart i { flex:1 1 0; min-width:3px; background:var(--accent); opacity:.75; border-radius:2px 2px 0 0 }
+  .chart i:hover { opacity:1 }
+  .chart-axis { display:flex; justify-content:space-between; color:var(--dim); font-size:.72rem; margin-top:6px }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:.72rem; font-weight:600; background:var(--line-soft); color:var(--dim) }
+  .pill.ok { background:color-mix(in srgb, var(--ok) 14%, transparent); color:var(--ok) }
+  .foot-note { margin-top:18px; font-size:.78rem; color:var(--dim); max-width:760px; line-height:1.5 }
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#faf9f7">
@@ -31,7 +53,7 @@
 
 <header class="masthead" data-chrome></header>
 
-<main class="wrap" style="padding-top:48px;padding-bottom:56px;max-width:920px">
+<main class="wrap" style="padding-top:28px;padding-bottom:56px;max-width:1120px">
 
   <div class="error" id="err"></div>
 
@@ -100,10 +122,9 @@ const when = v => {
   const d = new Date(v);
   if (isNaN(d)) return "\u2014";
   try {
-    return d.toLocaleString(undefined, {
-      year: "numeric", month: "short", day: "numeric",
-      hour: "2-digit", minute: "2-digit"
-    });
+    const o = { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" };
+    if (d.getFullYear() !== new Date().getFullYear()) o.year = "numeric";
+    return d.toLocaleString(undefined, o);
   } catch {
     return d.toISOString().slice(0, 16).replace("T", " ");
   }
@@ -112,80 +133,100 @@ const when = v => {
 function table(head, rows, empty) {
   if (!rows.length) return `<p class="muted">${esc(empty)}</p>`;
   return `<div class="scroll"><table>
-    <thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+    <thead><tr>${head.map(h => `<th${h === "Views" || h === "Seat" ? ' class="num"' : ""}>${esc(h)}</th>`).join("")}</tr></thead>
     <tbody>${rows.join("")}</tbody></table></div>`;
 }
 
+// Which tab is open survives a reload (and the auth-change redraw), so an
+// approval round does not keep throwing the operator back to the overview.
+let tab = "overview";
+try { tab = sessionStorage.getItem("gift-admin-tab") || tab; } catch {}
+let last = null;
+
+const pill = v => {
+  const k = String(v || "").toLowerCase();
+  return `<span class="pill${k === "active" || k === "paid" ? " ok" : ""}">${esc(v || "\u2014")}</span>`;
+};
+const clip = v => `<td class="clip" title="${esc(v || "")}">${esc(v || "\u2014")}</td>`;
+
 function render(d) {
+  last = d;
   const t = d.traffic, s = d.seats;
   const peak = Math.max(1, ...t.by_day.map(x => x.n));
 
-  const rank = (list, label) => table([label, "Views"], list.map(x =>
-    `<tr><td>${esc(x.name)}</td><td class="num">${n(x.n)}</td></tr>`), "Nothing yet.");
+  const rank = (list, label) => table([label, "Views"], list.slice(0, 10).map(x =>
+    `<tr>${clip(x.name)}<td class="num">${n(x.n)}</td></tr>`), "Nothing yet.");
 
-  body.innerHTML = `
-    <div class="grid">
-      <div class="card stat"><b>${n(s.active)}</b><span>Active seats</span></div>
-      <div class="card stat"><b>${n(s.paid)}</b><span>Paid</span></div>
-      <div class="card stat"><b>${n(s.gifts)}</b><span>Gifts</span></div>
-      <div class="card stat"><b>${n(d.people.length)}</b><span>Accounts</span></div>
-      <div class="card stat"><b>${n(t.today)}</b><span>Views today</span></div>
-      <div class="card stat"><b>${n(t.last_30)}</b><span>Views, 30d</span></div>
-    </div>
-
-    <div class="card" style="margin-bottom:22px">
-      <h2>Seats and payments</h2>
+  const panels = {
+    overview: () => `
+      <div class="grid">
+        <div class="card stat"><b>${n(s.active)}</b><span>Active seats</span></div>
+        <div class="card stat"><b>${n(s.paid)}</b><span>Paid</span></div>
+        <div class="card stat"><b>${n(s.gifts)}</b><span>Gifts</span></div>
+        <div class="card stat"><b>${n(d.people.length)}</b><span>Accounts</span></div>
+        <div class="card stat"><b>${n(t.today)}</b><span>Views today</span></div>
+        <div class="card stat"><b>${n(t.last_30)}</b><span>Views, 30d</span></div>
+      </div>
+      <div class="card tight" style="margin-bottom:12px">
+        <h2>Views per day, last ${t.window_days} days</h2>
+        ${t.capped ? `<p class="muted" style="font-size:.8rem;margin:0 0 6px">Most recent rows only — the window is full.</p>` : ""}
+        ${t.by_day.length ? `<div class="chart">${t.by_day.map(x =>
+            `<i style="height:${Math.max(2, x.n / peak * 100).toFixed(1)}%" title="${esc(x.d)}: ${n(x.n)}"></i>`).join("")}</div>
+          <div class="chart-axis"><span>${esc(t.by_day[0].d)}</span><span>peak ${n(peak)}</span><span>${esc(t.by_day[t.by_day.length - 1].d)}</span></div>`
+          : `<p class="muted">No visits recorded yet. The counter starts from the day it ships.</p>`}
+      </div>
+      <div class="cols">
+        <div class="card tight"><h2>Pages</h2>${rank(t.paths, "Path")}</div>
+        <div class="card tight"><h2>Where from</h2>${rank(t.zones || [], "Time zone")}</div>
+        <div class="card tight"><h2>Browser region</h2>${rank(t.countries, "Region")}</div>
+        <div class="card tight"><h2>Referrers</h2>${rank(t.referrers, "Site")}</div>
+      </div>
+      <p class="foot-note">
+        Read at ${esc(when(d.as_of))}. Visits are counted without cookies or any
+        visitor identifier, so these are views, never unique people. "Where from"
+        is the browser's own time zone; no IP address is read or stored. "Browser
+        region" comes from language settings and is often not where somebody is.
+      </p>`,
+    seats: () => `<div class="card tight">
       ${table(["Company", "Domain", "Country", "Seat", "Status", "Paid", "Stripe session"],
         s.companies.map(c => `<tr>
-          <td>${esc(c.name || "—")}</td>
-          <td class="muted">${esc(c.domain || "—")}</td>
-          <td>${esc(c.country || "—")}</td>
-          <td class="num">${c.seat_number ?? "—"}</td>
-          <td>${esc(c.seat_status || "—")}</td>
+          ${clip(c.name)}
+          <td class="muted">${esc(c.domain || "\u2014")}</td>
+          <td>${esc(c.country || "\u2014")}</td>
+          <td class="num">${c.seat_number ?? "\u2014"}</td>
+          <td>${pill(c.seat_status)}</td>
           <td class="muted">${esc(when(c.paid_at))}</td>
-          <td class="muted" style="font-size:.8rem">${esc(c.stripe_session_id || "—")}</td>
+          <td class="muted clip" style="font-size:.78rem;max-width:180px" title="${esc(c.stripe_session_id || "")}">${esc(c.stripe_session_id || "\u2014")}</td>
         </tr>`),
-        "No company has taken a seat yet.")}
-    </div>
-
-    <div class="card" style="margin-bottom:22px">
-      <h2>Who has signed in</h2>
+        "No company has taken a seat yet.")}</div>`,
+    people: () => `<div class="card tight">
       ${table(["Email", "Name", "Workspace domain", "Last sign-in", "First seen"],
         d.people.map(p => `<tr>
-          <td>${esc(p.email || "—")}</td>
-          <td>${esc(p.name || "—")}</td>
-          <td class="muted">${esc(p.hd || "— (personal account)")}</td>
+          ${clip(p.email)}
+          ${clip(p.name)}
+          <td class="muted">${esc(p.hd || "personal")}</td>
           <td class="muted">${esc(when(p.last_sign_in_at))}</td>
           <td class="muted">${esc(when(p.created_at))}</td>
         </tr>`),
-        "Nobody has signed in yet.")}
-    </div>
+        "Nobody has signed in yet.")}</div>`,
+  };
+  const names = { overview: "Overview", seats: `Seats (${n(s.companies.length)})`, people: `Accounts (${n(d.people.length)})` };
+  if (!panels[tab]) tab = "overview";
 
-    <div class="card" style="margin-bottom:22px">
-      <h2>Traffic, last ${t.window_days} days</h2>
-      ${t.capped ? `<p class="muted">Showing the most recent rows only — the window is full.</p>` : ""}
-      ${table(["Day", "Views", ""], t.by_day.map(x => `<tr>
-          <td class="muted">${esc(x.d)}</td>
-          <td class="num">${n(x.n)}</td>
-          <td style="width:60%"><div class="bar" style="width:${(x.n / peak * 100).toFixed(1)}%"></div></td>
-        </tr>`),
-        "No visits recorded yet. The counter starts from the day it ships — it cannot show traffic from before that.")}
-    </div>
-
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-      <div class="card"><h2>Pages</h2>${rank(t.paths, "Path")}</div>
-      <div class="card"><h2>Where from</h2>${rank(t.zones || [], "Time zone")}</div>
-      <div class="card"><h2>Browser region</h2>${rank(t.countries, "Region")}</div>
-      <div class="card"><h2>Referrers</h2>${rank(t.referrers, "Site")}</div>
-    </div>
-
-    <p class="muted" style="margin-top:22px;font-size:.8rem">
-      Read at ${esc(when(d.as_of))}. Visits are counted without cookies or any
-      visitor identifier, so these are views, never unique people. "Where from"
-      is the browser's own time zone; no IP address is read or stored. "Browser
-      region" comes from language settings and is often not where somebody is.
-    </p>`;
+  body.innerHTML = `
+    <div class="adm-head"><div><h1>Admin</h1><p>gift.ceo register</p></div></div>
+    <div class="tabs" role="tablist">${Object.keys(panels).map(k =>
+      `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === tab}">${names[k]}</button>`).join("")}</div>
+    <div role="tabpanel">${panels[tab]()}</div>`;
 }
+
+body.addEventListener("click", e => {
+  const b = e.target.closest("[data-tab]");
+  if (!b || !last) return;
+  tab = b.dataset.tab;
+  try { sessionStorage.setItem("gift-admin-tab", tab); } catch {}
+  render(last);
+});
 
 async function load() {
   fail("");
