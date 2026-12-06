@@ -45,6 +45,12 @@
   .chart-axis { display:flex; justify-content:space-between; color:var(--dim); font-size:.72rem; margin-top:6px }
   .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:.72rem; font-weight:600; background:var(--line-soft); color:var(--dim) }
   .pill.ok { background:color-mix(in srgb, var(--ok) 14%, transparent); color:var(--ok) }
+  .filter-row { display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-bottom:12px }
+  .filter-row input[type=search] { flex:1 1 220px; max-width:320px; background:var(--paper); color:var(--ink);
+       border:1px solid var(--line); border-radius:9px; padding:7px 11px; font:inherit; font-size:.84rem;
+       -webkit-appearance:none; appearance:none }
+  .filter-row input[type=search]:focus { border-color:var(--accent); outline:none }
+  .filter-row label { display:flex; gap:6px; align-items:center; font-size:.84rem; color:var(--dim); cursor:pointer }
   .foot-note { margin-top:18px; font-size:.78rem; color:var(--dim); max-width:760px; line-height:1.5 }
   /* On a phone the wider tables (seats, visits, accounts) become one card per
      row, one labelled line per column: as tables they showed one or two of
@@ -241,18 +247,30 @@ function render(d) {
           <td class="muted">${esc(v.ref || "—")}</td>
         </tr>`),
         "No visits recorded yet.")}</div>`,
-    people: () => `<div class="card tight">
-      ${table(["Email", "Name", "Workspace domain", "Last sign-in", "First seen"],
-        d.people.map(p => `<tr>
-          ${clip(p.email)}
-          ${clip(p.name)}
-          <td class="muted">${esc(p.hd || "personal")}</td>
-          <td class="muted">${esc(when(p.last_sign_in_at))}</td>
-          <td class="muted">${esc(when(p.created_at))}</td>
-        </tr>`),
-        "Nobody has signed in yet.")}</div>`,
+    // Everyone who signed in, with or without a seat. Signing in creates an
+    // account and sends the "new sign-up" email, but nothing shows under
+    // Seats until a company takes one; those people are here. The list is
+    // drawn by drawAccounts(), so typing in the search box redraws the rows
+    // only and the box keeps its focus.
+    people: () => {
+      const st = d.accounts_stats;
+      return `${st ? `<div class="grid">
+        <div class="card stat"><b>${n(st.nothing_yet)}</b><span>Nothing yet</span></div>
+        <div class="card stat"><b>${n(st.last_7_days)}</b><span>New, 7 days</span></div>
+        <div class="card stat"><b>${n(st.with_seat)}</b><span>With a seat</span></div>
+        <div class="card stat"><b>${n(st.ceos)}</b><span>Current CEOs</span></div>
+        <div class="card stat"><b>${n(st.total)}</b><span>Accounts</span></div>
+      </div>` : ""}
+      <div class="card tight">
+        <div class="filter-row">
+          <input type="search" id="accQ" autocomplete="off" placeholder="Search name, email, domain…" value="${esc(accQ)}">
+          <label><input type="checkbox" id="accNothing"${accNothing ? " checked" : ""}> Nothing yet only</label>
+        </div>
+        <div id="accList"></div>
+      </div>`;
+    },
   };
-  const names = { overview: "Overview", visits: "Visits", seats: `Seats (${n(s.companies.length)})`, people: `Accounts (${n(d.people.length)})` };
+  const names = { overview: "Overview", visits: "Visits", seats: `Seats (${n(s.companies.length)})`, people: `Accounts (${n((d.accounts || d.people).length)})` };
   if (!panels[tab]) tab = "overview";
 
   body.innerHTML = `
@@ -260,7 +278,55 @@ function render(d) {
     <div class="tabs" role="tablist">${Object.keys(panels).map(k =>
       `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === tab}">${names[k]}</button>`).join("")}</div>
     <div role="tabpanel">${panels[tab]()}</div>`;
+  if (tab === "people") drawAccounts();
 }
+
+// Accounts filter state lives outside render(), so a reload of the data (or
+// switching tabs and back) keeps what the operator typed.
+let accQ = "", accNothing = false;
+const method = v => ({ google: "Google", email: "Email code" })[v] || v;
+
+function drawAccounts() {
+  const box = document.getElementById("accList");
+  if (!box || !last) return;
+  // An admin-overview deployed before the accounts field existed still sends
+  // people; show those rows rather than an empty tab.
+  const list = last.accounts || (last.people || []).map(p => ({
+    email: p.email, name: p.name, domain: p.hd, providers: p.provider ? [p.provider] : [],
+    created_at: p.created_at, last_sign_in_at: p.last_sign_in_at,
+  }));
+  const q = accQ.trim().toLowerCase();
+  const nothing = a => !a.company && !a.ceo_ever && !a.gifts;
+  const rows = list.filter(a => {
+    if (accNothing && !nothing(a)) return false;
+    if (q && ![a.name, a.email, a.domain].join(" ").toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const has = a => {
+    if (!last.accounts) return `<td class="muted">—</td>`;
+    const bits = [];
+    if (a.company) bits.push(`seat${a.company.seat_status && a.company.seat_status !== "active" ? ` (${a.company.seat_status})` : ""}: ${a.company.name || a.domain}`);
+    if (a.ceo_of) bits.push(`CEO of ${a.ceo_of}`);
+    if (a.gifts) bits.push(`${a.gifts} gift${a.gifts === 1 ? "" : "s"}`);
+    return bits.length ? clip(bits.join(" · ")) : `<td class="muted">nothing yet</td>`;
+  };
+  box.innerHTML = table(["Name", "Email", "Domain", "Sign-in", "Signed up", "Last seen", "Has"],
+    rows.map(a => `<tr>
+      ${clip(a.name)}
+      ${clip(a.email)}
+      <td class="muted">${esc(a.domain || "personal")}</td>
+      <td>${esc((a.providers || []).map(method).join(", ") || "—")}</td>
+      <td class="muted">${esc(when(a.created_at))}</td>
+      <td class="muted">${esc(when(a.last_sign_in_at))}</td>
+      ${has(a)}
+    </tr>`),
+    list.length ? "No accounts match this filter." : "Nobody has signed in yet.");
+}
+
+body.addEventListener("input", e => {
+  if (e.target.id === "accQ") { accQ = e.target.value; drawAccounts(); }
+  else if (e.target.id === "accNothing") { accNothing = e.target.checked; drawAccounts(); }
+});
 
 body.addEventListener("click", e => {
   const b = e.target.closest("[data-tab]");
