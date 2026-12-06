@@ -79,6 +79,17 @@ Deno.serve(async (req) => {
     return json({ error: "This account is not an administrator." }, 403);
   }
 
+  // Google only (owner's call, 2026-12-06: "only me, with my Gmail login").
+  // The register's other sign-in is a magic link; the administrator's address
+  // signed in that way is refused, so the way in is his Google account alone.
+  const providers = (user.app_metadata?.providers ?? []) as string[];
+  const viaGoogle = providers.includes("google") ||
+    (user.identities ?? []).some((i) => i.provider === "google");
+  if (!viaGoogle) {
+    console.error("admin-overview: refused, not a Google sign-in");
+    return json({ error: "Sign in with Google to open the admin." }, 403);
+  }
+
   const admin = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
 
   // ---------------------------------------------------------------- sign-ins
