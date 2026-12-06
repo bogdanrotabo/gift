@@ -44,6 +44,22 @@
   .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:.72rem; font-weight:600; background:var(--line-soft); color:var(--dim) }
   .pill.ok { background:color-mix(in srgb, var(--ok) 14%, transparent); color:var(--ok) }
   .foot-note { margin-top:18px; font-size:.78rem; color:var(--dim); max-width:760px; line-height:1.5 }
+  /* On a phone the wider tables (seats, visits, accounts) become one card per
+     row, one labelled line per column: as tables they showed one or two of
+     their five to seven columns and hid the rest sideways. The two-column
+     rankings stay tables; they fit. */
+  @media (max-width:640px) {
+    .tabs button { padding:9px 9px; font-size:.84rem }
+    .scroll.stack { overflow:visible }
+    .stack table, .stack tbody, .stack tr, .stack td { display:block; width:100% }
+    .stack thead { display:none }
+    .stack tr { padding:8px 0; border-top:1px solid var(--line-soft) }
+    .stack tr:first-child { border-top:0 }
+    .stack td { display:flex; justify-content:space-between; gap:12px; padding:3px 0; border:0; white-space:normal; text-align:right; overflow-wrap:anywhere }
+    .stack td::before { content:attr(data-label); flex:none; color:var(--dim); font-size:.68rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; text-align:left; padding-top:2px }
+    .stack td.clip { max-width:none; overflow:visible; text-overflow:clip }
+    .stack td[style] { max-width:none !important }
+  }
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#faf9f7">
@@ -132,9 +148,11 @@ const when = v => {
 
 function table(head, rows, empty) {
   if (!rows.length) return `<p class="muted">${esc(empty)}</p>`;
-  return `<div class="scroll"><table>
+  // Every cell carries its column's name, for the phone layout's labels.
+  const labelled = rows.map(r => { let i = 0; return r.replace(/<td(?=[\s>])/g, () => `<td data-label="${esc(head[i++] || "")}"`); });
+  return `<div class="scroll${head.length > 2 ? " stack" : ""}"><table>
     <thead><tr>${head.map(h => `<th${h === "Views" || h === "Seat" ? ' class="num"' : ""}>${esc(h)}</th>`).join("")}</tr></thead>
-    <tbody>${rows.join("")}</tbody></table></div>`;
+    <tbody>${labelled.join("")}</tbody></table></div>`;
 }
 
 // Which tab is open survives a reload (and the auth-change redraw), so an
