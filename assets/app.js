@@ -2,7 +2,9 @@
 // every page needs. Pages import from here; nothing here touches the DOM until
 // a page asks it to.
 
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+// Pinned to an exact version: "@2" let the CDN swap the code that holds every
+// visitor's session without a commit here. Raise it deliberately.
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
 
 // The project's custom domain, active since 31 August 2026. The generated
 // gcfurwexhxqxuveojoih.supabase.co address still works and always will, but it

@@ -61,9 +61,12 @@ async function verify(raw: string, header: string | null): Promise<boolean> {
   return sigs.some((s) => timingSafeEqual(s, expected));
 }
 
+// Only a seat that is not yet active is touched. Stripe delivers an event at
+// least once, and a retried or duplicate delivery used to overwrite paid_at and
+// stripe_session_id of a seat that was already paid.
 async function patchCompany(id: string, patch: Record<string, unknown>) {
   const res = await fetch(
-    `${SUPABASE_URL}/rest/v1/companies?id=eq.${encodeURIComponent(id)}`,
+    `${SUPABASE_URL}/rest/v1/companies?id=eq.${encodeURIComponent(id)}&seat_status=neq.active`,
     {
       method: "PATCH",
       headers: {
@@ -143,8 +146,13 @@ Deno.serve(async (req) => {
       // shared account that happens to name a company — acknowledged (200,
       // so Stripe stops retrying) but never activating a seat. Logged so a
       // genuine mismatch is visible rather than silent.
-      const amount = Number(s.amount_total);
-      const currency = String(s.currency ?? "").toLowerCase();
+      // With Adaptive Pricing a buyer may pay in their own currency; the price
+      // set on the link (CHF) is then in currency_conversion, exactly as in
+      // the group-gift branch above. Without this a seat paid in EUR or USD
+      // was refused as "not a seat".
+      const seatConv = s.currency_conversion;
+      const amount = Number(seatConv ? seatConv.amount_total : s.amount_total);
+      const currency = String((seatConv ? seatConv.source_currency : s.currency) ?? "").toLowerCase();
       const paidForSeat = s.payment_status === "paid"
         && Number.isFinite(amount) && amount >= SEAT_MIN_AMOUNT
         && currency === SEAT_CURRENCY;
@@ -156,7 +164,16 @@ Deno.serve(async (req) => {
         );
       }
 
-      if (companyId && paidForSeat) {
+      // A company id is a uuid. Anything else is another product's reference
+      // on the shared account; sent to PostgREST it would fail with 400, the
+      // function would answer 500 and Stripe would retry it for three days.
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+        .test(String(companyId ?? ""));
+      if (companyId && paidForSeat && !isUuid) {
+        console.warn(`stripe-webhook: paid session ${s.id} names "${companyId}", not a company id; not activating`);
+      }
+
+      if (companyId && paidForSeat && isUuid) {
         // seat_number and activated_at are set by the trigger on the way in,
         // so the number reflects the order money actually landed.
         await patchCompany(companyId, {

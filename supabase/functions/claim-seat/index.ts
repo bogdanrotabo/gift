@@ -103,9 +103,16 @@ Deno.serve(async (req) => {
   const { data: { user }, error: userErr } = await asUser.auth.getUser();
   if (userErr || !user) return json({ error: "Sign in first." }, 401);
 
-  const hd = hdOf(user);
+  // The proved domain is the one handle_new_user() wrote to profiles.hd --
+  // Google's hd claim, or the domain of an address that received a one-time
+  // code. It is the same value the database triggers check (current_hd()), so
+  // read it from there: the Google claim alone shut out every company that
+  // signed in with the email code join.html offers.
+  const { data: prof } = await admin.from("profiles")
+    .select("hd").eq("user_id", user.id).maybeSingle();
+  const hd = prof?.hd ? String(prof.hd).toLowerCase() : hdOf(user);
   if (!hd) {
-    return json({ error: "Sign in with your company Google Workspace account." }, 403);
+    return json({ error: "Sign in with your company account (Google Workspace or a work email code)." }, 403);
   }
 
   let body: Record<string, any>;
