@@ -83,8 +83,8 @@
     "terms_accept": "Esmu izlasījis Noteikumus un tiem piekrītu.",
     "submit": "Turpināt uz maksājumu — 10 000 CHF",
     "takeover_title": "Šim uzņēmumam jau ir vieta",
-    "takeover_body": "Kāds no jūsu uzņēmuma jau ir nopircis vietu. Jūs varat to pārņemt kā pašreizējais vadītājs. Jau publicētās dāvanas saglabā tā vārdu, kurš tās uzdāvināja.",
-    "takeover_cta": "Pārņemt šo vietu"
+    "takeover_body": "Kāds no jūsu uzņēmuma jau ir nopircis vietu. Jūs varat to pārņemt kā pašreizējais vadītājs. Jau publicētās dāvanas saglabā tā vārdu, kurš tās uzdāvināja. Pārņemšana maksā tikpat, cik vieta; jūs kļūstat par pašreizējo vadītāju, tiklīdz maksājums ir saņemts.",
+    "takeover_cta": "Pārņemt šo vietu — 10 000 CHF"
   },
   "thanks": {
     "title": "Jūsu vieta tiek aktivizēta…",

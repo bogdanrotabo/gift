@@ -83,8 +83,8 @@
     "terms_accept": "Saya telah membaca dan menerima Ketentuan.",
     "submit": "Lanjut ke pembayaran — 10 000 CHF",
     "takeover_title": "Perusahaan ini sudah punya kursi",
-    "takeover_body": "Seseorang dari perusahaan Anda sudah membeli kursinya. Anda dapat mengambil alih sebagai direktur utama yang menjabat. Pemberian yang sudah terbit tetap mencantumkan nama orang yang memberikannya.",
-    "takeover_cta": "Ambil alih kursi ini"
+    "takeover_body": "Seseorang dari perusahaan Anda sudah membeli kursinya. Anda dapat mengambil alih sebagai direktur utama yang menjabat. Pemberian yang sudah terbit tetap mencantumkan nama orang yang memberikannya. Mengambil alih dikenai harga kursi yang sama; Anda menjadi CEO saat ini begitu pembayaran diterima.",
+    "takeover_cta": "Ambil alih kursi ini — 10 000 CHF"
   },
   "thanks": {
     "title": "Kursi Anda sedang diaktifkan…",

@@ -133,26 +133,29 @@ Deno.serve(async (req) => {
       .eq("is_current", true).maybeSingle();
     if (mine) return json({ ok: true, already: true });
 
-    // One current CEO per company is a unique index, so the outgoing one has
-    // to step down before the incoming one is written.
-    const { error: downErr } = await admin.from("ceos")
-      .update({ is_current: false, ended_at: new Date().toISOString() })
-      .eq("company_id", existing.id).eq("is_current", true);
-    if (downErr) return json({ error: downErr.message }, 400);
+    // A takeover costs the seat price (owner's call, 2026-12-06). Nothing
+    // changes here: the intent is recorded and paid through the same Payment
+    // Link as a seat, with the intent id as client_reference_id. The webhook
+    // swaps the CEO (apply_ceo_takeover) only once the full price is paid.
+    // An unpaid intent of the same person for the same company is reused.
+    const { data: open } = await admin.from("ceo_takeovers")
+      .select("id").eq("company_id", existing.id).eq("user_id", user.id)
+      .is("paid_at", null).order("created_at", { ascending: false })
+      .limit(1).maybeSingle();
 
-    const now = new Date().toISOString();
-    const { error: insErr } = await admin.from("ceos").insert({
-      id: crypto.randomUUID(),
-      user_id: user.id,
-      company_id: existing.id,
-      display_name: String(body.ceo_name ?? user.user_metadata?.full_name ?? user.email).slice(0, 120),
-      linkedin_url: body.linkedin_url ? String(body.linkedin_url).slice(0, 300) : null,
-      is_current: true,
-      ceo_declared_at: now,
-      terms_accepted_at: now,
-    });
-    if (insErr) return json({ error: insErr.message }, 400);
-    return json({ ok: true });
+    let takeoverId = open?.id ?? null;
+    if (!takeoverId) {
+      takeoverId = crypto.randomUUID();
+      const { error: insErr } = await admin.from("ceo_takeovers").insert({
+        id: takeoverId,
+        company_id: existing.id,
+        user_id: user.id,
+        display_name: String(body.ceo_name ?? user.user_metadata?.full_name ?? user.email).slice(0, 120),
+        linkedin_url: body.linkedin_url ? String(body.linkedin_url).slice(0, 300) : null,
+      });
+      if (insErr) return json({ error: insErr.message }, 400);
+    }
+    return json({ checkout_url: checkoutUrl(takeoverId, user.email ?? "") });
   }
 
   // ------------------------------------------------------------- new seat

@@ -83,8 +83,8 @@
     "terms_accept": "J'ai lu et j'accepte les Conditions.",
     "submit": "Continuer vers le paiement — 10 000 CHF",
     "takeover_title": "Cette entreprise a déjà une place",
-    "takeover_body": "Quelqu'un de votre entreprise a déjà acheté la place. Vous pouvez la reprendre en tant que PDG en fonction. Les dons déjà publiés conservent le nom de celui qui les a faits.",
-    "takeover_cta": "Reprendre cette place"
+    "takeover_body": "Quelqu'un de votre entreprise a déjà acheté la place. Vous pouvez la reprendre en tant que PDG en fonction. Les dons déjà publiés conservent le nom de celui qui les a faits. La reprise coûte le prix de la place ; vous devenez le CEO actuel dès réception du paiement.",
+    "takeover_cta": "Reprendre cette place — 10 000 CHF"
   },
   "thanks": {
     "title": "Votre place est en cours d'activation…",
