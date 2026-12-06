@@ -199,6 +199,21 @@ function render(d) {
           <td class="muted clip" style="font-size:.78rem;max-width:180px" title="${esc(c.stripe_session_id || "")}">${esc(c.stripe_session_id || "\u2014")}</td>
         </tr>`),
         "No company has taken a seat yet.")}</div>`,
+    // Who came, when and from where. There is no country from the network
+    // here (the site is served by GitHub, nothing adds one): "Region" is the
+    // browser's language setting, and the time zone is where the device's
+    // clock says it is, which is the better guide to where somebody is.
+    visits: () => `<div class="card tight">
+      <p class="muted" style="font-size:.8rem;margin:0 0 8px">The ${n((t.recent || []).length)} most recent page views, newest first.</p>
+      ${table(["When", "Page", "Time zone", "Region", "From"],
+        (t.recent || []).map(v => `<tr>
+          <td class="muted">${esc(when(v.at))}</td>
+          ${clip(v.path)}
+          <td>${esc(v.tz || "—")}</td>
+          <td>${esc(v.country || "—")}</td>
+          <td class="muted">${esc(v.ref || "—")}</td>
+        </tr>`),
+        "No visits recorded yet.")}</div>`,
     people: () => `<div class="card tight">
       ${table(["Email", "Name", "Workspace domain", "Last sign-in", "First seen"],
         d.people.map(p => `<tr>
@@ -210,7 +225,7 @@ function render(d) {
         </tr>`),
         "Nobody has signed in yet.")}</div>`,
   };
-  const names = { overview: "Overview", seats: `Seats (${n(s.companies.length)})`, people: `Accounts (${n(d.people.length)})` };
+  const names = { overview: "Overview", visits: "Visits", seats: `Seats (${n(s.companies.length)})`, people: `Accounts (${n(d.people.length)})` };
   if (!panels[tab]) tab = "overview";
 
   body.innerHTML = `

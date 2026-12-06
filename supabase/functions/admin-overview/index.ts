@@ -184,6 +184,11 @@ Deno.serve(async (req) => {
       zones: tally(rows, "tz"),
       countries: tally(rows, "country"),
       referrers: tally(rows, "ref_host"),
+      // The most recent views one by one, for the Visits tab (owner's call,
+      // 2026-12-06: who came, when and from where). Already newest first.
+      recent: rows.slice(0, 300).map(r => ({
+        at: r.created_at, path: r.path, country: r.country, tz: r.tz, ref: r.ref_host,
+      })),
     },
   });
 });
