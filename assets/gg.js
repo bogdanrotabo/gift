@@ -201,6 +201,35 @@ export async function boot(opts) {
   await setLang(pickLang(), { remember: false, url: false });
   mountChrome(opts);
   await setLang(lang, { remember: false, url: false });
+  trackView();
+}
+
+// One line per page view in page_views, via the `track` function. The pages
+// moved from app.js to this file on 29 Nov and the call was left behind, so
+// the admin Visits tab stopped filling. Never awaited, failures swallowed;
+// /admin is skipped so the owner reading the numbers is not counted. Only the
+// pathname is sent: organiser and contributor tokens live in the #fragment.
+function trackView() {
+  try {
+    if (location.pathname.startsWith("/admin")) return;
+    if (["localhost", "127.0.0.1"].includes(location.hostname)) return;
+    const q = new URLSearchParams(location.search);
+    const utm = (v) => (v && /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(v)) ? v.toLowerCase() : null;
+    fetch("https://api.gift.ceo/functions/v1/track", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        path: location.pathname,
+        ref: document.referrer || null,
+        lang,
+        tz: Intl.DateTimeFormat().resolvedOptions().timeZone || null,
+        utm_source: utm(q.get("utm_source")),
+        utm_medium: utm(q.get("utm_medium")),
+        utm_campaign: utm(q.get("utm_campaign"))
+      }),
+      keepalive: true
+    }).catch(() => {});
+  } catch { /* never the reason a page fails */ }
 }
 
 // ------------------------------------------------------------------ API
