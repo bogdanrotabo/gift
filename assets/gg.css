@@ -291,6 +291,12 @@ details.transcript small{color:#c9d4ce;font-size:.95rem}
 .plainlist img{max-width:340px;width:100%;border:6px solid #fff;box-shadow:var(--shadow);margin-bottom:16px}
 .plainlist blockquote{margin:0 0 8px;font:400 1.2rem/1.55 var(--serif);white-space:pre-wrap;unicode-bidi:plaintext}
 
+/* "Swiss made · Available worldwide": a thin line under the masthead and a
+   pill in the footer, as on rotabo.app. Always English. */
+.top-origin{display:flex;justify-content:center;padding:.3rem 1rem .4rem}
+.top-origin>span{display:inline-flex;align-items:center;gap:.45em;font:600 .78rem/1.4 system-ui,sans-serif;white-space:nowrap;color:var(--dim)}
+.top-origin img{display:block;width:1em;height:1em;border-radius:2px}
+
 /* ---------- the album sheet: A5 pages, on screen as a preview and in print as the PDF */
 .sheet{display:none}
 .sheet.show{display:grid;gap:22px;justify-content:center;padding:8px 0 40px;transform-origin:top center}
@@ -328,9 +334,3 @@ details.transcript small{color:#c9d4ce;font-size:.95rem}
   .pg{box-shadow:none;page-break-after:always;break-after:page}
   .pg:last-child{page-break-after:auto;break-after:auto}
 }
-
-/* "Swiss made · Available worldwide": a thin line under the masthead and a
-   pill in the footer, as on rotabo.app. Always English. */
-.top-origin{display:flex;justify-content:center;padding:.3rem 1rem .4rem}
-.top-origin>span{display:inline-flex;align-items:center;gap:.45em;font:600 .78rem/1.4 system-ui,sans-serif;white-space:nowrap;color:var(--dim)}
-.top-origin img{display:block;width:1em;height:1em;border-radius:2px}

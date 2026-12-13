@@ -6,6 +6,7 @@
 // visitor's session without a commit here. Raise it deliberately.
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
 import { mountShareBar } from "/assets/share.js?v=1";
+import { pageOf, pathFor, legacyTarget } from "/assets/langpath.js?v=1";
 
 // The project's custom domain, active since 31 August 2026. The generated
 // gcfurwexhxqxuveojoih.supabase.co address still works and always will, but it
@@ -84,7 +85,14 @@ const cache = Object.create(null);
 let dict = {};
 export let lang = "en";
 
+// The public page this is, and the language its address names: on
+// /fr/register.html the address says French and that wins over everything.
+// Read when asked, never on import: this file must stay loadable outside a page.
+const hereNow = () => (typeof location === "undefined" ? null : pageOf(location.pathname, READY));
+
 function pickLang() {
+  const here = hereNow();
+  if (here && here.lang) return here.lang;
   const q = new URLSearchParams(location.search).get("lang");
   if (q && READY.has(q)) return q;
   try {
@@ -160,7 +168,9 @@ export function applyTranslations(root = document) {
   }
 }
 
-export async function setLang(code) {
+// `url`: the reader chose the language in the picker, so a public page moves
+// to the address of that language (/fr/register.html), in place.
+export async function setLang(code, { url = false } = {}) {
   if (!READY.has(code)) code = "en";
   try {
     dict = await fetchDict(code);
@@ -178,6 +188,12 @@ export async function setLang(code) {
   document.documentElement.lang = code;
   document.documentElement.dir = RTL.has(code) ? "rtl" : "ltr";
   try { localStorage.setItem(STORAGE_KEY, code); } catch (e) {}
+  const here = url ? hereNow() : null;
+  if (here) {
+    const u = new URL(location.href);
+    u.searchParams.delete("lang");
+    history.replaceState(history.state, "", pathFor(code, here.page) + u.search + u.hash);
+  }
   applyTranslations();
 }
 
@@ -368,7 +384,7 @@ function buildLangPicker() {
     opt.dataset.code = l.code;
     opt.innerHTML = `${flagImgFor(l.flag)}<span>${esc(l.name)}</span>` +
                     `<span class="langpick-code">${esc(l.code.toUpperCase())}</span>`;
-    opt.addEventListener("click", () => { close(); setLang(l.code); });
+    opt.addEventListener("click", () => { close(); setLang(l.code, { url: true }); });
     list.appendChild(opt);
   }
 
@@ -452,7 +468,7 @@ export function mountChrome(user) {
   const signedIn = !!user;
   host.innerHTML = `
     <div class="wrap">
-      <a class="wordmark" href="/">gift<span class="dot">.</span>ceo</a>
+      <a class="wordmark" href="${pathFor(lang, "")}">gift<span class="dot">.</span>ceo</a>
       <nav>
         <a class="nav-jump" href="/#gifts" data-i18n="nav.gifts">Gifts</a>
         <a class="nav-jump" href="/#companies" data-i18n="nav.companies">Companies</a>
@@ -820,6 +836,9 @@ function trackView() {
 }
 
 export async function boot() {
+  // Old links (/register.html?lang=fr) go to the address of their language.
+  const target = legacyTarget(location, READY);
+  if (target) { location.replace(target); await new Promise(() => {}); }
   bindMailtoCopy();
   await setLang(pickLang());
   // Before the counter, because a click has to be remembered whether or not

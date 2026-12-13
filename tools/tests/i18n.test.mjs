@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = p => fs.readFile(path.join(root, p), "utf8");
@@ -37,12 +38,23 @@ test("the language lists agree everywhere", async () => {
   assert.deepEqual(legacy, DECLARED, "CEO-register list = declared hreflang (no extra active language)");
   assert.deepEqual(files, DECLARED, "one group-gift locale file per language");
   assert.deepEqual(oldFiles, DECLARED, "one register locale file per language");
-  for (const page of ["index.html", "demo.html", "create.html", "pack.html"]) {
-    const html = await read(page);
-    const tags = [...html.matchAll(/hreflang="([a-z-]+)"/g)].map(m => m[1]);
-    assert.deepEqual(tags.filter(t => t !== "x-default").sort(), DECLARED, page + " hreflang");
-    assert.ok(tags.includes("x-default"), page + " x-default");
-    assert.match(html, /hreflang="de" href="https:\/\/gift\.ceo\/[a-z.]*\?lang=de"/, page + " keeps ?lang=");
+  // Every public page, at the root and at its address in every language,
+  // lists all 38 addresses plus x-default; none of them is a ?lang= address.
+  for (const page of ["index.html", "demo.html", "create.html", "pack.html", "register.html"]) {
+    const name = page === "index.html" ? "" : page;
+    for (const code of DECLARED) {
+      const file = code === "en" ? page : `${code}/${page}`;
+      const html = await read(file);
+      const tags = [...html.matchAll(/hreflang="([a-z-]+)"/g)].map(m => m[1]);
+      assert.deepEqual(tags.filter(t => t !== "x-default").sort(), DECLARED, file + " hreflang");
+      assert.ok(tags.includes("x-default"), file + " x-default");
+      assert.ok(html.includes(`hreflang="de" href="https://gift.ceo/de/${name}"`), file + " names the German address");
+      assert.ok(html.includes(`hreflang="x-default" href="https://gift.ceo/${name}"`), file + " x-default is the root");
+      assert.doesNotMatch(html, /hreflang="[^"]*" href="[^"]*\?lang=/, file + " has no ?lang= alternate");
+      const self = `https://gift.ceo/${code === "en" ? "" : code + "/"}${name}`;
+      assert.ok(html.includes(`<link rel="canonical" href="${self}">`), file + " canonical is itself");
+      assert.match(html, new RegExp(`<html lang="${code}"${code === "en" ? "" : ` dir="${["ar", "ur"].includes(code) ? "rtl" : "ltr"}"`}`), file + " lang/dir");
+    }
   }
   for (const page of ["organize.html", "contribute.html", "reveal.html", "album.html"]) {
     const html = await read(page);
@@ -50,6 +62,11 @@ test("the language lists agree everywhere", async () => {
     assert.match(html, /name="referrer" content="no-referrer"/, page + " sends no referrer");
     assert.doesNotMatch(html, /hreflang=/, page + " has no hreflang");
   }
+});
+
+test("the language copies and the sitemap are up to date (tools/build-languages.mjs --check)", () => {
+  const r = spawnSync(process.execPath, [path.join(root, "tools/build-languages.mjs"), "--check"], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr || r.stdout);
 });
 
 for (const code of DECLARED) {

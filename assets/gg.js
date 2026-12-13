@@ -3,6 +3,7 @@
 // beyond the vendored QR encoder, which is loaded only when a QR is drawn.
 
 import { mountShareBar } from "/assets/share.js?v=1";
+import { pageOf, pathFor, legacyTarget, linkIn } from "/assets/langpath.js?v=1";
 
 // Same 38 languages, same order and same native names as assets/app.js, so the
 // two halves of the site offer one list. tools/tests/i18n.test.mjs fails if
@@ -29,8 +30,14 @@ const cache = Object.create(null);
 let dict = {};
 export let lang = "en";
 
-// Explicit URL choice, then the saved preference, then English.
+// The public page this is ({ lang, page }) or null for a private one. On
+// /fr/demo.html the address says French, and that wins over everything else.
+export const here = pageOf(location.pathname, CODES);
+
+// The address in the path, then an explicit ?lang=, then the saved
+// preference, then English.
 export function pickLang() {
+  if (here && here.lang) return here.lang;
   const q = new URLSearchParams(location.search).get("lang");
   if (q && CODES.has(q)) return q;
   try {
@@ -131,14 +138,20 @@ export async function setLang(code, { remember = true, url = true } = {}) {
   if (remember) { try { localStorage.setItem(STORAGE_KEY, code); } catch (e) {} }
   if (url) {
     const u = new URL(location.href);
-    u.searchParams.set("lang", code);
-    history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    if (here) {
+      // A public page moves to the address of the new language, in place.
+      u.searchParams.delete("lang");
+      history.replaceState(history.state, "", pathFor(code, here.page) + u.search + u.hash);
+    } else {
+      u.searchParams.set("lang", code);
+      history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    }
   }
   applyTranslations();
+  // Public pages are linked at their address in this language (/fr/demo.html),
+  // private ones keep ?lang=.
   document.querySelectorAll("a[data-keep-lang]").forEach(a => {
-    const u = new URL(a.getAttribute("href"), location.href);
-    u.searchParams.set("lang", code);
-    a.setAttribute("href", u.pathname + u.search + u.hash);
+    a.setAttribute("href", linkIn(a.getAttribute("href"), code, location.href, CODES));
   });
   document.dispatchEvent(new CustomEvent("gg:lang", { detail: { lang: code } }));
 }
@@ -196,7 +209,7 @@ export function mountChrome({ nav = "full" } = {}) {
   if (foot) {
     foot.className = "foot";
     foot.innerHTML = `<p class="swiss" lang="en" dir="ltr" translate="no"><img src="/flags/ch.png" alt="" width="16" height="16" decoding="async">Swiss made · Available worldwide</p><div class="wrap"><span>gift.ceo · <a href="mailto:gift.ceo.support@gmail.com">gift.ceo.support@gmail.com</a></span>
-      <span><a href="/register.html" data-i18n="nav.register"></a> · <a href="/privacy.html" data-i18n="foot.privacy"></a> · <a href="/terms.html" data-i18n="foot.terms"></a></span></div>`;
+      <span><a href="/register.html" data-keep-lang data-i18n="nav.register"></a> · <a href="/privacy.html" data-i18n="foot.privacy"></a> · <a href="/terms.html" data-i18n="foot.terms"></a></span></div>`;
   }
   mountShareBar({ t });
   applyTranslations();
@@ -210,6 +223,9 @@ export async function boot(opts) {
     try { window.top.location = window.self.location.href; } catch (e) {}
     throw new Error("framed");
   }
+  // Old links (/demo.html?lang=fr) go to the address of their language.
+  const target = legacyTarget(location, CODES);
+  if (target) { location.replace(target); await new Promise(() => {}); }
   await setLang(pickLang(), { remember: false, url: false });
   mountChrome(opts);
   await setLang(lang, { remember: false, url: false });

@@ -6,12 +6,12 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const CODES = ["ar", "bg", "bn", "cs", "da", "de", "el", "en", "es", "et", "fi", "fr", "ga", "hi", "hr", "hu", "id", "it", "ja", "ko",
-  "lt", "lv", "ms", "mt", "nl", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "sw", "th", "tr", "ur", "vi", "zh"];
+import { hreflang } from "./languages.mjs";
 
-const hreflang = page => CODES.map(c => `<link rel="alternate" hreflang="${c}" href="https://gift.ceo/${page}?lang=${c}">`).join("\n")
-  + `\n<link rel="alternate" hreflang="x-default" href="https://gift.ceo/${page}">`;
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+// hreflang points at the real address of each language (/fr/demo.html), which
+// build-languages.mjs writes; run that one after this one.
 
 // Public pages are indexable and carry hreflang. Private pages (anything
 // opened with a token) are noindex, send no Referer, and their social preview
