@@ -128,5 +128,12 @@
     "accept": "Acceptera",
     "reject": "Avböj",
     "privacy": "Integritet"
+  },
+  "share": {
+    "label": "Dela gift.ceo",
+    "copy": "Kopiera länk",
+    "copied": "Länken kopierad",
+    "more": "Mer",
+    "tiktok": "Länken är kopierad. Klistra in den i din TikTok-bildtext eller bio."
   }
 }

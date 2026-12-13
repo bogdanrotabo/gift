@@ -227,5 +227,12 @@
     "07": "Seisear comhghleacaithe in éadaí oibre timpeall an bhinse, ag gáire, agus Markus sa lár.",
     "08": "Clúdach litreach oscailte le cárta ar dhath an uachtair ar an mbinse; tá cód QR ar an gcárta.",
     "09": "Markus ag léamh an albaim go ciúin, meangadh beag air agus solas te ar a aghaidh."
+  },
+  "share": {
+    "label": "Roinn gift.ceo",
+    "copy": "Cóipeáil an nasc",
+    "copied": "Nasc cóipeáilte",
+    "more": "Tuilleadh",
+    "tiktok": "Nasc cóipeáilte. Greamaigh é i do cheannteideal nó i do bheathaisnéis TikTok."
   }
 }

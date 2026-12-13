@@ -128,5 +128,12 @@
     "accept": "Elfogadom",
     "reject": "Elutasítom",
     "privacy": "Adatvédelem"
+  },
+  "share": {
+    "label": "gift.ceo megosztása",
+    "copy": "Link másolása",
+    "copied": "Link kimásolva",
+    "more": "Továbbiak",
+    "tiktok": "Link kimásolva. Illeszd be a TikTok-leírásodba vagy a bemutatkozásodba."
   }
 }

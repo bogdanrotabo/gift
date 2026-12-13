@@ -224,5 +224,12 @@
     "07": "Kuusi työkaveria työvaatteissa työpöydän ympärillä nauramassa, Markus keskellä.",
     "08": "Avattu kirjekuori ja kermanvärinen kortti työpöydällä; kortissa on QR-koodi.",
     "09": "Markus lukee albumia hiljaa, pieni hymy huulillaan ja lämmin valo kasvoillaan."
+  },
+  "share": {
+    "label": "Jaa gift.ceo",
+    "copy": "Kopioi linkki",
+    "copied": "Linkki kopioitu",
+    "more": "Lisää",
+    "tiktok": "Linkki kopioitu. Liitä se TikTok-kuvatekstiin tai -profiiliisi."
   }
 }

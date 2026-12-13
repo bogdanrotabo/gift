@@ -128,5 +128,12 @@
     "accept": "Chấp nhận",
     "reject": "Từ chối",
     "privacy": "Quyền riêng tư"
+  },
+  "share": {
+    "label": "Chia sẻ gift.ceo",
+    "copy": "Sao chép liên kết",
+    "copied": "Đã sao chép liên kết",
+    "more": "Thêm",
+    "tiktok": "Đã sao chép liên kết. Hãy dán vào chú thích hoặc tiểu sử TikTok của bạn."
   }
 }

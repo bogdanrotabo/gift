@@ -224,5 +224,12 @@
     "07": "İş kıyafetli altı çalışma arkadaşı tezgâhın çevresinde gülüyor, Markus ortada.",
     "08": "Tezgâhın üzerinde açık bir zarf ve krem rengi bir kart; kartın üzerinde bir QR kodu.",
     "09": "Markus albümü sessizce okuyor; yüzünde hafif bir gülümseme ve sıcak bir ışık var."
+  },
+  "share": {
+    "label": "gift.ceo'yu paylaş",
+    "copy": "Bağlantıyı kopyala",
+    "copied": "Bağlantı kopyalandı",
+    "more": "Daha fazla",
+    "tiktok": "Bağlantı kopyalandı. TikTok açıklamana veya biyografine yapıştır."
   }
 }

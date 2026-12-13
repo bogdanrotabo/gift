@@ -224,5 +224,12 @@
     "07": "Sechs Kolleginnen und Kollegen in Arbeitskleidung an der Werkbank, lachend, Markus in der Mitte.",
     "08": "Ein offener Umschlag mit einer cremefarbenen Karte auf der Werkbank, darauf ein QR-Code.",
     "09": "Markus liest still im Album, ein kleines Lächeln, warmes Licht auf dem Gesicht."
+  },
+  "share": {
+    "label": "gift.ceo teilen",
+    "copy": "Link kopieren",
+    "copied": "Link kopiert",
+    "more": "Mehr",
+    "tiktok": "Link kopiert. Füge ihn in deine TikTok-Beschreibung oder Bio ein."
   }
 }

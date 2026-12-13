@@ -223,5 +223,12 @@
     "07": "Enam rekan kerja berpakaian kerja mengelilingi meja kerja, tertawa, dengan Markus di tengah.",
     "08": "Amplop terbuka dengan kartu berwarna krem di atas meja kerja; ada kode QR pada kartu itu.",
     "09": "Markus membaca album dalam diam, dengan senyum kecil dan cahaya hangat di wajahnya."
+  },
+  "share": {
+    "label": "Bagikan gift.ceo",
+    "copy": "Salin tautan",
+    "copied": "Tautan disalin",
+    "more": "Lainnya",
+    "tiktok": "Tautan disalin. Tempelkan di keterangan atau bio TikTok Anda."
   }
 }

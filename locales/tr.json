@@ -128,5 +128,12 @@
     "accept": "Kabul et",
     "reject": "Reddet",
     "privacy": "Gizlilik"
+  },
+  "share": {
+    "label": "gift.ceo'yu paylaş",
+    "copy": "Bağlantıyı kopyala",
+    "copied": "Bağlantı kopyalandı",
+    "more": "Daha fazla",
+    "tiktok": "Bağlantı kopyalandı. TikTok açıklamana veya biyografine yapıştır."
   }
 }

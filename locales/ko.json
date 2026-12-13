@@ -128,5 +128,12 @@
     "accept": "동의",
     "reject": "거부",
     "privacy": "개인정보"
+  },
+  "share": {
+    "label": "gift.ceo 공유",
+    "copy": "링크 복사",
+    "copied": "링크 복사됨",
+    "more": "더 보기",
+    "tiktok": "링크가 복사되었습니다. TikTok 캡션이나 소개란에 붙여넣으세요."
   }
 }

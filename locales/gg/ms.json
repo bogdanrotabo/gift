@@ -223,5 +223,12 @@
     "07": "Enam rakan sekerja berpakaian kerja mengelilingi meja kerja, ketawa, dengan Markus di tengah.",
     "08": "Sampul surat terbuka dengan kad berwarna krim di atas meja kerja; ada kod QR pada kad itu.",
     "09": "Markus membaca album dalam diam, dengan senyuman kecil dan cahaya hangat pada wajahnya."
+  },
+  "share": {
+    "label": "Kongsi gift.ceo",
+    "copy": "Salin pautan",
+    "copied": "Pautan disalin",
+    "more": "Lagi",
+    "tiktok": "Pautan disalin. Tampalkannya dalam kapsyen atau bio TikTok anda."
   }
 }

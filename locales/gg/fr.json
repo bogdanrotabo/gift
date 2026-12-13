@@ -224,5 +224,12 @@
     "07": "Six collègues en tenue de travail autour de l’établi, en train de rire, Markus au milieu.",
     "08": "Une enveloppe ouverte et une carte crème sur l’établi, avec un code QR sur la carte.",
     "09": "Markus lit l’album en silence, un léger sourire, une lumière chaude sur le visage."
+  },
+  "share": {
+    "label": "Partager gift.ceo",
+    "copy": "Copier le lien",
+    "copied": "Lien copié",
+    "more": "Plus",
+    "tiktok": "Lien copié. Collez-le dans la légende ou la bio TikTok."
   }
 }

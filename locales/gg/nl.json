@@ -224,5 +224,12 @@
     "07": "Zes collega’s in werkkleding rond de werkbank, lachend, met Markus in het midden.",
     "08": "Een open envelop met een crèmekleurige kaart op de werkbank, met een QR-code op de kaart.",
     "09": "Markus leest in stilte in het album, met een kleine glimlach en warm licht op zijn gezicht."
+  },
+  "share": {
+    "label": "Deel gift.ceo",
+    "copy": "Link kopiëren",
+    "copied": "Link gekopieerd",
+    "more": "Meer",
+    "tiktok": "Link gekopieerd. Plak hem in je TikTok-bijschrift of bio."
   }
 }

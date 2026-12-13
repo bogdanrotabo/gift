@@ -70,6 +70,18 @@ dialog.langs::backdrop{background:rgba(24,60,51,.45)}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;padding:0}
 .foot a{color:var(--dim)}
 
+/* Share bar: bottom of every public page, just above the footer (assets/share.js). */
+.sharebar{border-block:1px solid var(--line);background:var(--paper);padding-block:12px;margin-top:80px}
+.sharebar+.foot{margin-top:0;border-top:0}
+.sharebar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sb-k{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-inline-end:6px}
+:lang(ar) .sb-k,:lang(ur) .sb-k,:lang(hi) .sb-k,:lang(bn) .sb-k,:lang(th) .sb-k,:lang(ja) .sb-k,:lang(ko) .sb-k,:lang(zh) .sb-k{letter-spacing:0}
+.sb-btn{font:600 .86rem/1 var(--sans);display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+.sb-btn:hover{border-color:var(--green);color:var(--green);background:rgba(24,60,51,.05)}
+.sb-btn[hidden]{display:none}
+.sb-msg{flex-basis:100%;font-size:.86rem;color:var(--ok)}
+.sb-msg:empty{display:none}
+
 /* The same line the CEO register carries, top and bottom. */
 .swiss{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:5px 13px;margin:0 0 22px;background:rgba(255,253,248,.7)}
 .swiss img{width:16px;height:16px;border-radius:2px;flex:none}
@@ -311,7 +323,7 @@ details.transcript small{color:#c9d4ce;font-size:.95rem}
 @page{size:A5;margin:0}
 @media print{
   html,body{background:#fff}
-  .top,.foot,.noprint,.pager,.demo-tag,dialog{display:none!important}
+  .top,.foot,.sharebar,.noprint,.pager,.demo-tag,dialog{display:none!important}
   .sheet,.sheet.show{display:block;zoom:1!important;padding:0}
   .pg{box-shadow:none;page-break-after:always;break-after:page}
   .pg:last-child{page-break-after:auto;break-after:auto}

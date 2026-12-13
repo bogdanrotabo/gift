@@ -224,5 +224,12 @@
     "07": "Sex kollegor i arbetskläder runt arbetsbänken, skrattande, med Markus i mitten.",
     "08": "Ett öppet kuvert med ett krämfärgat kort på arbetsbänken, med en QR-kod på kortet.",
     "09": "Markus läser albumet i tystnad, med ett litet leende och varmt ljus i ansiktet."
+  },
+  "share": {
+    "label": "Dela gift.ceo",
+    "copy": "Kopiera länk",
+    "copied": "Länken kopierad",
+    "more": "Mer",
+    "tiktok": "Länken är kopierad. Klistra in den i din TikTok-bildtext eller bio."
   }
 }

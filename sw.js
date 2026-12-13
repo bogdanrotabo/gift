@@ -11,7 +11,7 @@
  * and neither is /admin: those must always be live.
  */
 var SITE = "gift";
-var VERSION = "1";
+var VERSION = "2";
 var PAGES = SITE + "-pages-v" + VERSION;
 var ASSETS = SITE + "-assets"; // emptied daily by /pwa.js
 var TIMEOUT = 3000;

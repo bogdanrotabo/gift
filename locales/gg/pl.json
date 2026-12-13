@@ -226,5 +226,12 @@
     "07": "Sześcioro współpracowników w ubraniach roboczych wokół stołu warsztatowego, roześmianych, z Markusem pośrodku.",
     "08": "Otwarta koperta i kremowa kartka na stole warsztatowym; na kartce kod QR.",
     "09": "Markus czyta album w ciszy, z lekkim uśmiechem i ciepłym światłem na twarzy."
+  },
+  "share": {
+    "label": "Udostępnij gift.ceo",
+    "copy": "Kopiuj link",
+    "copied": "Link skopiowany",
+    "more": "Więcej",
+    "tiktok": "Link skopiowany. Wklej go w opisie lub bio na TikToku."
   }
 }

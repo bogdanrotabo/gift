@@ -128,5 +128,12 @@
     "accept": "Nõustun",
     "reject": "Keeldun",
     "privacy": "Privaatsus"
+  },
+  "share": {
+    "label": "Jaga gift.ceo-d",
+    "copy": "Kopeeri link",
+    "copied": "Link kopeeritud",
+    "more": "Veel",
+    "tiktok": "Link on kopeeritud. Kleebi see oma TikToki pealdisesse või biosse."
   }
 }

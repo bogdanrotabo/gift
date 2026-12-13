@@ -391,6 +391,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
 .foot .links{display:flex;gap:18px;flex-wrap:wrap;}
 .foot a{color:var(--faint);}
 
+/* Share bar: bottom of every public page, just above the footer (assets/share.js). */
+.sharebar{border-block:1px solid var(--line);background:var(--paper);padding-block:12px;margin-top:70px;}
+.sharebar + .foot{margin-top:0;border-top:0;}
+.sharebar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.sb-k{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-inline-end:6px;}
+:lang(ar) .sb-k,:lang(ur) .sb-k,:lang(hi) .sb-k,:lang(bn) .sb-k,:lang(th) .sb-k,:lang(ja) .sb-k,:lang(ko) .sb-k,:lang(zh) .sb-k{letter-spacing:0;}
+.sb-btn{font:600 .86rem/1 var(--sans);display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap;}
+.sb-btn:hover{border-color:var(--accent);color:var(--accent);}
+.sb-btn[hidden]{display:none;}
+.sb-msg{flex-basis:100%;font-size:.85rem;color:var(--ok);}
+.sb-msg:empty{display:none;}
+
 /* PeerPush draws its own badge under the footer -- the site's live standing
    there, so the picture comes from peerpush.com and is never copied or
    proxied. Sized in the markup, 230x65, half the PNG's 460x130, so nothing

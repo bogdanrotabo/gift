@@ -224,5 +224,12 @@
     "07": "Sei colleghi in abiti da lavoro attorno al banco, che ridono, con Markus al centro.",
     "08": "Una busta aperta con un biglietto color crema sul banco da lavoro; sul biglietto, un codice QR.",
     "09": "Markus legge l’album in silenzio, un piccolo sorriso, una luce calda sul viso."
+  },
+  "share": {
+    "label": "Condividi gift.ceo",
+    "copy": "Copia link",
+    "copied": "Link copiato",
+    "more": "Altro",
+    "tiktok": "Link copiato. Incollalo nella didascalia o nella bio di TikTok."
   }
 }

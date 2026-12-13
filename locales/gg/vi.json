@@ -223,5 +223,12 @@
     "07": "Sáu đồng nghiệp trong trang phục lao động quanh bàn thợ, đang cười, Markus ở giữa.",
     "08": "Một phong bì mở với tấm thiệp màu kem trên bàn thợ; trên thiệp có mã QR.",
     "09": "Markus lặng lẽ đọc cuốn album, nụ cười nhẹ và ánh sáng ấm trên gương mặt."
+  },
+  "share": {
+    "label": "Chia sẻ gift.ceo",
+    "copy": "Sao chép liên kết",
+    "copied": "Đã sao chép liên kết",
+    "more": "Thêm",
+    "tiktok": "Đã sao chép liên kết. Hãy dán vào chú thích hoặc tiểu sử TikTok của bạn."
   }
 }

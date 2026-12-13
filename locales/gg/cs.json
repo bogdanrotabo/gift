@@ -226,5 +226,12 @@
     "07": "Šest kolegů v pracovním oblečení kolem ponku, smějí se, Markus uprostřed.",
     "08": "Otevřená obálka s krémovou kartičkou na ponku; na kartičce je QR kód.",
     "09": "Markus si tiše čte v albu, s lehkým úsměvem a teplým světlem na tváři."
+  },
+  "share": {
+    "label": "Sdílet gift.ceo",
+    "copy": "Kopírovat odkaz",
+    "copied": "Odkaz zkopírován",
+    "more": "Více",
+    "tiktok": "Odkaz zkopírován. Vložte ho do popisku nebo bia na TikToku."
   }
 }
