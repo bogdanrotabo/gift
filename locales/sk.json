@@ -128,5 +128,12 @@
     "accept": "Prijať",
     "reject": "Odmietnuť",
     "privacy": "Súkromie"
+  },
+  "share": {
+    "label": "Zdieľať gift.ceo",
+    "copy": "Kopírovať odkaz",
+    "copied": "Odkaz skopírovaný",
+    "more": "Viac",
+    "tiktok": "Odkaz je skopírovaný. Vložte ho do popisu alebo bia na TikToku."
   }
 }

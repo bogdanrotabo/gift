@@ -2,6 +2,8 @@
 // Languages, the picker, the API client, and a few helpers. No dependencies
 // beyond the vendored QR encoder, which is loaded only when a QR is drawn.
 
+import { mountShareBar } from "/assets/share.js?v=1";
+
 // Same 38 languages, same order and same native names as assets/app.js, so the
 // two halves of the site offer one list. tools/tests/i18n.test.mjs fails if
 // the two lists, the hreflang tags or the locale files ever drift apart.
@@ -17,7 +19,7 @@ export const LANGS = [
 const CODES = new Set(LANGS.map(l => l[0]));
 export const RTL = new Set(["ar", "ur"]);
 const STORAGE_KEY = "giftceo.lang";   // shared with the CEO register pages
-const V = "1";
+const V = "2";
 
 export const API = ["localhost", "127.0.0.1"].includes(location.hostname)
   ? "/api/gg"
@@ -196,6 +198,7 @@ export function mountChrome({ nav = "full" } = {}) {
     foot.innerHTML = `<p class="swiss" lang="en" dir="ltr" translate="no"><img src="/flags/ch.png" alt="" width="16" height="16" decoding="async">Swiss made · Available worldwide</p><div class="wrap"><span>gift.ceo · <a href="mailto:gift.ceo.support@gmail.com">gift.ceo.support@gmail.com</a></span>
       <span><a href="/register.html" data-i18n="nav.register"></a> · <a href="/privacy.html" data-i18n="foot.privacy"></a> · <a href="/terms.html" data-i18n="foot.terms"></a></span></div>`;
   }
+  mountShareBar({ t });
   applyTranslations();
 }
 

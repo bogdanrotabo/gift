@@ -226,5 +226,12 @@
     "07": "Šest sodelavcev v delovnih oblačilih okrog delovne mize, v smehu, Markus na sredini.",
     "08": "Odprta ovojnica s kremno kartico na delovni mizi; na kartici je koda QR.",
     "09": "Markus v tišini bere album, z rahlim nasmehom in toplo svetlobo na obrazu."
+  },
+  "share": {
+    "label": "Deli gift.ceo",
+    "copy": "Kopiraj povezavo",
+    "copied": "Povezava kopirana",
+    "more": "Več",
+    "tiktok": "Povezava je kopirana. Prilepite jo v opis ali biografijo na TikToku."
   }
 }

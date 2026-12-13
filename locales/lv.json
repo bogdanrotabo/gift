@@ -128,5 +128,12 @@
     "accept": "Piekrītu",
     "reject": "Atteikties",
     "privacy": "Privātums"
+  },
+  "share": {
+    "label": "Kopīgot gift.ceo",
+    "copy": "Kopēt saiti",
+    "copied": "Saite nokopēta",
+    "more": "Vairāk",
+    "tiktok": "Saite nokopēta. Ielīmējiet to savā TikTok aprakstā vai bio."
   }
 }

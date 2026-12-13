@@ -224,5 +224,12 @@
     "07": "Wafanyakazi wenzake sita wenye nguo za kazi wakizunguka meza ya kazi, wakicheka, Markus akiwa katikati.",
     "08": "Bahasha iliyo wazi yenye kadi ya rangi ya malai juu ya meza ya kazi; kadi ina msimbo wa QR.",
     "09": "Markus akisoma albamu kimya, akiwa na tabasamu dogo na mwanga wa joto usoni."
+  },
+  "share": {
+    "label": "Shiriki gift.ceo",
+    "copy": "Nakili kiungo",
+    "copied": "Kiungo kimenakiliwa",
+    "more": "Zaidi",
+    "tiktok": "Kiungo kimenakiliwa. Kibandike kwenye maelezo au wasifu wako wa TikTok."
   }
 }

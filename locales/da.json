@@ -128,5 +128,12 @@
     "accept": "Accepter",
     "reject": "Afvis",
     "privacy": "Privatliv"
+  },
+  "share": {
+    "label": "Del gift.ceo",
+    "copy": "Kopiér link",
+    "copied": "Link kopieret",
+    "more": "Mere",
+    "tiktok": "Linket er kopieret. Indsæt det i din TikTok-billedtekst eller bio."
   }
 }

@@ -128,5 +128,12 @@
     "accept": "Terima",
     "reject": "Tolak",
     "privacy": "Privasi"
+  },
+  "share": {
+    "label": "Kongsi gift.ceo",
+    "copy": "Salin pautan",
+    "copied": "Pautan disalin",
+    "more": "Lagi",
+    "tiktok": "Pautan disalin. Tampalkannya dalam kapsyen atau bio TikTok anda."
   }
 }

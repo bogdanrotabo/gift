@@ -224,5 +224,12 @@
     "07": "Seis compañeros con ropa de trabajo alrededor del banco, riendo, con Markus en el centro.",
     "08": "Un sobre abierto con una tarjeta color crema sobre el banco de trabajo; en la tarjeta, un código QR.",
     "09": "Markus lee el álbum en silencio, con una leve sonrisa y una luz cálida en la cara."
+  },
+  "share": {
+    "label": "Compartir gift.ceo",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "more": "Más",
+    "tiktok": "Enlace copiado. Pégalo en el texto o en la biografía de TikTok."
   }
 }

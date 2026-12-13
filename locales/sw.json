@@ -128,5 +128,12 @@
     "accept": "Kubali",
     "reject": "Kataa",
     "privacy": "Faragha"
+  },
+  "share": {
+    "label": "Shiriki gift.ceo",
+    "copy": "Nakili kiungo",
+    "copied": "Kiungo kimenakiliwa",
+    "more": "Zaidi",
+    "tiktok": "Kiungo kimenakiliwa. Kibandike kwenye maelezo au wasifu wako wa TikTok."
   }
 }

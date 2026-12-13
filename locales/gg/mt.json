@@ -227,5 +227,12 @@
     "07": "Sitt kollegi bil-ħwejjeġ tax-xogħol madwar il-bank, jidħku, b’Markus fin-nofs.",
     "08": "Envelop miftuħ b’kartolina kulur il-krema fuq il-bank; fuq il-kartolina hemm kodiċi QR.",
     "09": "Markus jaqra l-album fis-skiet, bi tbissima żgħira u dawl sħun fuq wiċċu."
+  },
+  "share": {
+    "label": "Aqsam gift.ceo",
+    "copy": "Ikkopja l-link",
+    "copied": "Il-link ikkupjat",
+    "more": "Aktar",
+    "tiktok": "Il-link ikkupjat. Waħħlu fil-caption jew fil-bio tiegħek fuq TikTok."
   }
 }

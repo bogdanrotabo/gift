@@ -224,5 +224,12 @@
     "07": "Seis colegas com roupa de trabalho à volta da bancada, a rir, com Markus ao centro.",
     "08": "Um envelope aberto com um cartão cor de creme na bancada; no cartão, um código QR.",
     "09": "Markus lê o álbum em silêncio, com um pequeno sorriso e luz quente no rosto."
+  },
+  "share": {
+    "label": "Partilhar gift.ceo",
+    "copy": "Copiar link",
+    "copied": "Link copiado",
+    "more": "Mais",
+    "tiktok": "Link copiado. Cole-o na legenda ou na bio do TikTok."
   }
 }

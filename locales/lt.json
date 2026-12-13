@@ -128,5 +128,12 @@
     "accept": "Sutinku",
     "reject": "Atsisakau",
     "privacy": "Privatumas"
+  },
+  "share": {
+    "label": "Bendrinti gift.ceo",
+    "copy": "Kopijuoti nuorodą",
+    "copied": "Nuoroda nukopijuota",
+    "more": "Daugiau",
+    "tiktok": "Nuoroda nukopijuota. Įklijuokite ją į TikTok aprašą arba biografiją."
   }
 }

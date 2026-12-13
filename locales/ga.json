@@ -128,5 +128,12 @@
     "accept": "Glac leis",
     "reject": "Diúltaigh",
     "privacy": "Príobháideacht"
+  },
+  "share": {
+    "label": "Roinn gift.ceo",
+    "copy": "Cóipeáil an nasc",
+    "copied": "Nasc cóipeáilte",
+    "more": "Tuilleadh",
+    "tiktok": "Nasc cóipeáilte. Greamaigh é i do cheannteideal nó i do bheathaisnéis TikTok."
   }
 }

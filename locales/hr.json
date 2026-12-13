@@ -128,5 +128,12 @@
     "accept": "Prihvati",
     "reject": "Odbij",
     "privacy": "Privatnost"
+  },
+  "share": {
+    "label": "Podijeli gift.ceo",
+    "copy": "Kopiraj poveznicu",
+    "copied": "Poveznica kopirana",
+    "more": "Više",
+    "tiktok": "Poveznica je kopirana. Zalijepite je u opis ili biografiju na TikToku."
   }
 }

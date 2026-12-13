@@ -128,5 +128,12 @@
     "accept": "Aċċetta",
     "reject": "Irrifjuta",
     "privacy": "Privatezza"
+  },
+  "share": {
+    "label": "Aqsam gift.ceo",
+    "copy": "Ikkopja l-link",
+    "copied": "Il-link ikkupjat",
+    "more": "Aktar",
+    "tiktok": "Il-link ikkupjat. Waħħlu fil-caption jew fil-bio tiegħek fuq TikTok."
   }
 }

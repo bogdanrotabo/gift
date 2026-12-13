@@ -226,5 +226,12 @@
     "07": "Šeši kolegos darbo drabužiais aplink darbastalį juokiasi, Markusas viduryje.",
     "08": "Atplėštas vokas su kremine kortele ant darbastalio; ant kortelės – QR kodas.",
     "09": "Markusas tyliai skaito albumą, vos šypsodamasis, veidą apšviečia šilta šviesa."
+  },
+  "share": {
+    "label": "Bendrinti gift.ceo",
+    "copy": "Kopijuoti nuorodą",
+    "copied": "Nuoroda nukopijuota",
+    "more": "Daugiau",
+    "tiktok": "Nuoroda nukopijuota. Įklijuokite ją į TikTok aprašą arba biografiją."
   }
 }

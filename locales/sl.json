@@ -128,5 +128,12 @@
     "accept": "Sprejmem",
     "reject": "Zavrnem",
     "privacy": "Zasebnost"
+  },
+  "share": {
+    "label": "Deli gift.ceo",
+    "copy": "Kopiraj povezavo",
+    "copied": "Povezava kopirana",
+    "more": "Več",
+    "tiktok": "Povezava je kopirana. Prilepite jo v opis ali biografijo na TikToku."
   }
 }

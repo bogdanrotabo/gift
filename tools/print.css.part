@@ -30,7 +30,7 @@
 @page{size:A5;margin:0}
 @media print{
   html,body{background:#fff}
-  .top,.foot,.noprint,.pager,.demo-tag,dialog{display:none!important}
+  .top,.foot,.sharebar,.noprint,.pager,.demo-tag,dialog{display:none!important}
   .sheet,.sheet.show{display:block;zoom:1!important;padding:0}
   .pg{box-shadow:none;page-break-after:always;break-after:page}
   .pg:last-child{page-break-after:auto;break-after:auto}

@@ -128,5 +128,12 @@
     "accept": "Accepteren",
     "reject": "Weigeren",
     "privacy": "Privacy"
+  },
+  "share": {
+    "label": "Deel gift.ceo",
+    "copy": "Link kopiëren",
+    "copied": "Link gekopieerd",
+    "more": "Meer",
+    "tiktok": "Link gekopieerd. Plak hem in je TikTok-bijschrift of bio."
   }
 }

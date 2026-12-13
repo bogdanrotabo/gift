@@ -224,5 +224,12 @@
     "07": "Kuus kolleegi töörõivastes tööpingi ümber naermas, Markus keskel.",
     "08": "Avatud ümbrik ja kreemikas kaart tööpingil; kaardil on QR-kood.",
     "09": "Markus loeb vaikides albumit, näol väike naeratus ja soe valgus."
+  },
+  "share": {
+    "label": "Jaga gift.ceo-d",
+    "copy": "Kopeeri link",
+    "copied": "Link kopeeritud",
+    "more": "Veel",
+    "tiktok": "Link on kopeeritud. Kleebi see oma TikToki pealdisesse või biosse."
   }
 }

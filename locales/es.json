@@ -128,5 +128,12 @@
     "accept": "Aceptar",
     "reject": "Rechazar",
     "privacy": "Privacidad"
+  },
+  "share": {
+    "label": "Compartir gift.ceo",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "more": "Más",
+    "tiktok": "Enlace copiado. Pégalo en el texto o en la biografía de TikTok."
   }
 }

@@ -128,5 +128,12 @@
     "accept": "Terima",
     "reject": "Tolak",
     "privacy": "Privasi"
+  },
+  "share": {
+    "label": "Bagikan gift.ceo",
+    "copy": "Salin tautan",
+    "copied": "Tautan disalin",
+    "more": "Lainnya",
+    "tiktok": "Tautan disalin. Tempelkan di keterangan atau bio TikTok Anda."
   }
 }

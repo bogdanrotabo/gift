@@ -128,5 +128,12 @@
     "accept": "Hyväksy",
     "reject": "Kieltäydy",
     "privacy": "Tietosuoja"
+  },
+  "share": {
+    "label": "Jaa gift.ceo",
+    "copy": "Kopioi linkki",
+    "copied": "Linkki kopioitu",
+    "more": "Lisää",
+    "tiktok": "Linkki kopioitu. Liitä se TikTok-kuvatekstiin tai -profiiliisi."
   }
 }

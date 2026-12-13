@@ -128,5 +128,12 @@
     "accept": "Accept",
     "reject": "Refuz",
     "privacy": "Confidențialitate"
+  },
+  "share": {
+    "label": "Distribuie gift.ceo",
+    "copy": "Copiază linkul",
+    "copied": "Link copiat",
+    "more": "Mai mult",
+    "tiktok": "Link copiat. Lipește-l în descrierea sau în bio-ul tău de TikTok."
   }
 }

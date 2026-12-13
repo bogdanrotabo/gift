@@ -225,5 +225,12 @@
     "07": "Šest kolega u radnoj odjeći oko radnog stola, smiju se, Markus u sredini.",
     "08": "Otvorena omotnica s krem karticom na radnom stolu; na kartici je QR kod.",
     "09": "Markus u tišini čita album, s blagim osmijehom i toplim svjetlom na licu."
+  },
+  "share": {
+    "label": "Podijeli gift.ceo",
+    "copy": "Kopiraj poveznicu",
+    "copied": "Poveznica kopirana",
+    "more": "Više",
+    "tiktok": "Poveznica je kopirana. Zalijepite je u opis ili biografiju na TikToku."
   }
 }

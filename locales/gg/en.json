@@ -224,5 +224,12 @@
     "07": "Six colleagues in work clothes around the workbench, laughing, Markus in the middle.",
     "08": "An open envelope with a cream card on the workbench, a QR code on the card.",
     "09": "Markus reading the album in silence, a small smile, warm light on his face."
+  },
+  "share": {
+    "label": "Share gift.ceo",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "more": "More",
+    "tiktok": "Link copied. Paste it in your TikTok caption or bio."
   }
 }

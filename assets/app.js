@@ -5,6 +5,7 @@
 // Pinned to an exact version: "@2" let the CDN swap the code that holds every
 // visitor's session without a commit here. Raise it deliberately.
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+import { mountShareBar } from "/assets/share.js?v=1";
 
 // The project's custom domain, active since 31 August 2026. The generated
 // gcfurwexhxqxuveojoih.supabase.co address still works and always will, but it
@@ -530,6 +531,7 @@ export function mountFooter() {
       </div>
     </div>`;
   applyTranslations(host);
+  mountShareBar({ t, translate: applyTranslations });
 }
 
 function bindMailtoCopy() {
@@ -537,6 +539,8 @@ function bindMailtoCopy() {
     const a = e.target.closest?.('a[href^="mailto:"]');
     if (!a) return;
     const addr = a.getAttribute("href").slice(7).split("?")[0];
+    // A share link ("mailto:?subject=…") has no address to copy.
+    if (!addr) return;
     // Never preventDefault: if a mail client does open, that is the better
     // outcome and it still happens.
     try {

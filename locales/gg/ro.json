@@ -225,5 +225,12 @@
     "07": "Șase colegi în haine de lucru în jurul bancului, râzând, cu Markus în mijloc.",
     "08": "Un plic deschis cu un cartonaș crem pe bancul de lucru; pe cartonaș, un cod QR.",
     "09": "Markus citind albumul în tăcere, cu un zâmbet abia schițat și lumină caldă pe față."
+  },
+  "share": {
+    "label": "Distribuie gift.ceo",
+    "copy": "Copiază linkul",
+    "copied": "Link copiat",
+    "more": "Mai mult",
+    "tiktok": "Link copiat. Lipește-l în descrierea sau în bio-ul tău de TikTok."
   }
 }

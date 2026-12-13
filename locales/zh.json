@@ -128,5 +128,12 @@
     "accept": "接受",
     "reject": "拒绝",
     "privacy": "隐私"
+  },
+  "share": {
+    "label": "分享 gift.ceo",
+    "copy": "复制链接",
+    "copied": "链接已复制",
+    "more": "更多",
+    "tiktok": "链接已复制。请粘贴到 TikTok 的说明或简介中。"
   }
 }

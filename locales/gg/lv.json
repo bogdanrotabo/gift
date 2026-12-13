@@ -225,5 +225,12 @@
     "07": "Seši kolēģi darba drēbēs ap darbgaldu smejas, Markuss vidū.",
     "08": "Atvērta aploksne ar krēmkrāsas kartīti uz darbgalda; uz kartītes ir QR kods.",
     "09": "Markuss klusēdams lasa albumu, ar vieglu smaidu un siltu gaismu sejā."
+  },
+  "share": {
+    "label": "Kopīgot gift.ceo",
+    "copy": "Kopēt saiti",
+    "copied": "Saite nokopēta",
+    "more": "Vairāk",
+    "tiktok": "Saite nokopēta. Ielīmējiet to savā TikTok aprakstā vai bio."
   }
 }
