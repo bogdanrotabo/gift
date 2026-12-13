@@ -497,3 +497,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
   .consent__buttons{width:100%}
   .consent__buttons .btn{flex:1}
 }
+
+/* "Swiss made · Available worldwide": a thin line under the masthead and a
+   pill in the footer, as on rotabo.app. Always English. */
+.top-origin{display:flex;justify-content:center;padding:.3rem 1rem .4rem}
+.top-origin>span{display:inline-flex;align-items:center;gap:.45em;font:600 .78rem/1.4 system-ui,sans-serif;white-space:nowrap;color:var(--dim)}
+.top-origin img{display:block;width:1em;height:1em;border-radius:2px}
+.foot .swiss,[data-footer] .swiss{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:0 auto 14px;font-size:.82rem;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:5px 13px}
+.foot .swiss img,[data-footer] .swiss img{width:16px;height:16px;border-radius:2px;flex:none}

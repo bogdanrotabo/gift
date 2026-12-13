@@ -147,6 +147,14 @@ export const $ = (sel, root = document) => root.querySelector(sel);
 
 const GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 3 2.7 15 0 18M12 3c-2.7 3-2.7 15 0 18"/></svg>';
 
+// "Swiss made · Available worldwide", as on rotabo.app: a thin line under the
+// masthead on every page. Always English, never translated. Idempotent, since
+// the masthead is rebuilt on a language change.
+export function mountOrigin(host) {
+  if (!host || (host.nextElementSibling && host.nextElementSibling.classList.contains("top-origin"))) return;
+  host.insertAdjacentHTML("afterend", `<div class="top-origin"><span lang="en" dir="ltr" translate="no"><img src="/flags/ch.png" width="16" height="16" alt="" decoding="async">Swiss made · Available worldwide</span></div>`);
+}
+
 export function mountChrome({ nav = "full" } = {}) {
   const head = $("header[data-chrome]");
   if (head) {
@@ -180,11 +188,12 @@ export function mountChrome({ nav = "full" } = {}) {
     });
     document.addEventListener("gg:lang", mark);
     mark();
+    mountOrigin(head);
   }
   const foot = $("footer[data-footer]");
   if (foot) {
     foot.className = "foot";
-    foot.innerHTML = `<p class="swiss"><img src="/flags/ch.png" alt="" width="16" height="16" decoding="async"><span data-i18n="hero.badge"></span></p><div class="wrap"><span>gift.ceo · <a href="mailto:gift.ceo.support@gmail.com">gift.ceo.support@gmail.com</a></span>
+    foot.innerHTML = `<p class="swiss" lang="en" dir="ltr" translate="no"><img src="/flags/ch.png" alt="" width="16" height="16" decoding="async">Swiss made · Available worldwide</p><div class="wrap"><span>gift.ceo · <a href="mailto:gift.ceo.support@gmail.com">gift.ceo.support@gmail.com</a></span>
       <span><a href="/register.html" data-i18n="nav.register"></a> · <a href="/privacy.html" data-i18n="foot.privacy"></a> · <a href="/terms.html" data-i18n="foot.terms"></a></span></div>`;
   }
   applyTranslations();

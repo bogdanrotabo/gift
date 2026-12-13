@@ -437,6 +437,14 @@ function bindOutsideClose() {
 
 // The masthead is the same on every page, so it is built rather than pasted:
 // one place to change, and no page can drift out of step with the others.
+// "Swiss made · Available worldwide", as on rotabo.app: a thin line under the
+// masthead on every page. Always English, never translated. Idempotent, since
+// the masthead is rebuilt on a language change.
+export function mountOrigin(host) {
+  if (!host || (host.nextElementSibling && host.nextElementSibling.classList.contains("top-origin"))) return;
+  host.insertAdjacentHTML("afterend", `<div class="top-origin"><span lang="en" dir="ltr" translate="no"><img src="/flags/ch.png" width="16" height="16" alt="" decoding="async">Swiss made · Available worldwide</span></div>`);
+}
+
 export function mountChrome(user) {
   const host = document.querySelector("[data-chrome]");
   if (!host) return;
@@ -456,6 +464,7 @@ export function mountChrome(user) {
   const out = host.querySelector("[data-signout]");
   if (out) out.addEventListener("click", e => { e.preventDefault(); signOut(); });
   applyTranslations(host);
+  mountOrigin(host);
   if (signedIn) revealAdminLink(host);
 }
 
@@ -512,6 +521,7 @@ export function mountFooter() {
   if (!host) return;
   host.innerHTML = `
     <div class="wrap">
+      <p class="swiss" lang="en" dir="ltr" translate="no"><img src="/flags/ch.png" alt="" width="16" height="16" decoding="async">Swiss made · Available worldwide</p>
       <p class="smallprint" data-i18n="footer.smallprint"></p>
       <div class="links">
         <a href="/terms.html" data-i18n="footer.terms">Terms</a>
