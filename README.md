@@ -342,14 +342,53 @@ Bump the `?v=` on every page whenever `app.js` or `style.css` changes.
 
 ## Adding a language
 
-Two steps, and nothing else in the site needs to know:
+The steps (the group-gift pages also need `locales/gg/<code>.json` and an entry in `LANGS` in `assets/gg.js`):
 
 1. Copy `locales/en.json` to `locales/<code>.json` and translate the values.
 2. Add `<code>` to `READY` in `assets/app.js`.
+3. Add it to `CODES` in `tools/languages.mjs` and run `node tools/build-languages.mjs`
+   (see "Every language at its own address" below).
 
 `LANGS` already holds all 38 codes, in the same order and with the same native
 names as rotabo.app. Arabic and Urdu switch the document to `dir="rtl"` on
 their own.
+
+## Every language at its own address
+
+Since 13 December 2026 the five public pages exist once per language: English
+at the root, every other language under its code.
+
+```
+/            /demo.html     /create.html     /pack.html     /register.html     English, x-default
+/fr/         /fr/demo.html  /fr/create.html  /fr/pack.html  /fr/register.html  … and 36 more
+```
+
+Each copy is served already translated (`<html lang dir>`, title,
+description, og tags, the visible text), with a canonical naming itself and
+hreflang listing all 38 addresses plus `x-default`, in its `<head>` and in
+`sitemap.xml`. Before, the translations existed only in the browser behind
+`?lang=xx`, under a canonical that always named the English page, so only
+English could be indexed.
+
+In the browser (`assets/langpath.js`, used by `gg.js` and `app.js`): the
+language in the address wins over a saved choice; the picker on a public page
+switches in place and moves the address to that language with
+`history.replaceState`; links between public pages stay in the language; an
+old `/demo.html?lang=fr` link redirects to `/fr/demo.html`. The root keeps its
+behaviour: the saved choice, else English (and browser language on the
+register). Private pages (organiser, contributor, recipient, album, sign-in,
+dashboard, admin) have no copies and keep `?lang=`. Terms and privacy are
+English only, since English is the binding text.
+
+The copies are generated. **Never edit a file under `/<code>/`.** After changing
+a public page, `assets/langpath.js` or a locale file:
+
+```bash
+cd tools
+node build-pages.mjs        # shared <head> of the group-gift pages (hreflang included)
+node build-languages.mjs    # then the 185 copies, the root hreflang and sitemap.xml
+node build-languages.mjs --check   # exits 1 if anything is stale; also run by tests/i18n.test.mjs
+```
 
 ## Pretty URLs
 

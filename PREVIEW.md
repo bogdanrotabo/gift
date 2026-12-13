@@ -61,6 +61,7 @@ cd tools
 node build-images.mjs      # media/src → media/img + manifest
 node build-fonts.mjs       # assets/gg-fonts.css
 node build-pages.mjs       # <head> blocks (hreflang ×38) + print CSS
+node build-languages.mjs   # /<code>/ copies of the public pages + sitemap.xml (after build-pages)
 node build-video.mjs       # 4 × MP4 + posters (about 8 minutes)
 node build-subs.mjs        # 38 × WebVTT
 node build-manifest.mjs    # media/manifest.json
