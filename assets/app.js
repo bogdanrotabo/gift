@@ -6,6 +6,7 @@
 // visitor's session without a commit here. Raise it deliberately.
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
 import { mountShareBar } from "/assets/share.js?v=1";
+import { mountVisits } from "/assets/visits.js?v=1";
 import { pageOf, pathFor, legacyTarget } from "/assets/langpath.js?v=1";
 
 // The project's custom domain, active since 31 August 2026. The generated
@@ -460,6 +461,7 @@ function bindOutsideClose() {
 export function mountOrigin(host) {
   if (!host || (host.nextElementSibling && host.nextElementSibling.classList.contains("top-origin"))) return;
   host.insertAdjacentHTML("afterend", `<div class="top-origin"><span lang="en" dir="ltr" translate="no"><img src="/flags/ch.png" width="16" height="16" alt="" decoding="async">Swiss made · Available worldwide</span></div>`);
+  mountVisits(host.nextElementSibling);
 }
 
 export function mountChrome(user) {
