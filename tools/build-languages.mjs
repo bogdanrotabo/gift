@@ -174,7 +174,7 @@ function withHreflang(s, page) {
 function head(s, code, p, t) {
   const file = `${code}/${p.file}`;
   const dir = RTL.includes(code) ? "rtl" : "ltr";
-  s = s.replace(/<html lang="en"/, `<html lang="${code}" dir="${dir}"`);
+  if (code !== "en") s = s.replace(/<html lang="en"/, `<html lang="${code}" dir="${dir}"`);
 
   let title, desc;
   if (p.kind === "gg") {
@@ -198,6 +198,13 @@ function head(s, code, p, t) {
     : s.replace(/(<meta property="og:type" content="[^"]*">\n)/, (all) => `${all}<meta property="og:locale" content="${OG[code]}">\n`);
   s = setMeta(s, /(<meta property="og:url" content=")[^"]*(")/, address(code, p.page), file);
   s = setMeta(s, /(<link rel="canonical" href=")[^"]*(")/, address(code, p.page), file);
+  if (p.file === "index.html") {
+    const data = { "@context": "https://schema.org", "@type": "WebSite", name: "gift.ceo",
+      url: address("en", ""), inLanguage: CODES, description: desc };
+    s = s.replace(/<script type="application\/ld\+json" id="gift-site">.*?<\/script>\n/g, "");
+    s = s.replace("</head>", () => '<script type="application/ld+json" id="gift-site">' +
+      JSON.stringify(data).replaceAll("<", "\\u003c") + '</script>\n</head>');
+  }
   return s;
 }
 
@@ -238,7 +245,8 @@ for (const code of CODES) {
 for (const p of PAGES) {
   // The root page keeps everything it has, with hreflang naming the real
   // addresses (build-pages.mjs writes the same lines for the group-gift pages).
-  const rootHtml = withHreflang(read(p.file), p.page);
+  const english = translator(dicts[p.kind].en, dicts[p.kind].en, p.kind);
+  const rootHtml = head(withHreflang(read(p.file), p.page), "en", p, english.t);
   outputs.set(p.file, rootHtml);
   for (const code of CODES) {
     if (code === "en") continue;
