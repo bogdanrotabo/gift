@@ -3,6 +3,7 @@
 // beyond the vendored QR encoder, which is loaded only when a QR is drawn.
 
 import { mountShareBar } from "/assets/share.js?v=1";
+import { mountVisits } from "/assets/visits.js?v=1";
 import { pageOf, pathFor, legacyTarget, linkIn } from "/assets/langpath.js?v=1";
 
 // Same 38 languages, same order and same native names as assets/app.js, so the
@@ -168,6 +169,7 @@ const GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 export function mountOrigin(host) {
   if (!host || (host.nextElementSibling && host.nextElementSibling.classList.contains("top-origin"))) return;
   host.insertAdjacentHTML("afterend", `<div class="top-origin"><span lang="en" dir="ltr" translate="no"><img src="/flags/ch.png" width="16" height="16" alt="" decoding="async">Swiss made · Available worldwide</span></div>`);
+  mountVisits(host.nextElementSibling);
 }
 
 export function mountChrome({ nav = "full" } = {}) {

@@ -47,7 +47,7 @@ for (const file of [...Object.keys(PUBLIC), ...PRIVATE]) {
     isPublic ? `<meta property="og:url" content="https://gift.ceo/${PUBLIC[file]}">` : `<meta name="referrer" content="no-referrer">`,
     isPublic ? hreflang(PUBLIC[file]) : "",
     `<link rel="preload" href="/assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>`,
-    `<link rel="stylesheet" href="/assets/gg.css?v=4">`
+    `<link rel="stylesheet" href="/assets/gg.css?v=5">`
   ].filter(Boolean).join("\n");
   const out = html.replace(/<!-- head:start -->[\s\S]*?<!-- head:end -->/, `<!-- head:start -->\n${block}\n<!-- head:end -->`);
   if (out === html && !html.includes("<!-- head:start -->")) throw new Error(file + ": no head marker");

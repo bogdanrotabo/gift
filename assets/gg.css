@@ -296,6 +296,10 @@ details.transcript small{color:#c9d4ce;font-size:.95rem}
 .top-origin{display:flex;justify-content:center;padding:.3rem 1rem .4rem}
 .top-origin>span{display:inline-flex;align-items:center;gap:.45em;font:600 .78rem/1.4 system-ui,sans-serif;white-space:nowrap;color:var(--dim)}
 .top-origin img{display:block;width:1em;height:1em;border-radius:2px}
+.top-origin{flex-wrap:wrap;gap:.3rem .6rem}
+.top-visits{display:inline-flex;align-items:center;gap:.35em;padding:.05em .65em;border:1px solid var(--line);border-radius:999px;font:600 .78rem/1.4 system-ui,sans-serif;white-space:nowrap;color:var(--dim)}
+.top-visits[hidden]{display:none}
+.top-visits b{font-weight:800;font-variant-numeric:tabular-nums}
 
 /* ---------- the album sheet: A5 pages, on screen as a preview and in print as the PDF */
 .sheet{display:none}
