@@ -69,6 +69,10 @@ dialog.langs::backdrop{background:rgba(24,60,51,.45)}
 .foot{border-top:1px solid var(--line);margin-top:80px;padding:28px 24px 44px;color:var(--dim);font-size:.9rem}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;padding:0}
 .foot a{color:var(--dim)}
+.foot-partners{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.foot-partners a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 8px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-weight:600;text-decoration:none}
+.foot-partners a:hover,.foot-partners a:focus-visible{border-color:var(--green);color:var(--green)}
+.foot-partners img{display:block;border-radius:6px}
 
 /* Share bar: bottom of every public page, just above the footer (assets/share.js). */
 .sharebar{border-block:1px solid var(--line);background:var(--paper);padding-block:12px;margin-top:80px}

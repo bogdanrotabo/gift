@@ -210,7 +210,11 @@ export function mountChrome({ nav = "full" } = {}) {
   const foot = $("footer[data-footer]");
   if (foot) {
     foot.className = "foot";
-    foot.innerHTML = `<p class="swiss" lang="en" dir="ltr" translate="no"><img src="/flags/ch.png" alt="" width="16" height="16" decoding="async">Swiss made · Available worldwide</p><div class="wrap"><span>gift.ceo · <a href="mailto:gift.ceo.support@gmail.com">gift.ceo.support@gmail.com</a></span>
+    const partners = here ? `<div class="foot-partners" dir="ltr" translate="no">
+      <a href="https://topten.one/" target="_blank" rel="noopener noreferrer"><img src="/assets/topten-mark.svg" width="26" height="26" alt="" loading="lazy" decoding="async">TopTen.one</a>
+      <a href="https://tanlas.ch/" target="_blank" rel="noopener noreferrer"><img src="/assets/tanlas-mark.svg" width="26" height="26" alt="" loading="lazy" decoding="async">Tanlas.ch</a>
+    </div>` : "";
+    foot.innerHTML = `<p class="swiss" lang="en" dir="ltr" translate="no"><img src="/flags/ch.png" alt="" width="16" height="16" decoding="async">Swiss made · Available worldwide</p>${partners}<div class="wrap"><span>gift.ceo · <a href="mailto:gift.ceo.support@gmail.com">gift.ceo.support@gmail.com</a></span>
       <span><a href="/register.html" data-keep-lang data-i18n="nav.register"></a> · <a href="/privacy.html" data-i18n="foot.privacy"></a> · <a href="/terms.html" data-i18n="foot.terms"></a></span></div>`;
   }
   mountShareBar({ t });
